@@ -49,6 +49,15 @@ Record a decision that involved a trade-off in `docs/decisions.md` (newest
 first), and keep `docs/STATUS.md` current.
 
 ## Gotchas
+- **The server runs Windows.** Use cmd or PowerShell syntax, not bash. The
+  project is at `F:\AI_FINAL`.
+- **GPUs:** the server has 4× A5000 with 24 GB each. GPU 0 drives the
+  desktop, so train on GPUs 1–3 with `CUDA_VISIBLE_DEVICES`, one run per
+  GPU.
+- **Rebuilding `.venv`:** use `setup_server.bat`, never Anaconda's Python.
+- **Git:** commit code, docs and run results (the `.gitignore` keeps out
+  data, weights and images), and push them to the private repo. Never
+  commit data or anything with GPS.
 - **Image keys** are `<batch>/<file>` everywhere (splits, masks, CSVs). The
   batch is the source batch; images are looked up in `data/vdz` by file name
   (`data.image_path`).

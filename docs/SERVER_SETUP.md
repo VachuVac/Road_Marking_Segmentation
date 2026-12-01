@@ -1,4 +1,12 @@
-# Running the experiments on the server (~60 GB VRAM)
+# Running the experiments on the server
+
+**The server** (set up 2026-12-01): Windows, project at `F:\AI_FINAL`
+(local disk), **4× RTX A5000 with 24 GB each**, CUDA driver 12.8.
+- **GPU 0 drives the desktop.** Train on GPUs 1–3, one run per GPU, by
+  setting `set CUDA_VISIBLE_DEVICES=<n>` in the prompt before each run.
+- Every config fits on one card.
+- Code syncs through the private GitHub repo `VachuVac/AI_FINAL`. Data,
+  checkpoints and previous work are never in git (`.gitignore`).
 
 ## 0. Gates: closed 2026-11-30
 - **Merge:** the pictogram review is merged into `data/vdz`, and
@@ -12,43 +20,43 @@
 | `AI_FINAL_current_work.zip` | the whole project **except** `.venv/` and `before_our_work/`. The `data/raw` images are included (source dataset backup) | ~28 GB |
 | `AI_FINAL_previous_work.zip` | only `before_our_work/`: a backup of the previous author's work. Training never needs it | ~36 GB |
 
-Each zip has a `.sha256` next to it. On the server:
-```bash
-sha256sum -c AI_FINAL_current_work.zip.sha256      # must print OK
-7z x AI_FINAL_current_work.zip                     # creates AI_FINAL/ (or: unzip AI_FINAL_current_work.zip)
-cd AI_FINAL
-```
-`.venv/` is never copied, because it's Windows-specific; §2 builds a new
-one. Unpack the previous-work zip only if it's needed.
+**Done 2026-12-01:**
+- Both zips verified (SHA-256 OK).
+- The current-work zip was unpacked: 1227 images.
+- The previous-work zip is kept as the backup.
+- The repo was connected with `git init`, `git fetch`, `git reset
+  origin/main` and `git checkout -- .`, which leaves the untracked data in
+  place.
 
-**On the server, after the environment (§2) is set up:**
-```bash
-find data/vdz -path '*/images/*' -type f | wc -l   # must be 1227
-python src/test_metrics.py                         # must print 4x ok
-python src/masks.py --workers 16                   # working copy -> data/masks; asserts every curated image is found
-cd src && python train.py --config ../configs/unet_r34.yaml --smoke   # pipeline check, no checkpoint written
-```
 The mask values are 0 background, 1 road marking, 2 look-alike and 255
 ignore (red surface in pictograms). 255 is excluded from the loss and the
 metrics.
 
-## 2. Environment
-```bash
-# Linux server; Python 3.12; pick the torch wheel matching the server's CUDA driver
-uv venv .venv --python 3.12 && source .venv/bin/activate
-uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-uv pip install numpy opencv-python-headless "albumentations==2.0.8" segmentation-models-pytorch timm \
-               transformers torchmetrics pillow pyyaml tqdm scikit-image
-python src/test_metrics.py          # self-checks: must print 4x ok
-```
-`requirements.lock.txt` holds the exact versions from the Windows dev
-laptop (torch 2.11.0+cu128, smp 0.6.0, timm 1.0.31, transformers 5.23.0,
-albumentations 2.0.8). Match the versions; the platform wheels will differ.
+## 2. Environment: `setup_server.bat` (done 2026-12-01, all 7 steps pass)
+Run `setup_server.bat` from a plain prompt, after `conda deactivate`. It
+does this:
+1. Installs `uv`.
+2. Creates `.venv` on **uv's own Python 3.12**. Never build it on
+   Anaconda's Python: its old MSVC runtime DLLs make torch fail with
+   `WinError 1114` on `c10.dll`.
+3. Installs `requirements.lock.txt`, the exact versions from the laptop
+   (also Windows): torch 2.11.0+cu128, smp 0.6.0, timm 1.0.31,
+   transformers 5.23.0, albumentations 2.0.8.
+4. Checks the GPUs.
+5. Runs `test_metrics.py`, which must print 4× ok.
+6. Builds the masks with `masks.py`: 1227, with 548 987 406 marking px.
+7. Runs a smoke training on GPU 1 (peak 0.83 GB).
 
-**DINOv3 weights** come from the Hugging Face Hub through timm (e.g.
-`timm/convnext_base.dinov3_lvd1689m`). If a download fails with 401/403,
-accept the DINOv3 licence on the model page and run `hf auth login` (see
-the smoke-test note in §5).
+The script is safe to rerun.
+
+- **Using the environment:** in cmd, run `.venv\Scripts\activate`, or call
+  `..\.venv\Scripts\python` directly from `src\`.
+- **Hugging Face:** the server is logged in as the owner's account (`hf
+  auth whoami`), which also covers gated models (DINOv3, SAM 3). If
+  downloads fail with 401, even for public weights, the stored token has
+  expired. Run `.venv\Scripts\hf auth login` with a valid token.
+- **The symlink warning** from `huggingface_hub` is harmless (Windows
+  without Developer Mode).
 
 ## 3. Commands
 ```bash
@@ -63,7 +71,9 @@ python preview_aug.py --n 32 --aug full                               # visual c
 Useful overrides: copy a config and change `train.seed`, `train.batch`,
 `train.epochs`, `data.scale`, `data.k`, `data.aug` or `train.skel_weight`.
 On the server, raise `train.workers` to the CPU count (decoding JPEGs is the
-bottleneck) and `train.batch` until VRAM is used.
+bottleneck) and `train.batch` until VRAM is used. Running 3 runs at once
+(GPUs 1–3) shares the CPUs, so divide the workers between them. Every
+command here is shown with `python`, which assumes `.venv` is activated.
 
 ## 4. Experiment plan
 All runs use the same split, recipe and selection rule (best val pooled
