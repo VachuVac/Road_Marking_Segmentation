@@ -9,8 +9,12 @@ where uv >nul 2>nul || (
   set "PATH=%USERPROFILE%\.local\bin;%PATH%"
 )
 
+rem uv's cache is on C:, the project may be on another disk: copy instead of hardlink, no warning
+set UV_LINK_MODE=copy
+
 echo [2/7] creating .venv with Python 3.12
-if not exist .venv\Scripts\python.exe (uv venv .venv --python 3.12 || goto :fail)
+rem --managed-python: never build on Anaconda's Python, whose old MSVC runtime DLLs break torch (WinError 1114 on c10.dll)
+if not exist .venv\Scripts\python.exe (uv venv .venv --python 3.12 --managed-python || goto :fail)
 
 echo [3/7] installing the exact package versions from the laptop
 uv pip install -r requirements.lock.txt --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match || goto :fail
