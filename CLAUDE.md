@@ -75,6 +75,9 @@ first), and keep `docs/STATUS.md` current.
   encoders is harmless: the weights come from the tag in the encoder name.
 
 ## Where to look
+- **Running the experiments (orchestrator):** start with
+  `docs/ORCHESTRATION.md`. It holds the owner's rules for the run, the
+  queue, and what's done and not done.
 - **Why things are the way they are:** `docs/decisions.md`
 - **Current state and open items:** `docs/STATUS.md`
 - **Data facts:** `docs/02_data.md` and `docs/data_audit.md`. The audit

@@ -5,6 +5,16 @@ For the agent session that orchestrates the training. Read with
 2026-12-01 entry in [decisions.md](decisions.md). Written 2026-12-01; no real
 training run exists yet.
 
+## Start here
+1. Check `runs/` and the results table in `04_evaluation.md` to see what
+   has already run, then continue the queue from there. Every run without
+   `_smoke` in its name is real.
+2. If `train.accum` isn't in `src/train.py` yet: start `a0` and `unet_r34`
+   on GPUs 1 and 2 first, then do step 0 while they train.
+3. Keep GPUs 1–3 busy. Never use GPU 0. Don't ask the owner about runtimes.
+4. Update the progress log at the bottom of this file whenever a run
+   starts or ends, so the next session can pick up.
+
 ## Ground rules (owner, 2026-12-01)
 - **Run autonomously on val.** Don't ask about runtimes. The owner watches
   the server and stops you if something is wrong.
@@ -94,3 +104,7 @@ free. Score with `evaluate.py ../runs/nnunet --split val --pred-dir <val_pred>`.
   anything outside `runs/`.
 - Keep [STATUS.md](STATUS.md) current, and log trade-offs in
   [decisions.md](decisions.md).
+
+## Progress log
+Newest last. One line per event: date, GPU, run, started/finished, val pooled IoU.
+- 2026-12-01: brief written. Nothing launched; `train.accum` not implemented.
