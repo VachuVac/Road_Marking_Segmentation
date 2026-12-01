@@ -41,6 +41,10 @@ These numbers come from one **orthophoto**. Our test is on drone photos.
 | U-Net `unet.pt` | 0.292 | 0.452 | ~9 s |
 
 ## Results
-| Experiment | Model | Split | IoU (img) | IoU (place) | P | R | F1 | clDice | FP on hard neg | Runtime |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| | | | | | | | | | | |
+Phase 1 onwards: val only until the owner picks the finals. **IoU (pooled)**
+is the selection metric, at the threshold chosen on val (`thr`). The
+"w/o LI" column is pooled IoU without the label-issue images.
+
+| Experiment | Model | Split | thr | IoU (pooled) | IoU (pooled, w/o LI) | IoU (img) | IoU (place) | P | R | F1 | clDice | FP on hard neg | Best epoch | Runtime |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| a0_prev_smallunet_scratch | SmallUNet scratch (256 px, paper aug) | val | 0.60 | 0.5759 | 0.5759 | 0.5317 | 0.4654 | 0.7653 | 0.6994 | 0.7308 | 0.7040 | 0.0117 | 65 | 0:32 |
