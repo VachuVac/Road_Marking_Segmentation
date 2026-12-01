@@ -1,3 +1,4 @@
 # Rank 5: DINOv3 ViT-B/16 + DPT head
 name: dpt_dinov3_vit_b
 model: {"arch": "DPT", "encoder": "tu-vit_base_patch16_dinov3.lvd1689m"}
+train: {"workers": 20}

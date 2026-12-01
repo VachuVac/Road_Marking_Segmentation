@@ -2,4 +2,4 @@
 name: a0_prev_smallunet_scratch
 model: {"arch": "SmallUNet"}
 data: {"tile": 256, "aug": "paper"}
-train: {"lr": 0.001}
+train: {"lr": 0.001, "workers": 20}

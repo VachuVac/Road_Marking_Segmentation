@@ -1,3 +1,4 @@
 # Rank 3 (server): SegFormer MiT-B5
 name: segformer_b5
 model: {"arch": "Segformer", "encoder": "mit_b5"}
+train: {"workers": 20}

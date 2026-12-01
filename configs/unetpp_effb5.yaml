@@ -1,3 +1,4 @@
 # Rank 4: U-Net++ + EfficientNet-B5
 name: unetpp_effb5
 model: {"arch": "UnetPlusPlus", "encoder": "efficientnet-b5"}
+train: {"workers": 20}

@@ -1,3 +1,4 @@
 # Rank 1 family: DINOv3 ConvNeXt-T encoder + U-Net decoder
 name: unet_dinov3_convnext_t
 model: {"arch": "Unet", "encoder": "tu-convnext_tiny.dinov3_lvd1689m"}
+train: {"workers": 20}

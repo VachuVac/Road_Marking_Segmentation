@@ -1,3 +1,4 @@
 # Baseline: U-Net + ImageNet ResNet34 (shows the value of pretraining alone)
 name: unet_r34
 model: {"arch": "Unet", "encoder": "resnet34"}
+train: {"workers": 20}

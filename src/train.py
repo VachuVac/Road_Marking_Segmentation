@@ -29,7 +29,7 @@ DEFAULTS = {
     "data": {"tile": 512, "scale": 1.0, "k": 1, "aug": "full", "p_fg": 0.5, "p_hn": 0.2, "tiles_per_epoch": 4000},
     "train": {"epochs": 100, "batch": 16, "lr": 3e-4, "encoder_lr_mult": 0.1, "wd": 1e-4, "warmup_epochs": 2,
               "skel_weight": 0.0, "workers": 8, "amp": "bf16", "val_every": 5, "val_limit": 0, "seed": 0,
-              "plain_aug_last_frac": 0.0},
+              "plain_aug_last_frac": 0.0, "accum": 1},
     "eval": {"tile": 1024, "overlap": 0.25, "batch": 4, "thr": 0.5},
 }
 
@@ -74,7 +74,9 @@ def main():
     ds = TrainTiles(train_keys, tile=dc["tile"], scale=dc["scale"], k=dc["k"], aug=dc["aug"], p_fg=dc["p_fg"],
                     p_hn=dc["p_hn"], tiles_per_epoch=dc["tiles_per_epoch"], skeleton=tr["skel_weight"] > 0, seed=tr["seed"])
     print(f"dataset: {len(train_keys)} train images, {len(ds)} items/epoch x k={dc['k']}  (index {time.time()-t0:.0f}s)")
-    per_item = max(1, tr["batch"] // dc["k"])
+    accum = tr["accum"]  # gradient accumulation: train.batch stays the *effective* batch
+    assert tr["batch"] % accum == 0, "train.batch must be divisible by train.accum"
+    per_item = max(1, tr["batch"] // accum // dc["k"])
     dl = DataLoader(ds, batch_size=per_item, shuffle=True, num_workers=tr["workers"], collate_fn=collate_k,
                     pin_memory=True, drop_last=True, persistent_workers=tr["workers"] > 0)
 
@@ -86,7 +88,8 @@ def main():
         groups.append({"params": [p for p in model.parameters() if id(p) in enc_ids], "lr": tr["lr"] * tr["encoder_lr_mult"]})
     opt = torch.optim.AdamW(groups, weight_decay=tr["wd"])
     base_lrs = [g["lr"] for g in groups]
-    steps_per_epoch, total = len(dl), len(dl) * tr["epochs"]
+    steps_per_epoch = len(dl) // accum  # optimizer steps; leftover micro-batches at epoch end are dropped
+    total = steps_per_epoch * tr["epochs"]
     warm = steps_per_epoch * tr["warmup_epochs"]
     amp_dtype = {"bf16": torch.bfloat16, "fp16": torch.float16}.get(tr["amp"])
     scaler = torch.amp.GradScaler(enabled=amp_dtype == torch.float16)
@@ -99,7 +102,9 @@ def main():
             ds.aug = __import__("data").build_aug(dc["tile"], "d4")  # late switch-off (ablation S4); affects new workers only
         t0, losses = time.time(), []
         torch.cuda.reset_peak_memory_stats() if dev.type == "cuda" else None
-        for b in dl:
+        for i, b in enumerate(dl):
+            if i >= steps_per_epoch * accum:
+                break
             lr_f = (step + 1) / max(1, warm) if step < warm else 0.5 * (1 + math.cos(math.pi * (step - warm) / max(1, total - warm)))
             for g, bl in zip(opt.param_groups, base_lrs):
                 g["lr"] = bl * lr_f
@@ -112,10 +117,12 @@ def main():
             loss = bce_dice(logits, y, valid=b["valid"].to(dev, non_blocking=True))
             if tr["skel_weight"] > 0:
                 loss = loss + tr["skel_weight"] * skeleton_recall_loss(logits, b["skel"].to(dev))
-            opt.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
-            scaler.step(opt); scaler.update()
-            losses.append(loss.item()); step += 1
+            scaler.scale(loss / accum).backward()
+            losses.append(loss.item())
+            if (i + 1) % accum == 0:
+                scaler.step(opt); scaler.update()
+                opt.zero_grad(set_to_none=True)
+                step += 1
         peak = torch.cuda.max_memory_allocated() / 2**30 if dev.type == "cuda" else 0
         row = [epoch, step, float(np.mean(losses)), opt.param_groups[0]["lr"], round(time.time() - t0, 1), "", "", "", round(peak, 2)]
         if epoch % tr["val_every"] == 0 or epoch == tr["epochs"]:
