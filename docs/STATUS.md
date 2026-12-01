@@ -149,5 +149,6 @@ on Python 3.12 + PyTorch.
   - `setup_server.bat` passes all 7 steps.
   - The code is synced through the private GitHub repo.
   - Agent instructions are in [../CLAUDE.md](../CLAUDE.md).
-- [ ] The **clustering method** (OPJAK_VZ3_APP) is not in this repo. Is it
-      needed as a comparison?
+- [ ] **For later: the clustering code** (OPJAK_VZ3_APP). The owner will
+      ask Pavel Vrtal in person. The message and what to do with the code
+      are in [clustering_code_request.md](clustering_code_request.md).

@@ -25,7 +25,9 @@ Binary segmentation of horizontal road markings (VDZ) in individual drone photos
 - [x] ~~Pictogram review~~. Done and merged 2026-11-30 (13 066 `road_marking`).
 - [x] ~~Review the split~~. 2026-11-30: kept as of 11-18 and frozen (see
   `docs/decisions.md`).
-- [ ] **Owner: get the clustering code** (OPJAK_VZ3_APP) for the comparison.
+- [ ] **For later. Owner: get the clustering code** (OPJAK_VZ3_APP) from
+  Pavel Vrtal in person. The message is ready in
+  [docs/clustering_code_request.md](docs/clustering_code_request.md).
   If it hasn't arrived, raise it again.
 - [x] ~~Re-check the flagged labels~~. Done 2026-11-19: all re-checked, and
   yellow curb paint is now `road_marking`.
