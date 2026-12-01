@@ -1,0 +1,103 @@
+model {'arch': 'Linknet', 'encoder': 'resnet34'}  params 21.8 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
+epoch 1/100 loss 1.3163 292.6s val_pooled_iou  peak 3.69 GB
+epoch 2/100 loss 0.8663 66.3s val_pooled_iou  peak 3.69 GB
+epoch 3/100 loss 0.7003 59.9s val_pooled_iou  peak 3.69 GB
+epoch 4/100 loss 0.6134 55.6s val_pooled_iou  peak 3.69 GB
+epoch 5/100 loss 0.5887 56.4s val_pooled_iou 0.6428 peak 3.69 GB
+epoch 6/100 loss 0.5634 62.9s val_pooled_iou  peak 3.69 GB
+epoch 7/100 loss 0.5492 63.3s val_pooled_iou  peak 3.69 GB
+epoch 8/100 loss 0.5559 63.1s val_pooled_iou  peak 3.69 GB
+epoch 9/100 loss 0.5403 62.8s val_pooled_iou  peak 3.69 GB
+epoch 10/100 loss 0.5218 67.0s val_pooled_iou 0.6814 peak 3.69 GB
+epoch 11/100 loss 0.5241 53.2s val_pooled_iou  peak 3.69 GB
+epoch 12/100 loss 0.5097 62.7s val_pooled_iou  peak 3.69 GB
+epoch 13/100 loss 0.5096 61.9s val_pooled_iou  peak 3.69 GB
+epoch 14/100 loss 0.5205 61.8s val_pooled_iou  peak 3.69 GB
+epoch 15/100 loss 0.4498 59.8s val_pooled_iou 0.7258 peak 3.69 GB
+epoch 16/100 loss 0.3179 45.1s val_pooled_iou  peak 3.69 GB
+epoch 17/100 loss 0.3025 44.8s val_pooled_iou  peak 3.69 GB
+epoch 18/100 loss 0.2671 54.8s val_pooled_iou  peak 3.69 GB
+epoch 19/100 loss 0.2572 57.5s val_pooled_iou  peak 3.69 GB
+epoch 20/100 loss 0.2242 55.2s val_pooled_iou 0.7261 peak 3.69 GB
+epoch 21/100 loss 0.2322 45.8s val_pooled_iou  peak 3.69 GB
+epoch 22/100 loss 0.2420 39.8s val_pooled_iou  peak 3.69 GB
+epoch 23/100 loss 0.2286 78.4s val_pooled_iou  peak 3.69 GB
+epoch 24/100 loss 0.2257 82.7s val_pooled_iou  peak 3.69 GB
+epoch 25/100 loss 0.2254 98.3s val_pooled_iou 0.6617 peak 3.69 GB
+epoch 26/100 loss 0.2119 42.3s val_pooled_iou  peak 3.69 GB
+epoch 27/100 loss 0.2122 64.0s val_pooled_iou  peak 3.69 GB
+epoch 28/100 loss 0.2020 58.6s val_pooled_iou  peak 3.69 GB
+epoch 29/100 loss 0.2323 69.1s val_pooled_iou  peak 3.69 GB
+epoch 30/100 loss 0.1973 75.3s val_pooled_iou 0.7319 peak 3.69 GB
+epoch 31/100 loss 0.1972 48.2s val_pooled_iou  peak 3.69 GB
+epoch 32/100 loss 0.1984 42.6s val_pooled_iou  peak 3.69 GB
+epoch 33/100 loss 0.1968 42.0s val_pooled_iou  peak 3.69 GB
+epoch 34/100 loss 0.1875 48.4s val_pooled_iou  peak 3.69 GB
+epoch 35/100 loss 0.1838 68.7s val_pooled_iou 0.7189 peak 3.69 GB
+epoch 36/100 loss 0.2029 37.7s val_pooled_iou  peak 3.69 GB
+epoch 37/100 loss 0.2048 38.8s val_pooled_iou  peak 3.69 GB
+epoch 38/100 loss 0.2091 38.7s val_pooled_iou  peak 3.69 GB
+epoch 39/100 loss 0.2208 42.6s val_pooled_iou  peak 3.69 GB
+epoch 40/100 loss 0.2061 55.8s val_pooled_iou 0.7038 peak 3.69 GB
+epoch 41/100 loss 0.1907 38.1s val_pooled_iou  peak 3.69 GB
+epoch 42/100 loss 0.1838 38.1s val_pooled_iou  peak 3.69 GB
+epoch 43/100 loss 0.1935 37.8s val_pooled_iou  peak 3.69 GB
+epoch 44/100 loss 0.2064 37.5s val_pooled_iou  peak 3.69 GB
+epoch 45/100 loss 0.1881 40.4s val_pooled_iou 0.7011 peak 3.69 GB
+epoch 46/100 loss 0.1915 38.0s val_pooled_iou  peak 3.69 GB
+epoch 47/100 loss 0.1816 37.8s val_pooled_iou  peak 3.69 GB
+epoch 48/100 loss 0.1851 38.1s val_pooled_iou  peak 3.69 GB
+epoch 49/100 loss 0.1837 38.5s val_pooled_iou  peak 3.69 GB
+epoch 50/100 loss 0.1830 39.6s val_pooled_iou 0.749 peak 3.69 GB
+epoch 51/100 loss 0.1816 38.5s val_pooled_iou  peak 3.69 GB
+epoch 52/100 loss 0.1793 38.5s val_pooled_iou  peak 3.69 GB
+epoch 53/100 loss 0.1767 38.2s val_pooled_iou  peak 3.69 GB
+epoch 54/100 loss 0.1841 49.1s val_pooled_iou  peak 3.69 GB
+epoch 55/100 loss 0.1888 49.0s val_pooled_iou 0.6826 peak 3.69 GB
+epoch 56/100 loss 0.1759 38.0s val_pooled_iou  peak 3.69 GB
+epoch 57/100 loss 0.1676 47.6s val_pooled_iou  peak 3.69 GB
+epoch 58/100 loss 0.1776 47.8s val_pooled_iou  peak 3.69 GB
+epoch 59/100 loss 0.1765 39.8s val_pooled_iou  peak 3.69 GB
+epoch 60/100 loss 0.1722 38.0s val_pooled_iou 0.7041 peak 3.69 GB
+epoch 61/100 loss 0.1742 52.0s val_pooled_iou  peak 3.69 GB
+epoch 62/100 loss 0.1646 44.2s val_pooled_iou  peak 3.69 GB
+epoch 63/100 loss 0.1667 39.1s val_pooled_iou  peak 3.69 GB
+epoch 64/100 loss 0.1562 39.0s val_pooled_iou  peak 3.69 GB
+epoch 65/100 loss 0.1527 38.6s val_pooled_iou 0.7 peak 3.69 GB
+epoch 66/100 loss 0.1625 71.0s val_pooled_iou  peak 3.69 GB
+epoch 67/100 loss 0.1589 42.0s val_pooled_iou  peak 3.69 GB
+epoch 68/100 loss 0.1638 38.8s val_pooled_iou  peak 3.69 GB
+epoch 69/100 loss 0.1474 38.8s val_pooled_iou  peak 3.69 GB
+epoch 70/100 loss 0.1677 38.2s val_pooled_iou 0.7428 peak 3.69 GB
+epoch 71/100 loss 0.1535 57.9s val_pooled_iou  peak 3.69 GB
+epoch 72/100 loss 0.1624 56.2s val_pooled_iou  peak 3.69 GB
+epoch 73/100 loss 0.1644 39.0s val_pooled_iou  peak 3.69 GB
+epoch 74/100 loss 0.1602 39.3s val_pooled_iou  peak 3.69 GB
+epoch 75/100 loss 0.1563 38.3s val_pooled_iou 0.7211 peak 3.69 GB
+epoch 76/100 loss 0.1697 56.8s val_pooled_iou  peak 3.69 GB
+epoch 77/100 loss 0.1559 56.5s val_pooled_iou  peak 3.69 GB
+epoch 78/100 loss 0.1559 51.5s val_pooled_iou  peak 3.69 GB
+epoch 79/100 loss 0.1581 39.3s val_pooled_iou  peak 3.69 GB
+epoch 80/100 loss 0.1444 44.1s val_pooled_iou 0.7339 peak 3.69 GB
+epoch 81/100 loss 0.1524 56.8s val_pooled_iou  peak 3.69 GB
+epoch 82/100 loss 0.1503 56.3s val_pooled_iou  peak 3.69 GB
+epoch 83/100 loss 0.1388 65.1s val_pooled_iou  peak 3.69 GB
+epoch 84/100 loss 0.1539 50.7s val_pooled_iou  peak 3.69 GB
+epoch 85/100 loss 0.1556 39.4s val_pooled_iou 0.7332 peak 3.69 GB
+epoch 86/100 loss 0.1382 57.7s val_pooled_iou  peak 3.69 GB
+epoch 87/100 loss 0.1581 55.5s val_pooled_iou  peak 3.69 GB
+epoch 88/100 loss 0.1405 55.8s val_pooled_iou  peak 3.69 GB
+epoch 89/100 loss 0.1507 45.7s val_pooled_iou  peak 3.69 GB
+epoch 90/100 loss 0.1418 38.0s val_pooled_iou 0.7367 peak 3.69 GB
+epoch 91/100 loss 0.1499 69.9s val_pooled_iou  peak 3.69 GB
+epoch 92/100 loss 0.1434 60.5s val_pooled_iou  peak 3.69 GB
+epoch 93/100 loss 0.1387 57.6s val_pooled_iou  peak 3.69 GB
+epoch 94/100 loss 0.1483 46.4s val_pooled_iou  peak 3.69 GB
+epoch 95/100 loss 0.1528 44.5s val_pooled_iou 0.7391 peak 3.69 GB
+epoch 96/100 loss 0.1583 54.5s val_pooled_iou  peak 3.69 GB
+epoch 97/100 loss 0.1480 54.9s val_pooled_iou  peak 3.69 GB
+epoch 98/100 loss 0.1518 54.6s val_pooled_iou  peak 3.69 GB
+epoch 99/100 loss 0.1528 40.7s val_pooled_iou  peak 3.69 GB
+epoch 100/100 loss 0.1452 39.6s val_pooled_iou 0.7292 peak 3.69 GB
+done. best val pooled IoU 0.7490 -> F:\AI_FINAL\runs\linknet_r34
