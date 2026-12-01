@@ -54,7 +54,12 @@ The script is safe to rerun.
 - **Hugging Face:** the server is logged in as the owner's account (`hf
   auth whoami`), which also covers gated models (DINOv3, SAM 3). If
   downloads fail with 401, even for public weights, the stored token has
-  expired. Run `.venv\Scripts\hf auth login` with a valid token.
+  expired. Create a new **Read** token on huggingface.co (a Fine-grained
+  one also needs read access to public gated repos), then run
+  `F:\AI_FINAL\.venv\Scripts\hf.exe auth login --force` in a normal
+  terminal. Answer **n** to "add as git credential". `.venv` is a uv venv,
+  not a conda env, so no activation is needed with the full path.
+  The token was last replaced on 2026-12-01 (Read token `AI_FINAL`).
 - **The symlink warning** from `huggingface_hub` is harmless (Windows
   without Developer Mode).
 

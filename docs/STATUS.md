@@ -149,6 +149,18 @@ on Python 3.12 + PyTorch.
   - `setup_server.bat` passes all 7 steps.
   - The code is synced through the private GitHub repo.
   - Agent instructions are in [../CLAUDE.md](../CLAUDE.md).
+- [x] **Server readiness check (12-01, end of day).** The laptop is retired,
+      and all work continues on the server. Verified:
+  - **Gates closed:** `merge_log.csv` exists, `data/vdz_review/` is gone,
+    and the split is frozen.
+  - **Data:** 1227 images in `data/vdz` and 1227 mask PNGs.
+  - **Environment:** `.venv` has torch 2.11.0+cu128 with CUDA and sees 4
+    GPUs; `test_metrics.py` prints 4× ok. The server has 64 CPUs.
+  - **Git:** `F:\AI_FINAL` tracks `origin/main`, and pushing works.
+  - **Hugging Face:** the expired token was replaced with a new **Read**
+    token named `AI_FINAL`. `hf auth whoami` works, and the `config.json`
+    files of all 5 DINOv3 encoders (gated) and ConvNeXt-T in22k download.
+  - **Next:** start phase 1 with `a0_prev_smallunet_scratch` on GPU 1.
 - [ ] **For later: the clustering code** (OPJAK_VZ3_APP). The owner will
       ask Pavel Vrtal in person. The message and what to do with the code
       are in [clustering_code_request.md](clustering_code_request.md).
