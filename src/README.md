@@ -1,6 +1,6 @@
 ﻿# src
 
-Run with the project venv: `.venv/Scripts/python` on Windows, `.venv/bin/python` on the server.
+Run with the project venv: `.venv\Scripts\python` (laptop and server both run Windows).
 Training and evaluation scripts are run from inside `src/`.
 
 | Script | What it does |

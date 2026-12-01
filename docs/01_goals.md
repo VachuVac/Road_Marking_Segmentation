@@ -38,8 +38,8 @@ scope here.
 ## Constraints
 - Academic research. Licences are not a selection criterion, but citations
   and attributions are required.
-- Develop on the laptop (RTX 3060, 6 GB) and train on the server (~60 GB
-  VRAM).
+- Developed on the laptop (RTX 3060, 6 GB). Training happens on the
+  Windows server (4× RTX A5000, 24 GB each), one run per GPU.
 - Accident locations are sensitive. EXIF GPS is never written out.
 
 ## Open questions

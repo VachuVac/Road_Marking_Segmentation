@@ -1,6 +1,6 @@
 # Models
 
-## Ranking for the server (~60 GB VRAM), 2026-11-18
+## Ranking for the server, 2026-11-18 (written for ~60 GB; the server has 4× 24 GB, and every config fits on one card)
 GPU memory is no longer a constraint: the laptop is only for setup. The
 ranking weighs two things: **generalising to new places** (the old model's
 failure, which pretrained features help with) and **thin-line resolution**

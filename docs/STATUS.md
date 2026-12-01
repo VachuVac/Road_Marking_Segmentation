@@ -1,7 +1,18 @@
-# Project status: what was established on 2026-11-18
+# Project status
 
-This is a one-page summary. Details are in the linked docs, and the reasons
-for each decision are in [decisions.md](decisions.md).
+**Now (2026-12-01):**
+- The work has moved to the Windows server (`F:\AI_FINAL`, 4× A5000
+  24 GB), and the setup is verified. See
+  [SERVER_SETUP.md](SERVER_SETUP.md) §1–2.
+- The data is final: the curated dataset `data/vdz/` holds 13 066
+  `road_marking`, and the split is frozen.
+- **Next:** phase 1 of the experiment plan (SERVER_SETUP §4). Start with
+  the bar, `a0_prev_smallunet_scratch`, and `unet_r34`.
+- No real training run exists yet.
+
+This is a one-page summary of what was established from 2026-11-18 on.
+Details are in the linked docs, and the reasons for each decision are in
+[decisions.md](decisions.md).
 
 ## 1. Starting point
 - **Previous work is frozen** in `before_our_work/`. Never edit it. Review:
@@ -65,7 +76,8 @@ for each decision are in [decisions.md](decisions.md).
   training**.
 
 ## 5. Models: [03_models.md](03_models.md), [report](research/reports/Road%20marking%20segmentation%20model%20candidates.md)
-Ranking for the server (~60 GB VRAM):
+Ranking (written for "~60 GB VRAM"; the server turned out to have 4× 24 GB.
+Every config fits on one card):
 1. DINOv3 encoder + U-Net-style decoder
 2. nnU-Net v2 (2D)
 3. SegFormer-B5
@@ -132,9 +144,10 @@ on Python 3.12 + PyTorch.
 - [x] **Owner gates (11-30):** pictogram review merged (13 066
       `road_marking`), `data/vdz_review/` deleted, split kept as of 11-18
       and frozen. Masks rebuilt.
-- [ ] **Move to the server:** two zips, `AI_FINAL_current_work.zip` (our
-      work, including `data/raw`) and `AI_FINAL_previous_work.zip`
-      (`before_our_work/`, backup only). See SERVER_SETUP §1.
-      Agent instructions are in [../CLAUDE.md](../CLAUDE.md).
+- [x] **Move to the server (12-01):**
+  - Two zips, verified and unpacked.
+  - `setup_server.bat` passes all 7 steps.
+  - The code is synced through the private GitHub repo.
+  - Agent instructions are in [../CLAUDE.md](../CLAUDE.md).
 - [ ] The **clustering method** (OPJAK_VZ3_APP) is not in this repo. Is it
       needed as a comparison?
