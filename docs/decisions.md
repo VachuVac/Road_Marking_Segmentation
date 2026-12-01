@@ -8,6 +8,43 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-01: How the experiment plan is run (owner Q&A before phase 1)
+- **Context:** Gates are closed and the server is verified. Before any real
+  training, the owner answered six questions about running SERVER_SETUP §4.
+- **Decision:**
+  - **Autonomy:** the agent runs phases 1→2→3 on val end to end, with no
+    check-ins. After each run it writes the docs, commits and pushes. It
+    **stops before any test scoring**, shows the val leaderboard, and the
+    owner approves the 2–3 final models.
+  - **GPUs:** use GPUs 1–3, one run each. **GPU 0 stays free at all times.**
+    Don't ask about long runtimes. The owner watches the server and stops
+    the agent if something is wrong.
+  - **One fixed recipe for phase 1:** 100 epochs × 4000 tiles, `aug: full`,
+    best checkpoint by val pooled IoU, for every architecture.
+    `a0_prev_smallunet_scratch` keeps its own paper recipe (256 px, `paper`
+    aug, lr 1e-3), because it stands for the previous author's method.
+  - **Batch:** the effective batch is 16 everywhere. Models that don't fit
+    16 in 24 GB (at least `dpt_dinov3_vit_l`, possibly
+    `unet_dinov3_convnext_l`) use **gradient accumulation**, a new
+    `train.accum` (default 1), with `train.batch` staying the *effective*
+    batch. The owner left the choice to the agent; accumulation was
+    preferred over batch+LR scaling (keeps the comparison fair) and over
+    dropping ViT-L.
+  - **Roster:** all 15 configs at seed 0, ordered cheap → expensive. Then
+    seed 1 for the top 3 and for `a0`. nnU-Net v2 runs as a separate track
+    (export ~40 GB; F: had 409 GB free) once a GPU is free.
+  - **Bar is a soft goal:** the aim is the best model we can get, not a
+    formal "beats a0" test. Report how far above (or how close to) `a0` we
+    get.
+  - **Orchestration:** one orchestrator session owns the GPU queue
+    (launches, watches, chooses what's next). Subagents do bounded side
+    work: a post-run agent per finished run (val threshold sweep, results
+    table row, experiment README, copy to `models/` if a finalist), and an
+    nnU-Net setup agent. **Subagents never touch test, labels or the
+    split.**
+- **Consequences:** the plan is in [ORCHESTRATION.md](ORCHESTRATION.md).
+  `train.py` needs `train.accum` before the large models run.
+
 ## 2026-11-18: Academic, non-commercial use only
 - **Context:** The research flagged weights and datasets limited to
   non-commercial use (NVIDIA SegFormer, Mask2Former, SkyScapes, UAVid,

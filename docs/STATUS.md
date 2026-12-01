@@ -9,6 +9,11 @@
 - **Next:** phase 1 of the experiment plan (SERVER_SETUP §4). Start with
   the bar, `a0_prev_smallunet_scratch`, and `unet_r34`.
 - No real training run exists yet.
+- **How it's run (owner, 12-01):** an orchestrator session runs phases 1–3
+  autonomously on val, using GPUs 1–3 (GPU 0 always free), and stops before
+  test for the owner to pick the finals. Brief:
+  [ORCHESTRATION.md](ORCHESTRATION.md). Reasons: [decisions.md](decisions.md)
+  12-01. Step 0 is `train.accum` in `train.py` (not yet done).
 
 This is a one-page summary of what was established from 2026-11-18 on.
 Details are in the linked docs, and the reasons for each decision are in

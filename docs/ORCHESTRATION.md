@@ -1,0 +1,96 @@
+# Orchestrator brief: running the experiment plan
+
+For the agent session that orchestrates the training. Read with
+[../CLAUDE.md](../CLAUDE.md), [SERVER_SETUP.md](SERVER_SETUP.md) §3–4 and the
+2026-12-01 entry in [decisions.md](decisions.md). Written 2026-12-01; no real
+training run exists yet.
+
+## Ground rules (owner, 2026-12-01)
+- **Run autonomously on val.** Don't ask about runtimes. The owner watches
+  the server and stops you if something is wrong.
+- **GPUs 1–3 only**, one run per GPU. GPU 0 stays free at all times.
+- **Stop before test.** When phases 1–3 are done, show the owner the val
+  leaderboard. The owner picks the 2–3 finals, and only then runs
+  `evaluate.py --final`, once each.
+- **Bar = soft goal.** We want the best model. Report the margin over `a0`
+  (or how close we got).
+- After each run: follow the CLAUDE.md work loop (results row, experiment
+  README, commit and push).
+
+## Facts found while planning
+- The label issues in `docs/label_issues.md` were all fixed by the owner on
+  11-19. `evaluate.py` still reports with and without those images.
+- Defaults in `src/train.py`: 100 epochs × 4000 tiles (`data.tiles_per_epoch`),
+  batch 16, 512 px tiles, val every 5 epochs on whole val images, bf16.
+- The server has 64 CPUs. With 3 runs at once, give each run about 20
+  `train.workers` (the config default is 8; JPEG decoding is the
+  bottleneck).
+- F: had 409 GB free, enough for the nnU-Net export (~40 GB).
+- `train.py` writes `runs/<name>/` from the config's `name`. For seed 1,
+  copy the config with `name: <name>_s1` and `train: {seed: 1}`.
+- Set `CUDA_DEVICE_ORDER=PCI_BUS_ID` alongside `CUDA_VISIBLE_DEVICES`, so
+  the GPU numbers match `nvidia-smi` and GPU 0 really stays free.
+
+## Step 0: `train.accum` (needed before the large models)
+Not implemented yet. In `src/train.py`:
+- Add `"accum": 1` to the `train` defaults. `train.batch` stays the
+  **effective** batch; each forward pass sees `batch // accum` tiles
+  (`per_item = batch // accum // k`).
+- Divide the loss by `accum`, and run `zero_grad` / `step` / `update` every
+  `accum` micro-batches.
+- The LR schedule counts optimizer steps: `steps_per_epoch = len(dl) // accum`.
+  Drop the leftover micro-batches at the end of an epoch.
+- Smoke-test with `accum: 2` (`--smoke` sets batch 2, so per item 1), and
+  check that `accum: 1` behaves exactly as before. Commit.
+- Apply it per config, once the peak VRAM at batch 16 is known (smoke
+  numbers at batch 2: ViT-L 8.5 GB, ConvNeXt-L 5.6 GB → at batch 16 both
+  likely exceed 24 GB; try `accum: 2`, or 4 for ViT-L).
+
+`a0` and `unet_r34` don't need accum and can start before step 0 is done.
+
+## Phase 1 queue (seed 0, cheap → expensive)
+1. `a0_prev_smallunet_scratch` (bar)
+2. `unet_r34`
+3. `linknet_r34`
+4. `unet_hrnet_w18`
+5. `deeplabv3plus_r50`
+6. `segformer_b2`
+7. `unet_convnext_t_in22k`
+8. `unet_dinov3_convnext_t`
+9. `unetpp_effb5`
+10. `segformer_b5`
+11. `unet_dinov3_convnext_b`
+12. `upernet_dinov3_convnext_b`
+13. `dpt_dinov3_vit_b`
+14. `unet_dinov3_convnext_l` (accum)
+15. `dpt_dinov3_vit_l` (accum)
+
+Then **seed 1** for the top 3 by val pooled IoU and for `a0`.
+
+**nnU-Net v2 track:** a subagent installs it, exports with
+`python src/to_nnunet.py --out <nnUNet_raw>` (commands in the script's
+docstring, our train/val as fold 0), and trains 2D fold 0 when a GPU is
+free. Score with `evaluate.py ../runs/nnunet --split val --pred-dir <val_pred>`.
+
+## Phases 2–3 (on the best 1–2 models), as in SERVER_SETUP §4
+- Phase 2 (augmentation): `data.aug` paper → d4 → affine → photo → full;
+  `train.plain_aug_last_frac: 0.1`; `data.k: 3`; TTA (`evaluate.py --tta`,
+  on val).
+- Phase 3 (recipe): `train.skel_weight: 1.0`; `data.scale: 0.5`; a longer
+  schedule.
+
+## Division of work
+- **Orchestrator:** owns the GPU queue. Launches each run in the
+  background, watches for it to finish, and starts the next run on that
+  GPU.
+- **Post-run subagent** (one per finished run):
+  - `evaluate.py <run> --split val --sweep`
+  - a row in `docs/04_evaluation.md`
+  - `experiments/<name>/README.md` from `_TEMPLATE.md`
+  - a finalist: copy to `models/<name>/` with its config and val summary
+  - commit and push (code, docs, results only)
+- **nnU-Net subagent:** the track above.
+- **Subagents never** run test, edit labels or the split, or delete
+  anything outside `runs/`.
+- Keep [STATUS.md](STATUS.md) current, and log trade-offs in
+  [decisions.md](decisions.md).
