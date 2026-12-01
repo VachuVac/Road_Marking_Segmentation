@@ -4,13 +4,16 @@
 before_our_work/
 data/*
 !data/README.md
-runs/
-models/*
-!models/README.md
+# runs/ and models/: keep configs, histories and eval summaries; never weights or images
+runs/*smoke*/
+runs/_preview/
+runs/**/*.jpg
+runs/**/*.png
 *.pt
 *.pth
 *.ckpt
 *.onnx
+*.safetensors
 *.zip
 
 # previous author's article and its extracted figures (our Markdown write-ups are kept)
