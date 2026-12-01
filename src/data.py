@@ -8,7 +8,8 @@ centre sampling -> ~920 px window -> D4 -> one Affine (p .3) -> CenterCrop 512 -
 -> noise -> mask threshold. Marking and valid (= not ignore) masks are warped linearly as 0/255, thresholded at 128.
 Augmentation is online and train-only; val/test are read whole by evaluate.py.
 """
-import functools, random
+import functools, os, random
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import albumentations as A
@@ -57,6 +58,37 @@ def load_mask(key):
     return m
 
 
+def _decoded_paths(key):
+    mp = mask_path(key)
+    d = ROOT / "data" / "cache" / "decoded" / mp.parent.name
+    return (image_path(key), d / (mp.stem + "_img.npy"), load_image), (mp, d / (mp.stem + "_mask.npy"), load_mask)
+
+
+def build_decoded(key):
+    """Raw uint8 copies of image and mask (data/cache/decoded/), so training crops don't decode the whole JPEG/PNG.
+
+    Pixel-identical to load_image/load_mask; rebuilt when the source file is newer (e.g. after a label change).
+    """
+    for src, f, loader in _decoded_paths(key):
+        if f.is_file() and f.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_name(f"{f.name}.{os.getpid()}.tmp")
+        with open(tmp, "wb") as fh:
+            np.save(fh, loader(key))
+        os.replace(tmp, f)  # atomic: concurrent runs may build the same file
+
+
+def load_decoded(key):
+    """(image, mask) as read-only memory maps of the decoded cache; call build_decoded first."""
+    (_, fi, _), (_, fm, _) = _decoded_paths(key)
+    return np.load(fi, mmap_mode="r"), np.load(fm, mmap_mode="r")
+
+
+def worker_init(_):
+    cv2.setNumThreads(1)  # many loader workers per run: keep OpenCV from oversubscribing the CPUs
+
+
 def normalize(img_u8):
     return ((img_u8.astype(np.float32) / 255.0 - MEAN) / STD).transpose(2, 0, 1)
 
@@ -101,6 +133,8 @@ class TrainTiles(Dataset):
         self.aug = build_aug(tile, aug)
         self.seed = seed
         self.centres = [self._centres(k_) for k_ in keys]  # subsampled pixel coords per class, for sampling
+        with ThreadPoolExecutor(16) as ex:
+            list(ex.map(build_decoded, keys))
 
     @staticmethod
     def _centres(key, stride=8):
@@ -126,7 +160,7 @@ class TrainTiles(Dataset):
         h, w = m.shape
         y0 = int(np.clip(cy - win // 2, 0, max(0, h - win)))
         x0 = int(np.clip(cx - win // 2, 0, max(0, w - win)))
-        ci, cm = img[y0:y0 + win, x0:x0 + win], m[y0:y0 + win, x0:x0 + win]
+        ci, cm = np.array(img[y0:y0 + win, x0:x0 + win]), np.array(m[y0:y0 + win, x0:x0 + win])  # copy out of memmap
         if ci.shape[0] < win or ci.shape[1] < win:  # image smaller than window: reflect-pad image, mask stays 0
             ph, pw = win - ci.shape[0], win - ci.shape[1]
             ci = cv2.copyMakeBorder(ci, 0, ph, 0, pw, cv2.BORDER_REFLECT_101)
@@ -137,7 +171,7 @@ class TrainTiles(Dataset):
         rng = random.Random((self.seed, idx, torch.initial_seed()).__hash__())
         i = rng.randrange(len(self.keys))
         key = self.keys[i]
-        img, lab = load_image(key), load_mask(key)
+        img, lab = load_decoded(key)
         fg, hn, _, _ = self.centres[i]
         win = int(round(self.window / self.scale))
         xs, ys, vs, ss = [], [], [], []

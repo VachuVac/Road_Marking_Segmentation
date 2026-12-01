@@ -111,3 +111,4 @@ Newest last. One line per event: date, GPU, run, started/finished, val pooled Io
 - 2026-12-01: configs get `train.workers: 20` (3 runs share 64 CPUs).
 - 2026-12-01: GPU 1 `a0_prev_smallunet_scratch` started; GPU 2 `unet_r34` started; GPU 3 `linknet_r34` started. About 180 s/epoch, CPU-bound (GPU util ~0 %), so about 5 h per run.
 - 2026-12-01: step 0 done: `train.accum` in `train.py`. Smoke with accum 2 gives 8 optimizer steps from 16 micro-batches, with the same LR schedule. Accum 1 matches the old code within run-to-run noise (old vs old differs more than old vs new).
+- 2026-12-01: loader fix: decoded-image cache plus 1 OpenCV thread per worker (decisions.md 12-01), 391 → 42 ms per tile. The 3 runs were killed about 40 min in and restarted on the same GPUs.

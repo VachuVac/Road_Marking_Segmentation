@@ -14,7 +14,7 @@ import torch
 import yaml
 from torch.utils.data import DataLoader
 
-from data import TrainTiles, collate_k, load_image, load_mask, normalize, read_split, ROOT
+from data import TrainTiles, collate_k, load_image, load_mask, normalize, read_split, worker_init, ROOT
 from metrics import bce_dice, image_metrics, predict_image, skeleton_recall_loss, summarize
 from models import build_model, param_count
 
@@ -77,7 +77,7 @@ def main():
     accum = tr["accum"]  # gradient accumulation: train.batch stays the *effective* batch
     assert tr["batch"] % accum == 0, "train.batch must be divisible by train.accum"
     per_item = max(1, tr["batch"] // accum // dc["k"])
-    dl = DataLoader(ds, batch_size=per_item, shuffle=True, num_workers=tr["workers"], collate_fn=collate_k,
+    dl = DataLoader(ds, batch_size=per_item, shuffle=True, num_workers=tr["workers"], collate_fn=collate_k, worker_init_fn=worker_init,
                     pin_memory=True, drop_last=True, persistent_workers=tr["workers"] > 0)
 
     # lower LR for pretrained encoders (smp models expose .net.encoder)

@@ -8,6 +8,26 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-01: Decoded-image cache for training tiles (55 GB on disk)
+- **Context:** the first phase 1 runs were CPU-bound: about 180 s/epoch with
+  the GPUs near 0 %, so about 5 h even for `unet_r34`. Each training tile
+  decoded the whole 5280×3956 JPEG (~300 ms) and mask PNG (~100 ms) just to
+  crop a ~920 px window. OpenCV also used 64 threads in each of the 60
+  loader workers.
+- **Options considered:** more workers (no spare CPUs); fewer tiles per
+  epoch (changes the fixed recipe); a raw decoded cache read with memory
+  maps.
+- **Decision:** `TrainTiles` keeps raw uint8 copies of train images and
+  masks in `data/cache/decoded/` (built at startup, rebuilt when the source
+  is newer, as the centres cache is) and crops from memory maps. Loader
+  workers run OpenCV with 1 thread. The crops are pixel-identical to the old
+  loader (checked with augmentation off, including scale 0.5, k 3 and the
+  skeleton). An item takes 42 ms instead of 391 ms. The first three runs
+  were restarted on the new loader about 40 min in.
+- **Consequences:** about 55 G of disk for the 861 train images (F: had
+  409 GB free). Val and test reading in `evaluate.py` is unchanged.
+  `data/cache/` can be deleted at any time; it rebuilds itself.
+
 ## 2026-12-01: How the experiment plan is run (owner Q&A before phase 1)
 - **Context:** Gates are closed and the server is verified. Before any real
   training, the owner answered six questions about running SERVER_SETUP §4.
