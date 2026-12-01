@@ -1,0 +1,138 @@
+"""Train one configuration.
+
+  .venv/Scripts/python src/train.py --config configs/unet_r34.yaml
+  .venv/Scripts/python src/train.py --config configs/unet_r34.yaml --smoke     # a few steps + 2 val images
+
+Writes runs/<name>/: config.yaml, history.csv, best.pt (by val pooled IoU), last.pt, val_best.json.
+Validation = whole val images, sliding window, threshold 0.5 (threshold tuning happens in evaluate.py on val).
+"""
+import argparse, csv, json, math, os, random, time
+from pathlib import Path
+
+import numpy as np
+import torch
+import yaml
+from torch.utils.data import DataLoader
+
+from data import TrainTiles, collate_k, load_image, load_mask, normalize, read_split, ROOT
+from metrics import bce_dice, image_metrics, predict_image, skeleton_recall_loss, summarize
+from models import build_model, param_count
+
+
+def deep_update(d, u):
+    for k, v in u.items():
+        d[k] = deep_update(d.get(k, {}), v) if isinstance(v, dict) else v
+    return d
+
+
+DEFAULTS = {
+    "data": {"tile": 512, "scale": 1.0, "k": 1, "aug": "full", "p_fg": 0.5, "p_hn": 0.2, "tiles_per_epoch": 4000},
+    "train": {"epochs": 100, "batch": 16, "lr": 3e-4, "encoder_lr_mult": 0.1, "wd": 1e-4, "warmup_epochs": 2,
+              "skel_weight": 0.0, "workers": 8, "amp": "bf16", "val_every": 5, "val_limit": 0, "seed": 0,
+              "plain_aug_last_frac": 0.0},
+    "eval": {"tile": 1024, "overlap": 0.25, "batch": 4, "thr": 0.5},
+}
+
+
+def validate(model, keys, ev, scale, limit=0):
+    model.eval()
+    rows = []
+    for key in (keys[:limit] if limit else keys):
+        prob = predict_image(model, normalize(load_image(key)), tile=ev["tile"], overlap=ev["overlap"],
+                             batch=ev["batch"], scale=scale)
+        r = image_metrics(prob, load_mask(key), ev["thr"], cldice=False)
+        r["image"] = key
+        rows.append(r)
+    model.train()
+    return summarize(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--smoke", action="store_true", help="tiny run to test the pipeline")
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    cfg = deep_update(json.loads(json.dumps(DEFAULTS)), yaml.safe_load(open(a.config, encoding="utf-8")))
+    if a.smoke:
+        deep_update(cfg, {"data": {"tiles_per_epoch": 16 * cfg["data"]["k"]},
+                          "train": {"epochs": 2, "batch": 2, "workers": 0, "val_every": 1, "val_limit": 2, "warmup_epochs": 0}})
+    tr, ev, dc = cfg["train"], cfg["eval"], cfg["data"]
+    out = Path(a.out or ROOT / "runs" / (cfg["name"] + ("_smoke" if a.smoke else "")))
+    out.mkdir(parents=True, exist_ok=True)
+    yaml.safe_dump(cfg, open(out / "config.yaml", "w", encoding="utf-8"), sort_keys=False)
+
+    random.seed(tr["seed"]); np.random.seed(tr["seed"]); torch.manual_seed(tr["seed"])
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = build_model(cfg["model"]).to(dev)
+    if cfg["model"].get("channels_last"):
+        model = model.to(memory_format=torch.channels_last)
+    print(f"model {cfg['model']}  params {param_count(model):.1f} M  device {dev}")
+
+    train_keys, val_keys = read_split("train"), read_split("val")
+    t0 = time.time()
+    ds = TrainTiles(train_keys, tile=dc["tile"], scale=dc["scale"], k=dc["k"], aug=dc["aug"], p_fg=dc["p_fg"],
+                    p_hn=dc["p_hn"], tiles_per_epoch=dc["tiles_per_epoch"], skeleton=tr["skel_weight"] > 0, seed=tr["seed"])
+    print(f"dataset: {len(train_keys)} train images, {len(ds)} items/epoch x k={dc['k']}  (index {time.time()-t0:.0f}s)")
+    per_item = max(1, tr["batch"] // dc["k"])
+    dl = DataLoader(ds, batch_size=per_item, shuffle=True, num_workers=tr["workers"], collate_fn=collate_k,
+                    pin_memory=True, drop_last=True, persistent_workers=tr["workers"] > 0)
+
+    # lower LR for pretrained encoders (smp models expose .net.encoder)
+    enc = getattr(getattr(model, "net", model), "encoder", None)
+    enc_ids = {id(p) for p in enc.parameters()} if enc is not None and cfg["model"].get("weights", "imagenet") else set()
+    groups = [{"params": [p for p in model.parameters() if id(p) not in enc_ids], "lr": tr["lr"]}]
+    if enc_ids:
+        groups.append({"params": [p for p in model.parameters() if id(p) in enc_ids], "lr": tr["lr"] * tr["encoder_lr_mult"]})
+    opt = torch.optim.AdamW(groups, weight_decay=tr["wd"])
+    base_lrs = [g["lr"] for g in groups]
+    steps_per_epoch, total = len(dl), len(dl) * tr["epochs"]
+    warm = steps_per_epoch * tr["warmup_epochs"]
+    amp_dtype = {"bf16": torch.bfloat16, "fp16": torch.float16}.get(tr["amp"])
+    scaler = torch.amp.GradScaler(enabled=amp_dtype == torch.float16)
+
+    hist = open(out / "history.csv", "w", newline="", encoding="utf-8")
+    w = csv.writer(hist); w.writerow(["epoch", "step", "loss", "lr", "sec", "val_pooled_iou", "val_iou_img", "val_f1_img", "peak_gb"])
+    best, step = -1.0, 0
+    for epoch in range(1, tr["epochs"] + 1):
+        if tr["plain_aug_last_frac"] and epoch > tr["epochs"] * (1 - tr["plain_aug_last_frac"]):
+            ds.aug = __import__("data").build_aug(dc["tile"], "d4")  # late switch-off (ablation S4); affects new workers only
+        t0, losses = time.time(), []
+        torch.cuda.reset_peak_memory_stats() if dev.type == "cuda" else None
+        for b in dl:
+            lr_f = (step + 1) / max(1, warm) if step < warm else 0.5 * (1 + math.cos(math.pi * (step - warm) / max(1, total - warm)))
+            for g, bl in zip(opt.param_groups, base_lrs):
+                g["lr"] = bl * lr_f
+            x, y = b["image"].to(dev, non_blocking=True), b["mask"].to(dev, non_blocking=True)
+            if cfg["model"].get("channels_last"):
+                x = x.to(memory_format=torch.channels_last)
+            with torch.autocast(dev.type, dtype=amp_dtype or torch.float32, enabled=amp_dtype is not None and dev.type == "cuda"):
+                logits = model(x)
+            logits = logits.float()
+            loss = bce_dice(logits, y, valid=b["valid"].to(dev, non_blocking=True))
+            if tr["skel_weight"] > 0:
+                loss = loss + tr["skel_weight"] * skeleton_recall_loss(logits, b["skel"].to(dev))
+            opt.zero_grad(set_to_none=True)
+            scaler.scale(loss).backward()
+            scaler.step(opt); scaler.update()
+            losses.append(loss.item()); step += 1
+        peak = torch.cuda.max_memory_allocated() / 2**30 if dev.type == "cuda" else 0
+        row = [epoch, step, float(np.mean(losses)), opt.param_groups[0]["lr"], round(time.time() - t0, 1), "", "", "", round(peak, 2)]
+        if epoch % tr["val_every"] == 0 or epoch == tr["epochs"]:
+            s = validate(model, val_keys, ev, dc["scale"], tr["val_limit"])
+            row[5:8] = [round(s["pooled_iou"], 4), round(s["iou_img_mean"], 4), round(s["f1_img_mean"], 4)]
+            if s["pooled_iou"] > best:
+                best = s["pooled_iou"]
+                if not a.smoke:  # smoke runs only prove the pipeline; checkpoints would just eat disk
+                    torch.save({"model": model.state_dict(), "cfg": cfg, "epoch": epoch}, out / "best.pt")
+                json.dump({"epoch": epoch, **s}, open(out / "val_best.json", "w"), indent=2)
+        w.writerow(row); hist.flush()
+        print(f"epoch {epoch}/{tr['epochs']} loss {row[2]:.4f} {row[4]}s val_pooled_iou {row[5]} peak {row[8]} GB", flush=True)
+        if not a.smoke:
+            torch.save({"model": model.state_dict(), "cfg": cfg, "epoch": epoch}, out / "last.pt")
+    print(f"done. best val pooled IoU {best:.4f} -> {out}")
+
+
+if __name__ == "__main__":
+    os.environ.setdefault("TORCH_CUDNN_V8_API_ENABLED", "1")
+    main()

@@ -1,0 +1,3 @@
+# Rank 1 (server): DINOv3 ConvNeXt-L + U-Net decoder
+name: unet_dinov3_convnext_l
+model: {"arch": "Unet", "encoder": "tu-convnext_large.dinov3_lvd1689m"}

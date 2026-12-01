@@ -1,0 +1,3 @@
+# Control: DeepLabV3+ ResNet50
+name: deeplabv3plus_r50
+model: {"arch": "DeepLabV3Plus", "encoder": "resnet50"}

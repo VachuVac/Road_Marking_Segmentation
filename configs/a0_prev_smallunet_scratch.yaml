@@ -1,0 +1,5 @@
+# Previous author's approach: scratch SmallUNet, 256 px tiles, H/V flips only
+name: a0_prev_smallunet_scratch
+model: {"arch": "SmallUNet"}
+data: {"tile": 256, "aug": "paper"}
+train: {"lr": 0.001}

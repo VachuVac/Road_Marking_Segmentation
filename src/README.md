@@ -1,0 +1,25 @@
+﻿# src
+
+Run with the project venv: `.venv/Scripts/python` on Windows, `.venv/bin/python` on the server.
+Training and evaluation scripts are run from inside `src/`.
+
+| Script | What it does |
+|---|---|
+| `make_splits.py` | Place-based train/val/test split from EXIF GPS and date. GPS stays in memory only. Writes `data/splits/` |
+| `audit_data.py` | Marking widths, sizes and counts per split. Writes `docs/data_audit.md` |
+| `masks.py` | Rasterises the polygons into `data/masks/` (0 bg, 1 marking, 2 hard negative) and writes overlay checks |
+| `scan_yellow_curb.py` | Finds `curb` polygons containing yellow paint, writing crops to `data/review/yellow_curb/` |
+| `sam_pictograms.py` | SAM 3, prompted with each box, outlines the L2 `road_sign_pictogram` boxes (GPU, needs the gated `facebook/sam3` weights) |
+| `refine_pictograms.py` | Drops duplicates of hand-drawn markings (IoU or coverage ≥ 0.7), keeps paint only, and turns red surface into ignore regions |
+| `build_curated.py` | Builds the curated dataset `data/vdz/` (per split and visit, batch layout, one class) Never overwrites `data/vdz/` |
+| `review_project.py` | `make`: one review project `data/vdz_review/` (all images with pictogram boxes). `merge`: puts its `road_marking` back into `data/vdz/` per image |
+| `data.py` | Online training tiles, the augmentation pipeline (levels paper/d4/affine/photo/full), k crops per image |
+| `models.py` | Model factory: smp + timm encoders (incl. DINOv3), plus the previous author's `SmallUNet` |
+| `metrics.py` | Losses (BCE+Dice, Skeleton Recall), sliding-window inference (+D4 TTA), metrics and summaries |
+| `train.py` | Trains one config. Use `--smoke` for a 2-minute check. Writes `runs/<name>/` |
+| `evaluate.py` | Whole-image evaluation; threshold sweep on val only; test needs `--final`; `--pred-dir` for nnU-Net |
+| `to_nnunet.py` | Exports to nnU-Net v2 raw format, keeping our split (server only, ~40 GB) |
+| `preview_aug.py` | Renders augmented tiles with mask outlines for a visual check |
+| `test_metrics.py` | Self-checks for the metrics and inference. Run after any change to `metrics.py` |
+
+Server instructions and the experiment plan: [../docs/SERVER_SETUP.md](../docs/SERVER_SETUP.md).

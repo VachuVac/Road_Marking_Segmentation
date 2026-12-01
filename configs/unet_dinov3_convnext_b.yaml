@@ -1,0 +1,3 @@
+# Rank 1: DINOv3 ConvNeXt-B + U-Net decoder
+name: unet_dinov3_convnext_b
+model: {"arch": "Unet", "encoder": "tu-convnext_base.dinov3_lvd1689m"}

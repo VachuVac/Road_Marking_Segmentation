@@ -1,0 +1,46 @@
+# Evaluation
+
+## Protocol
+- **Splits:** `data/splits/{train,val,test}.txt`, by place (see
+  [02_data.md](02_data.md)).
+  - **Val** is for every choice: checkpoint, threshold, augmentations,
+    test-time augmentation, hyperparameters.
+  - **Test** is scored **once per final model**, at the end.
+- **Inference:** **whole images** at native resolution, using sliding-window
+  tiles with overlap and Gaussian or linear blending. Never evaluate on
+  random tiles.
+- **Threshold:** chosen on val (default 0.5). The same value is then applied
+  to test.
+- **Test-time augmentation:** only if chosen on val, applied identically on
+  test, and reported.
+- **Ground truth:** `road_marking` polygons from `level3.json`, rasterised to
+  a binary mask at native resolution.
+
+## Metrics
+Each metric is reported **per image** (mean ± sd), **per place** (mean ± sd),
+and pooled over all pixels.
+- **IoU** = TP / (TP + FP + FN), the primary metric
+- **Precision** = TP / (TP + FP)
+- **Recall** = TP / (TP + FN)
+- **F1** = 2·TP / (2·TP + FP + FN)
+- **Line continuity:** clDice, and skeleton recall (the share of the
+  ground-truth skeleton covered by the prediction)
+- **False positives on hard negatives:** predicted marking pixels that fall
+  inside `spray_mark` (L2) or `evidence_marker` (L3) polygons
+- **Images without markings:** the false-positive pixel rate on the ~17 % of
+  images with no `road_marking`
+- **Runtime:** seconds per image on the server GPU, including tiling
+
+## Baselines from before_our_work (a different domain, NOT comparable)
+These numbers come from one **orthophoto**. Our test is on drone photos.
+
+| Method | test2 GT IoU | F1 | Runtime/image |
+|---|---:|---:|---:|
+| Clustering (OPJAK_VZ3_APP) | 0.661 | 0.796 | ? |
+| SAM 3 road_marking clean | 0.465 | 0.635 | ~480 s |
+| U-Net `unet.pt` | 0.292 | 0.452 | ~9 s |
+
+## Results
+| Experiment | Model | Split | IoU (img) | IoU (place) | P | R | F1 | clDice | FP on hard neg | Runtime |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| | | | | | | | | | | |

@@ -1,0 +1,22 @@
+# Code and docs only. Data, previous work, models and run outputs stay out of git
+# (size, and EXIF GPS in the images marks accident locations).
+.venv/
+before_our_work/
+data/*
+!data/README.md
+runs/
+models/*
+!models/README.md
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.zip
+
+# previous author's article and its extracted figures (our Markdown write-ups are kept)
+docs/previous_author/*.docx
+docs/previous_author/figures/
+
+__pycache__/
+*.pyc
+.claude/settings.local.json

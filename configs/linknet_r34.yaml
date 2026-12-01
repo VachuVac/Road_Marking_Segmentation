@@ -1,0 +1,3 @@
+# Competition-proven: LinkNet + ResNet34 (DeepGlobe roads style)
+name: linknet_r34
+model: {"arch": "Linknet", "encoder": "resnet34"}

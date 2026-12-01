@@ -1,0 +1,3 @@
+# Rank 3 family: SegFormer MiT-B2 (NVIDIA weights, research only)
+name: segformer_b2
+model: {"arch": "Segformer", "encoder": "mit_b2"}

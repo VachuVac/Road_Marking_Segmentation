@@ -1,0 +1,3 @@
+# HRNet-W18 encoder + U-Net decoder (high-resolution branch)
+name: unet_hrnet_w18
+model: {"arch": "Unet", "encoder": "tu-hrnet_w18"}
