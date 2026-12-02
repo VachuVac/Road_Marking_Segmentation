@@ -1,19 +1,25 @@
 # Project status
 
-**Now (2026-12-01):**
-- The work has moved to the Windows server (`F:\AI_FINAL`, 4× A5000
-  24 GB), and the setup is verified. See
+**Now (2026-12-02):**
+- The work runs on the Windows server (`F:\AI_FINAL`, 4× A5000 24 GB). See
   [SERVER_SETUP.md](SERVER_SETUP.md) §1–2.
 - The data is final: the curated dataset `data/vdz/` holds 13 066
   `road_marking`, and the split is frozen.
-- **Phase 1 is running** (started 12-01): `a0_prev_smallunet_scratch`,
-  `unet_r34` and `linknet_r34` on GPUs 1–3. The progress log at the bottom of
-  [ORCHESTRATION.md](ORCHESTRATION.md) shows the current queue.
-- **How it's run (owner, 12-01):** an orchestrator session runs phases 1–3
-  autonomously on val, using GPUs 1–3 (GPU 0 always free), and stops before
-  test for the owner to pick the finals. Brief:
-  [ORCHESTRATION.md](ORCHESTRATION.md). Reasons: [decisions.md](decisions.md)
-  12-01. Step 0, `train.accum` in `train.py`, is done (12-01).
+- **Phase 1 is nearly done.** Every run clears the bar: a0 0.576 val pooled
+  IoU, the top three (`unet_convnext_t_in22k`, `segformer_b2`,
+  `unetpp_effb5`) are at 0.78–0.79. `segformer_b5` and `dpt_dinov3_vit_b`
+  are still training; the DINOv3 L runs are on hold. Results:
+  [04_evaluation.md](04_evaluation.md); live queue: the progress log in
+  [ORCHESTRATION.md](ORCHESTRATION.md).
+- **Next: the best-model phase (owner, 12-02).** It replaces phases 2–3.
+  Short list of ~5 models, each with its own tuned LR, crop/scale and
+  length, EMA weights, then copy-paste / Skeleton Recall / k=3 / TTA on the
+  best, seeds and an ensemble for the finals. Plan:
+  [ORCHESTRATION.md](ORCHESTRATION.md); reasons: [decisions.md](decisions.md)
+  12-02. Done for it: `train.ema` in `train.py`; a DINOv3 encoder-LR check
+  is running; copy-paste is being implemented.
+- Test is still untouched; the owner picks the finals from the val
+  leaderboard.
 
 This is a one-page summary of what was established from 2026-11-18 on.
 Details are in the linked docs, and the reasons for each decision are in

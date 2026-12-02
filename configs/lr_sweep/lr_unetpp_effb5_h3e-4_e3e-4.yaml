@@ -1,0 +1,5 @@
+# LR sweep (best-model phase, 12-02): unetpp_effb5, head 0.0003, encoder 0.0003; 30-epoch compressed schedule
+name: lr_unetpp_effb5_h3e-4_e3e-4
+model: {arch: UnetPlusPlus, encoder: efficientnet-b5}
+train: {workers: 20, epochs: 30, lr: 0.0003, encoder_lr_mult: 1.0, warmup_epochs: 2,
+  ema: 0.999, val_every: 3}

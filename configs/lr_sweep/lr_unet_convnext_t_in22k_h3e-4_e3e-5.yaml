@@ -1,0 +1,5 @@
+# LR sweep (best-model phase, 12-02): unet_convnext_t_in22k, head 0.0003, encoder 3e-05; 30-epoch compressed schedule
+name: lr_unet_convnext_t_in22k_h3e-4_e3e-5
+model: {arch: Unet, encoder: tu-convnext_tiny.fb_in22k_ft_in1k}
+train: {workers: 20, epochs: 30, lr: 0.0003, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 3}

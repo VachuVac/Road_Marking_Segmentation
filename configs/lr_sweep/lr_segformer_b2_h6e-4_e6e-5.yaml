@@ -1,0 +1,5 @@
+# LR sweep (best-model phase, 12-02): segformer_b2, head 0.0006, encoder 6e-05; 30-epoch compressed schedule
+name: lr_segformer_b2_h6e-4_e6e-5
+model: {arch: Segformer, encoder: mit_b2}
+train: {workers: 20, epochs: 30, lr: 0.0006, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 3}
