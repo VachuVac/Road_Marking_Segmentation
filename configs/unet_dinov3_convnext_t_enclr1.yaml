@@ -1,0 +1,4 @@
+# DINOv3 LR check: unet_dinov3_convnext_t with the encoder at the full LR (encoder_lr_mult 1.0 -> 3e-4 instead of 3e-5)
+name: unet_dinov3_convnext_t_enclr1
+model: {"arch": "Unet", "encoder": "tu-convnext_tiny.dinov3_lvd1689m"}
+train: {"workers": 20, "encoder_lr_mult": 1.0}
