@@ -8,6 +8,34 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-02: After phase 1, aim for the best model, not the fairest comparison
+- **Context:** Every phase-1 run clears the bar (a0 0.576; the top three
+  are at 0.78–0.79 val pooled IoU). The fixed recipe (100 epochs × 4000
+  tiles, one LR for all) was there to compare architectures fairly. It
+  looks unfair to DINOv3: both DINOv3 encoders fit the training tiles worse
+  than a supervised ConvNeXt-T a third their size, which points at the
+  shared encoder LR (3e-5). The owner said the fixed recipe was never meant
+  as a limit (Q&A 12-02).
+- **Options considered:** keep the fixed recipe and report DINOv3 "under
+  this recipe"; retune every architecture; tune a short list only.
+- **Decision (owner, 12-02):**
+  - Selection stays the same: val pooled IoU at the threshold chosen on
+    val; test only for the 2–3 finals, once each.
+  - Tune a **short list** only. DINOv3 gets a fair chance with its own LR.
+  - **Per model:** training length (up to ~3× phase 1), LR (picked by a
+    short sweep per model, following the families' published fine-tuning
+    practice), crop size (512 vs 768–1024) and scale (1.0 vs 0.5).
+  - **Against val overfitting:** gaps < 0.01 are ties; the finals get a
+    second seed; EMA weights or checkpoint averaging.
+  - An **ensemble** of 2–3 models (plus TTA) is allowed as one finalist,
+    next to the best single model.
+  - The phase-1 table stays as the same-recipe comparison. Tuned runs go in
+    a separate "best model" section of `docs/04_evaluation.md`.
+  - No hard date.
+- **Consequences:** the two DINOv3 L runs are on hold until the LR check
+  is in. The plan's details (short list, sweep grid, order) are still being
+  settled with the owner.
+
 ## 2026-12-02: nnU-Net v2 runs 250 epochs, not its default 1000
 - **Context:** nnU-Net's 2d plan for our photos uses 1024×1536 patches at
   batch 2. Its default schedule (1000 epochs × 250 iterations) would hold
