@@ -1,0 +1,32 @@
+data:
+  tile: 512
+  scale: 1.0
+  k: 1
+  aug: full
+  p_fg: 0.5
+  p_hn: 0.2
+  tiles_per_epoch: 4000
+train:
+  epochs: 100
+  batch: 16
+  lr: 0.0003
+  encoder_lr_mult: 0.1
+  wd: 0.0001
+  warmup_epochs: 2
+  skel_weight: 0.0
+  workers: 20
+  amp: bf16
+  val_every: 5
+  val_limit: 0
+  seed: 0
+  plain_aug_last_frac: 0.0
+  accum: 1
+eval:
+  tile: 1024
+  overlap: 0.25
+  batch: 4
+  thr: 0.5
+name: segformer_b2
+model:
+  arch: Segformer
+  encoder: mit_b2
