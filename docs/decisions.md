@@ -21,8 +21,7 @@ Newest first. One entry per decision.
 - **Consequences:** nnU-Net may be under-trained compared with its usual
   results. If it ends near the top on val, a longer schedule (500 or 1000
   epochs) is the obvious phase 3 follow-up. Setup and commands are in
-  `F:
-nunet\RUN.md`, outside the repo.
+  `F:\nnunet\RUN.md`, outside the repo.
 
 ## 2026-12-01: Decoded-image cache for training tiles (55 GB on disk)
 - **Context:** the first phase 1 runs were CPU-bound: about 180 s/epoch with
