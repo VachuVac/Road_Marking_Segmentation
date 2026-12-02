@@ -75,19 +75,41 @@ Not implemented yet. In `src/train.py`:
 14. `unet_dinov3_convnext_l` (accum)
 15. `dpt_dinov3_vit_l` (accum)
 
-Then **seed 1** for the top 3 by val pooled IoU and for `a0`.
+14–15 are **on hold** (owner, 12-02): they come back as one run only if the
+tuned DINOv3 B model clearly gains over its phase-1 result. Seed 1 now
+happens for the finals in the best-model phase (below), not for the
+phase-1 top 3. a0 is done; it needs no second seed.
 
 **nnU-Net v2 track:** a subagent installs it, exports with
 `python src/to_nnunet.py --out <nnUNet_raw>` (commands in the script's
 docstring, our train/val as fold 0), and trains 2D fold 0 when a GPU is
 free. Score with `evaluate.py ../runs/nnunet --split val --pred-dir <val_pred>`.
 
-## Phases 2–3 (on the best 1–2 models), as in SERVER_SETUP §4
-- Phase 2 (augmentation): `data.aug` paper → d4 → affine → photo → full;
-  `train.plain_aug_last_frac: 0.1`; `data.k: 3`; TTA (`evaluate.py --tta`,
-  on val).
-- Phase 3 (recipe): `train.skel_weight: 1.0`; `data.scale: 0.5`; a longer
-  schedule.
+## Best-model phase (replaces phases 2–3; owner Q&A 12-02, `docs/decisions.md`)
+Goal: the best model, not the fairest comparison. Selection is unchanged
+(val pooled IoU, thr chosen on val; test once for 2–3 finals).
+
+**Short list** (confirmed by the results):
+`unet_convnext_t_in22k`, `segformer_b2` (or `segformer_b5` if it beats
+b2), `unetpp_effb5`, `upernet_dinov3_convnext_b` (the DINOv3 ConvNeXt
+candidate: better than the U-Net head), `dpt_dinov3_vit_b` (if its
+phase-1 result is reasonable). Everything else is dropped.
+
+**Per model, in order** (each step keeps only the winner of the step
+before):
+1. **LR sweep** on a short schedule, grid from
+   `docs/research/reports/Fine-tuning learning rates per encoder.md`.
+2. **Crop and scale:** tile 512 vs 768–1024, scale 1.0 vs 0.5.
+3. **Long run** with EMA weights, up to ~3× the phase-1 schedule.
+
+**Then, on the best 1–2 tuned models:** copy-paste of look-alikes and
+markings (new, to implement), `train.skel_weight: 1.0`, `data.k: 3`, TTA.
+The paper→full augmentation ladder is dropped.
+
+**Finals:** a second seed each; an ensemble of 2–3 models (+ TTA) as one
+candidate next to the best single model. Gaps < 0.01 are ties. Tuned runs
+go in a separate "best model" section of `docs/04_evaluation.md`; the
+phase-1 table stays as is.
 
 ## Division of work
 - **Orchestrator:** owns the GPU queue. Launches each run in the

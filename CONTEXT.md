@@ -34,6 +34,12 @@ Whatever is derived from the **curated dataset** for training, validation and te
 **Test split**:
 Photos from places never seen in training or validation. Scored once per final model.
 
+**Recipe**:
+Everything about how a model is trained apart from its architecture: training length, learning rates, crop size and scale, augmentation, loss. Phase 1 used one shared recipe; the best-model phase tunes it per model.
+
+**Finalist**:
+One of the 2–3 models (a single model or an ensemble) chosen by the owner from the val leaderboard, the only ones scored on the **test split**.
+
 ## Relationships
 
 - A **place** has one or more **visits**; all of them sit in the same split.
