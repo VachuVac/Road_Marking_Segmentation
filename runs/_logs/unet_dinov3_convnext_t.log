@@ -1,0 +1,111 @@
+F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init__.py:86: UserWarning: For 'tu-' (timm universal) encoders, `encoder_weights` should be set to True to download pretrained weights or None for random initialization. The pretrained variant is defined in the encoder name i.e 'tu-<model_name>.<pretrained_tag>'. Got encoder_weights='imagenet'.
+  warnings.warn(
+F:\AI_FINAL\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\vachuvac\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+F:\AI_FINAL\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\vachuvac\.cache\huggingface\hub\models--timm--convnext_tiny.dinov3_lvd1689m. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+model {'arch': 'Unet', 'encoder': 'tu-convnext_tiny.dinov3_lvd1689m'}  params 31.9 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 2s)
+epoch 1/100 loss 1.1359 306.5s val_pooled_iou  peak 7.3 GB
+epoch 2/100 loss 0.7147 74.7s val_pooled_iou  peak 7.3 GB
+epoch 3/100 loss 0.5817 68.9s val_pooled_iou  peak 7.3 GB
+epoch 4/100 loss 0.5505 66.2s val_pooled_iou  peak 7.3 GB
+epoch 5/100 loss 0.5320 65.9s val_pooled_iou 0.6481 peak 7.3 GB
+epoch 6/100 loss 0.5158 65.4s val_pooled_iou  peak 7.3 GB
+epoch 7/100 loss 0.5249 67.4s val_pooled_iou  peak 7.3 GB
+epoch 8/100 loss 0.5363 65.6s val_pooled_iou  peak 7.3 GB
+epoch 9/100 loss 0.4712 70.5s val_pooled_iou  peak 7.3 GB
+epoch 10/100 loss 0.4842 83.1s val_pooled_iou 0.5802 peak 7.3 GB
+epoch 11/100 loss 0.5346 88.3s val_pooled_iou  peak 7.3 GB
+epoch 12/100 loss 0.4108 81.1s val_pooled_iou  peak 7.3 GB
+epoch 13/100 loss 0.6226 83.3s val_pooled_iou  peak 7.3 GB
+epoch 14/100 loss 0.4069 84.4s val_pooled_iou  peak 7.3 GB
+epoch 15/100 loss 0.5508 81.9s val_pooled_iou 0.4405 peak 7.3 GB
+epoch 16/100 loss 0.4398 89.8s val_pooled_iou  peak 7.3 GB
+epoch 17/100 loss 0.3673 89.5s val_pooled_iou  peak 7.3 GB
+epoch 18/100 loss 0.5427 90.1s val_pooled_iou  peak 7.3 GB
+epoch 19/100 loss 0.4939 90.8s val_pooled_iou  peak 7.3 GB
+epoch 20/100 loss 0.3930 82.5s val_pooled_iou 0.6006 peak 7.3 GB
+epoch 21/100 loss 0.3612 79.0s val_pooled_iou  peak 7.3 GB
+epoch 22/100 loss 0.2887 78.1s val_pooled_iou  peak 7.3 GB
+epoch 23/100 loss 0.2964 81.0s val_pooled_iou  peak 7.3 GB
+epoch 24/100 loss 0.4259 84.1s val_pooled_iou  peak 7.3 GB
+epoch 25/100 loss 0.5190 83.0s val_pooled_iou 0.5816 peak 7.3 GB
+epoch 26/100 loss 0.4016 84.3s val_pooled_iou  peak 7.3 GB
+epoch 27/100 loss 0.4611 85.9s val_pooled_iou  peak 7.3 GB
+epoch 28/100 loss 0.3363 82.1s val_pooled_iou  peak 7.3 GB
+epoch 29/100 loss 0.3029 72.0s val_pooled_iou  peak 7.3 GB
+epoch 30/100 loss 0.3854 73.6s val_pooled_iou 0.545 peak 7.3 GB
+epoch 31/100 loss 0.3865 65.8s val_pooled_iou  peak 7.3 GB
+epoch 32/100 loss 0.3136 73.8s val_pooled_iou  peak 7.3 GB
+epoch 33/100 loss 0.3317 73.0s val_pooled_iou  peak 7.3 GB
+epoch 34/100 loss 0.3077 74.6s val_pooled_iou  peak 7.3 GB
+epoch 35/100 loss 0.2577 74.0s val_pooled_iou 0.6434 peak 7.3 GB
+epoch 36/100 loss 0.2925 66.4s val_pooled_iou  peak 7.3 GB
+epoch 37/100 loss 0.2601 74.2s val_pooled_iou  peak 7.3 GB
+epoch 38/100 loss 0.3240 74.4s val_pooled_iou  peak 7.3 GB
+epoch 39/100 loss 0.3086 73.1s val_pooled_iou  peak 7.3 GB
+epoch 40/100 loss 0.2550 73.7s val_pooled_iou 0.6606 peak 7.3 GB
+epoch 41/100 loss 0.4718 66.6s val_pooled_iou  peak 7.3 GB
+epoch 42/100 loss 0.3726 74.0s val_pooled_iou  peak 7.3 GB
+epoch 43/100 loss 0.3212 74.2s val_pooled_iou  peak 7.3 GB
+epoch 44/100 loss 0.2866 74.5s val_pooled_iou  peak 7.3 GB
+epoch 45/100 loss 0.2733 74.1s val_pooled_iou 0.7296 peak 7.3 GB
+epoch 46/100 loss 0.2327 67.1s val_pooled_iou  peak 7.3 GB
+epoch 47/100 loss 0.2401 73.8s val_pooled_iou  peak 7.3 GB
+epoch 48/100 loss 0.2104 74.0s val_pooled_iou  peak 7.3 GB
+epoch 49/100 loss 0.2657 73.7s val_pooled_iou  peak 7.3 GB
+epoch 50/100 loss 0.2967 73.6s val_pooled_iou 0.6601 peak 7.3 GB
+epoch 51/100 loss 0.2833 65.6s val_pooled_iou  peak 7.3 GB
+epoch 52/100 loss 0.2542 73.3s val_pooled_iou  peak 7.3 GB
+epoch 53/100 loss 0.2382 73.6s val_pooled_iou  peak 7.3 GB
+epoch 54/100 loss 0.2905 74.5s val_pooled_iou  peak 7.3 GB
+epoch 55/100 loss 0.2405 74.4s val_pooled_iou 0.7139 peak 7.3 GB
+epoch 56/100 loss 0.2197 66.8s val_pooled_iou  peak 7.3 GB
+epoch 57/100 loss 0.2129 74.5s val_pooled_iou  peak 7.3 GB
+epoch 58/100 loss 0.2085 73.2s val_pooled_iou  peak 7.3 GB
+epoch 59/100 loss 0.2228 74.6s val_pooled_iou  peak 7.3 GB
+epoch 60/100 loss 0.2207 73.0s val_pooled_iou 0.7252 peak 7.3 GB
+epoch 61/100 loss 0.2220 66.9s val_pooled_iou  peak 7.3 GB
+epoch 62/100 loss 0.1972 68.0s val_pooled_iou  peak 7.3 GB
+epoch 63/100 loss 0.2082 65.9s val_pooled_iou  peak 7.3 GB
+epoch 64/100 loss 0.2344 66.2s val_pooled_iou  peak 7.3 GB
+epoch 65/100 loss 0.2270 66.2s val_pooled_iou 0.6688 peak 7.3 GB
+epoch 66/100 loss 0.2167 68.6s val_pooled_iou  peak 7.3 GB
+epoch 67/100 loss 0.2110 67.7s val_pooled_iou  peak 7.3 GB
+epoch 68/100 loss 0.1891 68.9s val_pooled_iou  peak 7.3 GB
+epoch 69/100 loss 0.1940 69.7s val_pooled_iou  peak 7.3 GB
+epoch 70/100 loss 0.1906 69.6s val_pooled_iou 0.708 peak 7.3 GB
+epoch 71/100 loss 0.2248 67.7s val_pooled_iou  peak 7.3 GB
+epoch 72/100 loss 0.2136 65.8s val_pooled_iou  peak 7.3 GB
+epoch 73/100 loss 0.1996 68.3s val_pooled_iou  peak 7.3 GB
+epoch 74/100 loss 0.2012 67.6s val_pooled_iou  peak 7.3 GB
+epoch 75/100 loss 0.2032 69.4s val_pooled_iou 0.6796 peak 7.3 GB
+epoch 76/100 loss 0.1908 68.2s val_pooled_iou  peak 7.3 GB
+epoch 77/100 loss 0.1788 67.7s val_pooled_iou  peak 7.3 GB
+epoch 78/100 loss 0.1973 67.2s val_pooled_iou  peak 7.3 GB
+epoch 79/100 loss 0.2071 67.2s val_pooled_iou  peak 7.3 GB
+epoch 80/100 loss 0.1804 66.8s val_pooled_iou 0.6773 peak 7.3 GB
+epoch 81/100 loss 0.1812 67.5s val_pooled_iou  peak 7.3 GB
+epoch 82/100 loss 0.1822 69.1s val_pooled_iou  peak 7.3 GB
+epoch 83/100 loss 0.1883 67.4s val_pooled_iou  peak 7.3 GB
+epoch 84/100 loss 0.1874 69.8s val_pooled_iou  peak 7.3 GB
+epoch 85/100 loss 0.1827 67.5s val_pooled_iou 0.7025 peak 7.3 GB
+epoch 86/100 loss 0.1725 65.8s val_pooled_iou  peak 7.3 GB
+epoch 87/100 loss 0.1774 65.8s val_pooled_iou  peak 7.3 GB
+epoch 88/100 loss 0.1690 67.5s val_pooled_iou  peak 7.3 GB
+epoch 89/100 loss 0.1714 66.7s val_pooled_iou  peak 7.3 GB
+epoch 90/100 loss 0.1674 66.0s val_pooled_iou 0.7176 peak 7.3 GB
+epoch 91/100 loss 0.1642 68.9s val_pooled_iou  peak 7.3 GB
+epoch 92/100 loss 0.1652 67.8s val_pooled_iou  peak 7.3 GB
+epoch 93/100 loss 0.1790 68.7s val_pooled_iou  peak 7.3 GB
+epoch 94/100 loss 0.1713 69.1s val_pooled_iou  peak 7.3 GB
+epoch 95/100 loss 0.1756 68.1s val_pooled_iou 0.717 peak 7.3 GB
+epoch 96/100 loss 0.1691 67.5s val_pooled_iou  peak 7.3 GB
+epoch 97/100 loss 0.1789 64.9s val_pooled_iou  peak 7.3 GB
+epoch 98/100 loss 0.1735 68.0s val_pooled_iou  peak 7.3 GB
+epoch 99/100 loss 0.1753 69.0s val_pooled_iou  peak 7.3 GB
+epoch 100/100 loss 0.1902 70.3s val_pooled_iou 0.7167 peak 7.3 GB
+done. best val pooled IoU 0.7296 -> F:\AI_FINAL\runs\unet_dinov3_convnext_t

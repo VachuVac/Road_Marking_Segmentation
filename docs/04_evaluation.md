@@ -53,3 +53,5 @@ is the selection metric, at the threshold chosen on val (`thr`). The
 | deeplabv3plus_r50 | DeepLabV3+ ResNet50 (ImageNet) | val | 0.30 | 0.7675 | 0.7675 | 0.7084 | 0.5914 | 0.9117 | 0.8291 | 0.8685 | 0.8478 | 0.0082 | 95 | 1:47 |
 | segformer_b2 | SegFormer MiT-B2 (ImageNet) | val | 0.25 | 0.7876 | 0.7876 | 0.7215 | 0.6064 | 0.9085 | 0.8554 | 0.8812 | 0.8786 | 0.0040 | 80 | 2:11 |
 | unet_hrnet_w18 | U-Net HRNet-W18 (ImageNet) | val | 0.35 | 0.7740 | 0.7740 | 0.6907 | 0.5735 | 0.9067 | 0.8409 | 0.8726 | 0.8294 | 0.0065 | 90 | 3:28 |
+| unet_convnext_t_in22k | U-Net ConvNeXt-T (ImageNet-22k → 1k) | val | 0.30 | 0.7883 | 0.7883 | 0.7042 | 0.5963 | 0.9242 | 0.8427 | 0.8816 | 0.8498 | 0.0048 | 65 | 1:59 |
+| unet_dinov3_convnext_t | U-Net ConvNeXt-T (DINOv3 LVD-1689M) | val | 0.45 | 0.7299 | 0.7299 | 0.6396 | 0.5180 | 0.8853 | 0.8061 | 0.8438 | 0.7759 | 0.0081 | 45 | 2:04 |
