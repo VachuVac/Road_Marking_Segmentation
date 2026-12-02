@@ -8,6 +8,22 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-02: nnU-Net v2 runs 250 epochs, not its default 1000
+- **Context:** nnU-Net's 2d plan for our photos uses 1024×1536 patches at
+  batch 2. Its default schedule (1000 epochs × 250 iterations) would hold
+  one of our three GPUs for days, while 8 phase 1 configs are still queued.
+- **Options considered:** the default 1000 epochs; `nnUNetTrainer_250epochs`;
+  dropping nnU-Net.
+- **Decision:** `nnUNetTrainer_250epochs`, 2d, fold 0 (= our train/val), on
+  GPU 1. Everything else is nnU-Net's own recipe (augmentation, SGD, poly
+  LR, mirroring at prediction). Val is scored with `evaluate.py --pred-dir`
+  at argmax, with no threshold sweep.
+- **Consequences:** nnU-Net may be under-trained compared with its usual
+  results. If it ends near the top on val, a longer schedule (500 or 1000
+  epochs) is the obvious phase 3 follow-up. Setup and commands are in
+  `F:
+nunet\RUN.md`, outside the repo.
+
 ## 2026-12-01: Decoded-image cache for training tiles (55 GB on disk)
 - **Context:** the first phase 1 runs were CPU-bound: about 180 s/epoch with
   the GPUs near 0 %, so about 5 h even for `unet_r34`. Each training tile

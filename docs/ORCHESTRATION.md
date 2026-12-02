@@ -118,3 +118,8 @@ Newest last. One line per event: date, GPU, run, started/finished, val pooled Io
 - 2026-12-01: a0 post-run done (ea351f7): val pooled IoU 0.5759 @ thr 0.60 (sweep flat 0.45–0.65), the bar. Note: val place 49 has no markings, so its IoU is 0 and it biases per-place means; rank by pooled IoU. a0's best epoch (65) looks like a spike: epoch 100 gave 0.55.
 - 2026-12-01: GPU 3 linknet_r34 finished: best val pooled IoU 0.7490 @0.5. GPU 3 deeplabv3plus_r50 started.
 - 2026-12-01: GPU 2 unet_r34 finished: best val pooled IoU 0.7555 @0.5. GPU 2 segformer_b2 started. One post-run subagent for both runs started.
+- 2026-12-01: post-run unet_r34 + linknet_r34 done (ee48ab3): unet_r34 0.7566 @0.65 (+0.181), linknet_r34 0.7491 @0.45 (+0.173). Val curves wobble 0.02–0.05 between checks (linknet's best is a spike), so treat gaps under ~0.01 as ties until seed 1.
+- 2026-12-02: GPU 3 deeplabv3plus_r50 finished: best val pooled IoU 0.7635 @0.5 (best so far). GPU 3 unet_convnext_t_in22k started. Post-run subagent for deeplab started.
+- 2026-12-02: post-run deeplabv3plus_r50 done (2e21dda): 0.7675 @0.30 (+0.192), best so far; place 28 0.70 (vs 0.54 unet_r34). Caveat: IoU (img) skips empty images with no prediction (NaN), which favours precise models, so rank by pooled IoU only.
+- 2026-12-02: GPU 2 segformer_b2 finished: best val pooled IoU 0.7828 @0.5 (best so far). GPU 2 unet_dinov3_convnext_t started (DINOv3 weights load OK).
+- 2026-12-02: GPU 1 unet_hrnet_w18 finished: best val pooled IoU 0.7722 @0.5. GPU 1 nnU-Net 2d fold 0 (nnUNetTrainer_250epochs, --npz) started; log F:\nnunet\train_2d_f0_250.log. Post-run subagent for segformer_b2 + unet_hrnet_w18 started (evals on GPU 2).
