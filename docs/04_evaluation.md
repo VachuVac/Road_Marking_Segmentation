@@ -50,3 +50,4 @@ is the selection metric, at the threshold chosen on val (`thr`). The
 | a0_prev_smallunet_scratch | SmallUNet scratch (256 px, paper aug) | val | 0.60 | 0.5759 | 0.5759 | 0.5317 | 0.4654 | 0.7653 | 0.6994 | 0.7308 | 0.7040 | 0.0117 | 65 | 0:32 |
 | unet_r34 | U-Net ResNet34 (ImageNet) | val | 0.65 | 0.7566 | 0.7566 | 0.6559 | 0.5635 | 0.9051 | 0.8218 | 0.8614 | 0.8077 | 0.0070 | 95 | 1:35 |
 | linknet_r34 | LinkNet ResNet34 (ImageNet) | val | 0.45 | 0.7491 | 0.7491 | 0.6557 | 0.5485 | 0.8822 | 0.8323 | 0.8565 | 0.7980 | 0.0084 | 50 | 1:28 |
+| deeplabv3plus_r50 | DeepLabV3+ ResNet50 (ImageNet) | val | 0.30 | 0.7675 | 0.7675 | 0.7084 | 0.5914 | 0.9117 | 0.8291 | 0.8685 | 0.8478 | 0.0082 | 95 | 1:47 |
