@@ -6,7 +6,7 @@
 Writes runs/<name>/: config.yaml, history.csv, best.pt (by val pooled IoU), last.pt, val_best.json.
 Validation = whole val images, sliding window, threshold 0.5 (threshold tuning happens in evaluate.py on val).
 """
-import argparse, csv, json, math, os, random, time
+import argparse, copy, csv, json, math, os, random, time
 from pathlib import Path
 
 import numpy as np
@@ -29,7 +29,7 @@ DEFAULTS = {
     "data": {"tile": 512, "scale": 1.0, "k": 1, "aug": "full", "p_fg": 0.5, "p_hn": 0.2, "tiles_per_epoch": 4000},
     "train": {"epochs": 100, "batch": 16, "lr": 3e-4, "encoder_lr_mult": 0.1, "wd": 1e-4, "warmup_epochs": 2,
               "skel_weight": 0.0, "workers": 8, "amp": "bf16", "val_every": 5, "val_limit": 0, "seed": 0,
-              "plain_aug_last_frac": 0.0, "accum": 1},
+              "plain_aug_last_frac": 0.0, "accum": 1, "ema": 0.0},
     "eval": {"tile": 1024, "overlap": 0.25, "batch": 4, "thr": 0.5},
 }
 
@@ -94,6 +94,21 @@ def main():
     amp_dtype = {"bf16": torch.bfloat16, "fp16": torch.float16}.get(tr["amp"])
     scaler = torch.amp.GradScaler(enabled=amp_dtype == torch.float16)
 
+    # EMA of the weights (train.ema = decay, 0 = off). When on, validation and the saved checkpoints use the EMA
+    # weights, so evaluate.py needs no change. Warm-up: decay ramps as (1+n)/(10+n) so early EMA isn't stuck at init.
+    ema = None
+    if tr["ema"] > 0:
+        ema = copy.deepcopy(model).eval()
+        for p in ema.parameters():
+            p.requires_grad_(False)
+
+    def ema_update():
+        d = min(tr["ema"], (1 + step) / (10 + step))
+        with torch.no_grad():
+            torch._foreach_lerp_(list(ema.parameters()), list(model.parameters()), 1 - d)
+            for eb, mb in zip(ema.buffers(), model.buffers()):
+                eb.copy_(mb)
+
     hist = open(out / "history.csv", "w", newline="", encoding="utf-8")
     w = csv.writer(hist); w.writerow(["epoch", "step", "loss", "lr", "sec", "val_pooled_iou", "val_iou_img", "val_f1_img", "peak_gb"])
     best, step = -1.0, 0
@@ -122,21 +137,26 @@ def main():
             if (i + 1) % accum == 0:
                 scaler.step(opt); scaler.update()
                 opt.zero_grad(set_to_none=True)
+                if ema is not None:
+                    ema_update()
                 step += 1
         peak = torch.cuda.max_memory_allocated() / 2**30 if dev.type == "cuda" else 0
         row = [epoch, step, float(np.mean(losses)), opt.param_groups[0]["lr"], round(time.time() - t0, 1), "", "", "", round(peak, 2)]
+        net = ema if ema is not None else model  # the weights that get validated and saved
         if epoch % tr["val_every"] == 0 or epoch == tr["epochs"]:
-            s = validate(model, val_keys, ev, dc["scale"], tr["val_limit"])
+            s = validate(net, val_keys, ev, dc["scale"], tr["val_limit"])
+            if ema is not None:
+                ema.eval()  # validate() puts the model back into train mode
             row[5:8] = [round(s["pooled_iou"], 4), round(s["iou_img_mean"], 4), round(s["f1_img_mean"], 4)]
             if s["pooled_iou"] > best:
                 best = s["pooled_iou"]
                 if not a.smoke:  # smoke runs only prove the pipeline; checkpoints would just eat disk
-                    torch.save({"model": model.state_dict(), "cfg": cfg, "epoch": epoch}, out / "best.pt")
+                    torch.save({"model": net.state_dict(), "cfg": cfg, "epoch": epoch}, out / "best.pt")
                 json.dump({"epoch": epoch, **s}, open(out / "val_best.json", "w"), indent=2)
         w.writerow(row); hist.flush()
         print(f"epoch {epoch}/{tr['epochs']} loss {row[2]:.4f} {row[4]}s val_pooled_iou {row[5]} peak {row[8]} GB", flush=True)
         if not a.smoke:
-            torch.save({"model": model.state_dict(), "cfg": cfg, "epoch": epoch}, out / "last.pt")
+            torch.save({"model": net.state_dict(), "cfg": cfg, "epoch": epoch}, out / "last.pt")
     print(f"done. best val pooled IoU {best:.4f} -> {out}")
 
 
