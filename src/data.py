@@ -7,6 +7,10 @@ Training follows docs/research/reports/Augmentation combinations and split handl
 centre sampling -> ~920 px window -> D4 -> one Affine (p .3) -> CenterCrop 512 -> photometric -> one degradation
 -> noise -> mask threshold. Marking and valid (= not ignore) masks are warped linearly as 0/255, thresholded at 128.
 Augmentation is online and train-only; val/test are read whole by evaluate.py.
+
+Optional copy-paste (data.copy_paste = probability per tile, 0 = off, ablation arm S6): objects of train images
+(connected components of road marking and of look-alikes) are pasted into the raw window *before* D4/Affine and
+the photometric chain, so pasted and native pixels share every later transform. See TrainTiles._paste.
 """
 import functools, os, random
 from concurrent.futures import ThreadPoolExecutor
@@ -93,6 +97,48 @@ def normalize(img_u8):
     return ((img_u8.astype(np.float32) / 255.0 - MEAN) / STD).transpose(2, 0, 1)
 
 
+# copy-paste object bank (data.copy_paste)
+CP_MIN_AREA = 64      # source px; smaller components are mostly annotation crumbs
+CP_MAX_FRAC = 0.05     # components over 5 % of the image are skipped (e.g. one look-alike polygon over a whole photo)
+CP_MAX_SIDE = 320     # source px; longer thin objects (width <= 80 px: lines, curbs) are cut to a random window
+CP_MARGIN = 4         # px of the source's own surroundings pasted with the object and feathered into the destination
+CP_P_HN = 0.6         # share of pastes that are look-alikes: false positives on them are the main failure mode
+CP_MAX_OBJECTS = 3    # 1..3 objects per pasted tile
+CP_MIN_SHRINK = 0.8 * 0.6  # smallest Affine scale x smallest Downscale later in the chain (thin-line rule)
+
+
+def _objects(key):
+    """Bank rows (cls, x, y, w, h, area, width*10) of the class-1/2 components of one mask; call build_decoded first.
+
+    width ~ 4 x mean distance-to-edge over the component (exact for a long straight stripe). Cached in
+    data/cache/objects/ and rebuilt when the mask is newer, like the centres cache.
+    """
+    mp = mask_path(key)
+    cache = ROOT / "data" / "cache" / "objects" / mp.parent.name / (mp.stem + ".npy")
+    if cache.is_file() and cache.stat().st_mtime >= mp.stat().st_mtime:
+        return np.load(cache)
+    m = np.asarray(load_decoded(key)[1])
+    rows = []
+    for c in (1, 2):
+        b = (m == c).astype(np.uint8)
+        if not b.any():
+            continue
+        n, lab, st, _ = cv2.connectedComponentsWithStats(b, connectivity=8)
+        dt = cv2.distanceTransform(b, cv2.DIST_L2, 3)
+        dsum = np.bincount(lab.ravel(), weights=dt.ravel(), minlength=n)
+        for j in range(1, n):
+            x, y, w, h, area = (int(v) for v in st[j])
+            if CP_MIN_AREA <= area <= CP_MAX_FRAC * m.size:
+                rows.append((c, x, y, w, h, area, int(min(40 * dsum[j] / area, 9999))))
+    arr = np.array(rows, np.int32).reshape(-1, 7)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
+    with open(tmp, "wb") as fh:
+        np.save(fh, arr)
+    os.replace(tmp, cache)
+    return arr
+
+
 def build_aug(tile, level="full"):
     """level: 'paper' (H/V flips only, the previous author's), 'd4', 'affine', 'photo', 'full' (A0..A4 ablation arms)."""
     t = []
@@ -123,10 +169,11 @@ class TrainTiles(Dataset):
 
     Centre sampling per tile: p_fg on a road-marking pixel (+-18 % tile shift), p_hn on a hard-negative pixel,
     otherwise uniform. scale<1 trains at reduced resolution (window read at tile/scale, resized to tile).
+    copy_paste: probability per tile of pasting 1-3 objects from the training images (see _paste).
     """
 
     def __init__(self, keys, tile=512, scale=1.0, k=1, aug="full", p_fg=0.5, p_hn=0.2,
-                 tiles_per_epoch=4000, skeleton=False, seed=0):
+                 tiles_per_epoch=4000, skeleton=False, seed=0, copy_paste=0.0):
         self.keys, self.tile, self.scale, self.k = keys, tile, scale, k
         self.p_fg, self.p_hn, self.n, self.skeleton = p_fg, p_hn, tiles_per_epoch // k, skeleton
         self.window = int(np.ceil(tile * np.sqrt(2) / 0.8)) + 8 if aug in ("affine", "photo", "full") else tile
@@ -135,6 +182,16 @@ class TrainTiles(Dataset):
         self.centres = [self._centres(k_) for k_ in keys]  # subsampled pixel coords per class, for sampling
         with ThreadPoolExecutor(16) as ex:
             list(ex.map(build_decoded, keys))
+        self.copy_paste, self.bank = copy_paste, {}
+        if copy_paste > 0:  # object bank: train keys only (the keys this dataset gets)
+            with ThreadPoolExecutor(16) as ex:
+                objs = list(ex.map(_objects, keys))
+            allo = np.concatenate([np.c_[np.full(len(o), i, np.int32), o] for i, o in enumerate(objs)])
+            # objects larger than CP_MAX_SIDE get cut to a window; that only works for thin ones (lines, curbs).
+            # A cut of a wide filled region would paste a square of foreign texture, so those are left out.
+            allo = allo[(allo[:, 4:6].max(1) <= CP_MAX_SIDE) | (allo[:, 7] <= CP_MAX_SIDE * 10 // 4)]
+            self.bank = {c: allo[allo[:, 1] == c] for c in (1, 2) if (allo[:, 1] == c).any()}
+            print("copy-paste bank: " + ", ".join(f"class {c}: {len(v)} objects" for c, v in self.bank.items()))
 
     @staticmethod
     def _centres(key, stride=8):
@@ -167,6 +224,78 @@ class TrainTiles(Dataset):
             cm = cv2.copyMakeBorder(cm, 0, ph, 0, pw, cv2.BORDER_CONSTANT, value=0)
         return ci, cm
 
+    def _paste_sites(self, ci, cm):
+        """Candidate paste centres (window coords, stride-8 grid) inside the part of the window that survives the
+        centre crop. Road-like = grey (HSV S < 60, 35 < V < 200) and not an object; preferred within 64 px of the
+        tile's own marking/look-alike pixels. Fallbacks: any grey pixel, then anything not marking."""
+        st, win = 8, ci.shape[0]
+        half = int(win * self.tile / self.window / 2)  # half the final tile, in window px (before the affine zoom)
+        lo, hi = max(0, win // 2 - half), min(win, win // 2 + half)
+        hsv = cv2.cvtColor(np.ascontiguousarray(ci[lo:hi:st, lo:hi:st]), cv2.COLOR_RGB2HSV)
+        lab = cm[lo:hi:st, lo:hi:st]
+        obj = ((lab == 1) | (lab == 2)).astype(np.uint8)
+        grey = (hsv[..., 1] < 60) & (hsv[..., 2] > 35) & (hsv[..., 2] < 200) & (obj == 0)
+        near = cv2.dilate(obj, np.ones((17, 17), np.uint8)).astype(bool) & grey
+        for cand in (near, grey, lab != 1):
+            yx = np.argwhere(cand)
+            if len(yx) >= 4:
+                return yx * st + lo
+        return np.argwhere(np.ones_like(lab, bool)) * st + lo
+
+    def _paste(self, rng, ci, cm):
+        """Paste 1..CP_MAX_OBJECTS bank objects into the raw window ci/cm (in place, at source resolution).
+
+        Object = its bbox (or a random CP_MAX_SIDE window of a long one); footprint = the pixels of its class dilated
+        by CP_MARGIN (so a rim of its own surroundings comes along), Gaussian-feathered into the alpha. Rotated by
+        k*90 deg +-15 deg, scaled 0.8-1.25 but never below the thin-line rule (width x scale x 0.8 x 0.6 >= 2 px).
+        Labels travel with the pixels: where alpha >= 0.5 the destination label, ignore included, is replaced by the
+        source label (0, 1, 2 or the source's own 255); feathered pixels below 0.5 keep the destination label.
+        A site whose footprint would cover > 1 % destination marking is re-drawn (4 tries, then the object is skipped).
+        """
+        sites, win = self._paste_sites(ci, cm), ci.shape[0]
+        for _ in range(rng.randint(1, CP_MAX_OBJECTS)):
+            c = 2 if 2 in self.bank and (1 not in self.bank or rng.random() < CP_P_HN) else 1
+            ki, _, x, y, w, h, _, wid10 = (int(v) for v in self.bank[c][rng.randrange(len(self.bank[c]))])
+            simg, slab = load_decoded(self.keys[ki])
+            for _ in range(3):  # long objects: a random window of the bbox that still holds enough object pixels
+                x0 = max(0, x + rng.randrange(max(1, w - CP_MAX_SIDE + 1)) - CP_MARGIN)
+                y0 = max(0, y + rng.randrange(max(1, h - CP_MAX_SIDE + 1)) - CP_MARGIN)
+                x1 = min(slab.shape[1], x0 + min(w, CP_MAX_SIDE) + 2 * CP_MARGIN)
+                y1 = min(slab.shape[0], y0 + min(h, CP_MAX_SIDE) + 2 * CP_MARGIN)
+                pl = np.array(slab[y0:y1, x0:x1])
+                if (pl == c).sum() >= CP_MIN_AREA:
+                    break
+            pi = np.array(simg[y0:y1, x0:x1])
+            ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * CP_MARGIN + 1, 2 * CP_MARGIN + 1))
+            alpha = cv2.GaussianBlur(cv2.dilate((pl == c).astype(np.uint8), ker).astype(np.float32), (5, 5), 1.0)
+            smin = min(1.0, 2.0 / (max(wid10, 1) / 10 * CP_MIN_SHRINK * self.scale))
+            s = rng.uniform(max(0.8, smin), 1.25)
+            ph, pw = pl.shape
+            d = int(np.ceil(np.hypot(ph, pw) * s)) + 2
+            M = cv2.getRotationMatrix2D((pw / 2, ph / 2), 90 * rng.randrange(4) + rng.uniform(-15, 15), s)
+            M[:, 2] += (d / 2 - pw / 2, d / 2 - ph / 2)
+            wi = cv2.warpAffine(pi, M, (d, d), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+            wa = cv2.warpAffine(alpha, M, (d, d), flags=cv2.INTER_LINEAR, borderValue=0)
+            wl = np.zeros((d, d), np.uint8)
+            for v in (IGNORE, 2, 1):  # each label warped linearly as 0/255 and thresholded at 128, as in the chain
+                ind = cv2.warpAffine(np.where(pl == v, 255, 0).astype(np.uint8), M, (d, d), flags=cv2.INTER_LINEAR)
+                wl[ind >= 128] = v
+            for _ in range(4):
+                cy, cx = (int(v) for v in sites[rng.randrange(len(sites))])
+                ay, ax = max(0, d // 2 - cy), max(0, d // 2 - cx)  # top-left in the warped patch
+                by, bx = max(0, cy - d // 2), max(0, cx - d // 2)  # top-left in the window
+                hh, ww = min(d - ay, win - by), min(d - ax, win - bx)
+                a = wa[ay:ay + hh, ax:ax + ww]
+                on = a > 0.02  # the whole footprint, feather included
+                if (cm[by:by + hh, bx:bx + ww][on] == 1).sum() <= 0.01 * on.sum():
+                    break
+            else:
+                continue  # no site that leaves the destination's markings alone: skip this object
+            on = a >= 0.5
+            dst = ci[by:by + hh, bx:bx + ww]
+            dst[:] = (dst * (1 - a[..., None]) + wi[ay:ay + hh, ax:ax + ww] * a[..., None] + 0.5).astype(np.uint8)
+            cm[by:by + hh, bx:bx + ww][on] = wl[ay:ay + hh, ax:ax + ww][on]
+
     def __getitem__(self, idx):
         rng = random.Random((self.seed, idx, torch.initial_seed()).__hash__())
         i = rng.randrange(len(self.keys))
@@ -186,6 +315,9 @@ class TrainTiles(Dataset):
             else:
                 cy, cx = rng.randrange(lab.shape[0]), rng.randrange(lab.shape[1])
             ci, cm = self._crop(img, lab, cy, cx, win)
+            cp = getattr(self, "copy_paste", 0.0)  # getattr: a dataset pickled by an older data.py still loads
+            if cp and rng.random() < cp:  # off: no extra RNG draw, items unchanged
+                self._paste(rng, ci, cm)
             ms = [np.where(cm == 1, 255, 0).astype(np.uint8), np.where(cm == IGNORE, 0, 255).astype(np.uint8)]
             if self.scale != 1.0:
                 ci = cv2.resize(ci, (self.window, self.window), interpolation=cv2.INTER_AREA)

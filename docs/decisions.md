@@ -8,6 +8,37 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-02: Copy-paste augmentation (`data.copy_paste`, arm S6): how objects are pasted
+- **Context:** The main failure is false positives on look-alikes (spray
+  marks, evidence markers, curbs). The augmentation report proposes
+  copy-paste of markings and hard negatives (arm S6), with the photometric
+  steps after the paste, and warns that pasting at random locations helps
+  little.
+- **Options considered:** paste anywhere vs on road-like pixels; paste
+  after the geometric steps (one more resampling of the paste) vs before;
+  cut big objects to fit vs skip them.
+- **Decision:** It's opt-in, with a probability per tile (default 0 = off,
+  bit-identical to before). 1–3 objects per tile come from the train images
+  only, and 60 % of them are look-alikes. The paste goes into the raw window
+  **before** D4/Affine and the photometric chain, so the paste and the
+  destination share every later transform. Sites are grey (asphalt-like)
+  pixels near the tile's own objects. A site whose paste would cover more
+  than 1 % destination marking is skipped. Rotation is k·90° ± 15° and
+  scale 0.8–1.25, kept within the thin-line rule. Labels travel with the
+  pixels: under the paste (alpha ≥ 0.5), the destination label, ignore
+  included, is replaced by the source's own 0/1/2/255. Objects too long to
+  paste whole are cut to a 320 px window, but only if they are thin
+  (≤ 80 px wide). Wide filled regions are left out, and so are components
+  over 5 % of the image. One train mask (`batch_07/7FS4-5ZJ2`) is entirely
+  look-alike.
+- **Consequences:** Many look-alikes are labelled as boxes around the spray
+  mark, so they get pasted as rectangles of foreign asphalt with a visible
+  seam. Their label is background, and so is the surrounding destination
+  pixels' label, so the seam carries no label cue. It's still a domain cue,
+  and it is the main reason this has to be judged on val as an ablation.
+  Data loading is 10–25 % slower per tile at p 0.5 (single process,
+  measured on a busy server).
+
 ## 2026-12-02: After phase 1, aim for the best model, not the fairest comparison
 - **Context:** Every phase-1 run clears the bar (a0 0.576; the top three
   are at 0.78–0.79 val pooled IoU). The fixed recipe (100 epochs × 4000

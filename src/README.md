@@ -13,7 +13,7 @@ Training and evaluation scripts are run from inside `src/`.
 | `refine_pictograms.py` | Drops duplicates of hand-drawn markings (IoU or coverage ≥ 0.7), keeps paint only, and turns red surface into ignore regions |
 | `build_curated.py` | Builds the curated dataset `data/vdz/` (per split and visit, batch layout, one class) Never overwrites `data/vdz/` |
 | `review_project.py` | `make`: one review project `data/vdz_review/` (all images with pictogram boxes). `merge`: puts its `road_marking` back into `data/vdz/` per image |
-| `data.py` | Online training tiles, the augmentation pipeline (levels paper/d4/affine/photo/full), k crops per image. Train tiles are cropped from a decoded cache, `data/cache/decoded/` (memory-mapped .npy, rebuilt automatically) |
+| `data.py` | Online training tiles, the augmentation pipeline (levels paper/d4/affine/photo/full), k crops per image. Train tiles are cropped from a decoded cache, `data/cache/decoded/` (memory-mapped .npy, rebuilt automatically). Opt-in copy-paste (`data.copy_paste` = probability per tile, default 0 = off): 1–3 marking / look-alike objects from train images (bank in `data/cache/objects/`) pasted onto grey, road-like pixels near the tile's own objects, before D4/Affine and the photometric chain |
 | `models.py` | Model factory: smp + timm encoders (incl. DINOv3), plus the previous author's `SmallUNet` |
 | `metrics.py` | Losses (BCE+Dice, Skeleton Recall), sliding-window inference (+D4 TTA), metrics and summaries |
 | `train.py` | Trains one config. Use `--smoke` for a 2-minute check. Writes `runs/<name>/` |

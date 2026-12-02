@@ -26,7 +26,8 @@ def deep_update(d, u):
 
 
 DEFAULTS = {
-    "data": {"tile": 512, "scale": 1.0, "k": 1, "aug": "full", "p_fg": 0.5, "p_hn": 0.2, "tiles_per_epoch": 4000},
+    "data": {"tile": 512, "scale": 1.0, "k": 1, "aug": "full", "p_fg": 0.5, "p_hn": 0.2, "tiles_per_epoch": 4000,
+             "copy_paste": 0.0},
     "train": {"epochs": 100, "batch": 16, "lr": 3e-4, "encoder_lr_mult": 0.1, "wd": 1e-4, "warmup_epochs": 2,
               "skel_weight": 0.0, "workers": 8, "amp": "bf16", "val_every": 5, "val_limit": 0, "seed": 0,
               "plain_aug_last_frac": 0.0, "accum": 1, "ema": 0.0},
@@ -72,7 +73,8 @@ def main():
     train_keys, val_keys = read_split("train"), read_split("val")
     t0 = time.time()
     ds = TrainTiles(train_keys, tile=dc["tile"], scale=dc["scale"], k=dc["k"], aug=dc["aug"], p_fg=dc["p_fg"],
-                    p_hn=dc["p_hn"], tiles_per_epoch=dc["tiles_per_epoch"], skeleton=tr["skel_weight"] > 0, seed=tr["seed"])
+                    p_hn=dc["p_hn"], tiles_per_epoch=dc["tiles_per_epoch"], skeleton=tr["skel_weight"] > 0, seed=tr["seed"],
+                    copy_paste=dc["copy_paste"])
     print(f"dataset: {len(train_keys)} train images, {len(ds)} items/epoch x k={dc['k']}  (index {time.time()-t0:.0f}s)")
     accum = tr["accum"]  # gradient accumulation: train.batch stays the *effective* batch
     assert tr["batch"] % accum == 0, "train.batch must be divisible by train.accum"
