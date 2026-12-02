@@ -59,3 +59,4 @@ is the selection metric, at the threshold chosen on val (`thr`). The
 | unetpp_effb5 | U-Net++ EfficientNet-B5 (ImageNet) | val | 0.20 | 0.7811 | 0.7811 | 0.6824 | 0.5931 | 0.9252 | 0.8338 | 0.8771 | 0.8312 | 0.0036 | 100 | 3:43 |
 | unet_dinov3_convnext_b | U-Net ConvNeXt-B (DINOv3 LVD-1689M) | val | 0.55 | 0.7239 | 0.7239 | 0.6468 | 0.5469 | 0.8738 | 0.8084 | 0.8398 | 0.8029 | 0.0137 | 95 | 3:00 |
 | upernet_dinov3_convnext_b | UPerNet ConvNeXt-B (DINOv3 LVD-1689M) | val | 0.50 | 0.7521 | 0.7521 | 0.6548 | 0.5369 | 0.9041 | 0.8172 | 0.8585 | 0.8069 | 0.0058 | 45 (spike) | 3:07 |
+| segformer_b5 | SegFormer MiT-B5 (ImageNet) | val | 0.35 | 0.7950 | 0.7950 | 0.7260 | 0.6101 | 0.9259 | 0.8490 | 0.8858 | 0.8647 | 0.0035 | 85 | 6:07 |
