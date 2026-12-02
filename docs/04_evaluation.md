@@ -55,3 +55,4 @@ is the selection metric, at the threshold chosen on val (`thr`). The
 | unet_hrnet_w18 | U-Net HRNet-W18 (ImageNet) | val | 0.35 | 0.7740 | 0.7740 | 0.6907 | 0.5735 | 0.9067 | 0.8409 | 0.8726 | 0.8294 | 0.0065 | 90 | 3:28 |
 | unet_convnext_t_in22k | U-Net ConvNeXt-T (ImageNet-22k → 1k) | val | 0.30 | 0.7883 | 0.7883 | 0.7042 | 0.5963 | 0.9242 | 0.8427 | 0.8816 | 0.8498 | 0.0048 | 65 | 1:59 |
 | unet_dinov3_convnext_t | U-Net ConvNeXt-T (DINOv3 LVD-1689M) | val | 0.45 | 0.7299 | 0.7299 | 0.6396 | 0.5180 | 0.8853 | 0.8061 | 0.8438 | 0.7759 | 0.0081 | 45 | 2:04 |
+| nnunet_2d_f0_250ep | nnU-Net v2 2d (250 ep, own recipe) | val | argmax | 0.5822 | 0.5822 | 0.5388 | 0.4997 | 0.8659 | 0.6399 | 0.7359 | 0.7524 | 0.0075 | final (250) | 5:21 |
