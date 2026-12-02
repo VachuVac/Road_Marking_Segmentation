@@ -60,3 +60,4 @@ is the selection metric, at the threshold chosen on val (`thr`). The
 | unet_dinov3_convnext_b | U-Net ConvNeXt-B (DINOv3 LVD-1689M) | val | 0.55 | 0.7239 | 0.7239 | 0.6468 | 0.5469 | 0.8738 | 0.8084 | 0.8398 | 0.8029 | 0.0137 | 95 | 3:00 |
 | upernet_dinov3_convnext_b | UPerNet ConvNeXt-B (DINOv3 LVD-1689M) | val | 0.50 | 0.7521 | 0.7521 | 0.6548 | 0.5369 | 0.9041 | 0.8172 | 0.8585 | 0.8069 | 0.0058 | 45 (spike) | 3:07 |
 | segformer_b5 | SegFormer MiT-B5 (ImageNet) | val | 0.35 | 0.7950 | 0.7950 | 0.7260 | 0.6101 | 0.9259 | 0.8490 | 0.8858 | 0.8647 | 0.0035 | 85 | 6:07 |
+| dpt_dinov3_vit_b | DPT ViT-B/16 (DINOv3 LVD-1689M) | val | 0.55 | 0.8100 | 0.8100 | 0.7670 | 0.6147 (0.7172 w/o place 49) | 0.9313 | 0.8615 | 0.8950 | 0.8877 | 0.0022 | 100 (last) | 4:33 |
