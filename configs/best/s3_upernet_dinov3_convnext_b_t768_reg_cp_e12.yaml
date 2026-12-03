@@ -1,0 +1,6 @@
+# Best-model phase step 3: reg_cp peaked at epoch 9 of 30 (0.823) while the LR was still high. Shorter schedule so the cosine reaches zero near the peak: 12 epochs, warmup 2, val every 2.
+name: s3_upernet_dinov3_convnext_b_t768_reg_cp_e12
+model: {arch: UPerNet, encoder: tu-convnext_base.dinov3_lvd1689m, drop_path: 0.2}
+data: {tile: 768, copy_paste: 0.5}
+train: {workers: 20, epochs: 12, lr: 0.0001, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 2, accum: 4, wd: 0.05, wd_exclude_norm_bias: true}

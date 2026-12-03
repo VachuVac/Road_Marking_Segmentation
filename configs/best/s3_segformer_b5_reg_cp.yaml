@@ -1,0 +1,6 @@
+# Best-model phase step 3 for SegFormer: B5 replaces B2 (phase 1: 0.795 vs 0.788). B2's picks carry over: LR 3e-4 / x0.1, 512 px at scale 1.0. Regularisation that worked for UperNet-B: copy-paste 0.5, wd 0.05 without norm/bias (MiT already has drop path 0.1).
+name: s3_segformer_b5_reg_cp
+model: {arch: Segformer, encoder: mit_b5}
+data: {copy_paste: 0.5}
+train: {workers: 20, epochs: 30, lr: 0.0003, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 3, accum: 2, wd: 0.05, wd_exclude_norm_bias: true}

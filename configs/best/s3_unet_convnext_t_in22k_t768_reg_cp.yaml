@@ -1,0 +1,6 @@
+# Best-model phase step 3 for unet_convnext_t_in22k: step 2 pick (768) + the UperNet-B regularisation: drop path 0.1, wd 0.05 without norm/bias, copy-paste 0.5.
+name: s3_unet_convnext_t_in22k_t768_reg_cp
+model: {arch: Unet, encoder: tu-convnext_tiny.fb_in22k_ft_in1k, drop_path: 0.1}
+data: {tile: 768, copy_paste: 0.5}
+train: {workers: 20, epochs: 30, lr: 0.0001, encoder_lr_mult: 0.5, warmup_epochs: 2,
+  ema: 0.999, val_every: 3, accum: 2, wd: 0.05, wd_exclude_norm_bias: true}
