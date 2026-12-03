@@ -1,0 +1,6 @@
+# Best-model phase step 3 for dpt_dinov3_vit_b: the 768 run was still rising at epoch 30 (0.815), so train 60 epochs. EMA 0.9995 for the longer run (research report).
+name: s3_dpt_dinov3_vit_b_t768_e60
+model: {arch: DPT, encoder: tu-vit_base_patch16_dinov3.lvd1689m}
+data: {tile: 768}
+train: {workers: 20, epochs: 60, lr: 0.0001, encoder_lr_mult: 0.03, warmup_epochs: 5,
+  ema: 0.9995, val_every: 3, accum: 4}
