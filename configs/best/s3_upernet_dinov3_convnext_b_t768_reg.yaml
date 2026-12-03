@@ -1,0 +1,6 @@
+# Best-model phase step 3 (regularisation against the early-peak overfitting): s2_upernet_dinov3_convnext_b_t768 + drop path 0.2, wd 0.05 without norm/bias
+name: s3_upernet_dinov3_convnext_b_t768_reg
+model: {arch: UPerNet, encoder: tu-convnext_base.dinov3_lvd1689m, drop_path: 0.2}
+data: {tile: 768}
+train: {workers: 20, epochs: 30, lr: 0.0001, encoder_lr_mult: 0.1, warmup_epochs: 5,
+  ema: 0.999, val_every: 3, accum: 4, wd: 0.05, wd_exclude_norm_bias: true}
