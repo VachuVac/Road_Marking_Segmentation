@@ -1,0 +1,6 @@
+# Best-model phase step 2 (crop/scale) for unet_convnext_t_in22k: tuned LR (head 0.0001, encoder 5e-05), 30 epochs, EMA. Anchor at 512/1.0 = lr_unet_convnext_t_in22k_h1e-4_e5e-5
+name: s2_unet_convnext_t_in22k_t512_s05
+model: {arch: Unet, encoder: tu-convnext_tiny.fb_in22k_ft_in1k}
+data: {scale: 0.5}
+train: {workers: 20, epochs: 30, lr: 0.0001, encoder_lr_mult: 0.5, warmup_epochs: 2,
+  ema: 0.999, val_every: 3}

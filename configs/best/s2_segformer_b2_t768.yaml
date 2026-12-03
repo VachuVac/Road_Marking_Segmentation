@@ -1,0 +1,6 @@
+# Best-model phase step 2 (crop/scale) for segformer_b2: tuned LR (head 0.0003, encoder 3e-05), 30 epochs, EMA. Anchor at 512/1.0 = lr_segformer_b2_h3e-4_e3e-5
+name: s2_segformer_b2_t768
+model: {arch: Segformer, encoder: mit_b2}
+data: {tile: 768}
+train: {workers: 20, epochs: 30, lr: 0.0003, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 3, accum: 4}
