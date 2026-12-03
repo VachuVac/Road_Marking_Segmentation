@@ -14,9 +14,9 @@ Training and evaluation scripts are run from inside `src/`.
 | `build_curated.py` | Builds the curated dataset `data/vdz/` (per split and visit, batch layout, one class) Never overwrites `data/vdz/` |
 | `review_project.py` | `make`: one review project `data/vdz_review/` (all images with pictogram boxes). `merge`: puts its `road_marking` back into `data/vdz/` per image |
 | `data.py` | Online training tiles, the augmentation pipeline (levels paper/d4/affine/photo/full), k crops per image. Train tiles are cropped from a decoded cache, `data/cache/decoded/` (memory-mapped .npy, rebuilt automatically). Opt-in copy-paste (`data.copy_paste` = probability per tile, default 0 = off): 1–3 marking / look-alike objects from train images (bank in `data/cache/objects/`) pasted onto grey, road-like pixels near the tile's own objects, before D4/Affine and the photometric chain |
-| `models.py` | Model factory: smp + timm encoders (incl. DINOv3), plus the previous author's `SmallUNet` |
+| `models.py` | Model factory: smp + timm encoders (incl. DINOv3), plus the previous author's `SmallUNet`. Opt-in `model.drop_path` (default 0 = off): stochastic depth rate passed to timm as `drop_path_rate`, for `tu-` encoders only (ConvNeXt, DINOv3 ConvNeXt, DINOv3 ViT in DPT); other encoders raise an error |
 | `metrics.py` | Losses (BCE+Dice, Skeleton Recall), sliding-window inference (+D4 TTA), metrics and summaries |
-| `train.py` | Trains one config. Use `--smoke` for a 2-minute check. Writes `runs/<name>/` |
+| `train.py` | Trains one config. Use `--smoke` for a 2-minute check. Writes `runs/<name>/`. Opt-in `train.wd_exclude_norm_bias` (default false): AdamW applies `train.wd` only to weight matrices/kernels, not to norm weights, biases, layer-scale gammas or ViT pos/cls/register tokens; encoder/decoder LR split unchanged |
 | `evaluate.py` | Whole-image evaluation; threshold sweep on val only; test needs `--final`; `--pred-dir` for nnU-Net |
 | `to_nnunet.py` | Exports to nnU-Net v2 raw format, keeping our split (server only, ~40 GB) |
 | `preview_aug.py` | Renders augmented tiles with mask outlines for a visual check |

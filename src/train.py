@@ -35,6 +35,36 @@ DEFAULTS = {
 }
 
 
+NO_DECAY_NAMES = ("pos_embed", "cls_token", "reg_token", "register_tokens", "mask_token", "dist_token",
+                  "relative_position_bias_table")
+
+
+def no_decay(name, p):
+    """Norm weights, biases (1-D), layer-scale gammas and ViT position / class / register tokens."""
+    last = name.rsplit(".", 1)[-1]
+    return p.ndim <= 1 or last.startswith("gamma") or any(t in name for t in NO_DECAY_NAMES)
+
+
+def param_groups(model, mcfg, tr):
+    """AdamW groups: decoder at train.lr, pretrained encoder (smp models expose .net.encoder) at lr * encoder_lr_mult.
+    train.wd_exclude_norm_bias (default off) splits each into a decay group and a weight_decay=0 group."""
+    enc = getattr(getattr(model, "net", model), "encoder", None)
+    enc_ids = {id(p) for p in enc.parameters()} if enc is not None and mcfg.get("weights", "imagenet") else set()
+    parts = [(False, tr["lr"])] + ([(True, tr["lr"] * tr["encoder_lr_mult"])] if enc_ids else [])
+    groups = []
+    for is_enc, lr in parts:
+        named = [(n, p) for n, p in model.named_parameters() if (id(p) in enc_ids) == is_enc]
+        if not tr.get("wd_exclude_norm_bias", False):
+            groups.append({"params": [p for _, p in named], "lr": lr})
+            continue
+        decay = [p for n, p in named if not no_decay(n, p)]
+        keep = [p for n, p in named if no_decay(n, p)]
+        groups.append({"params": decay, "lr": lr})  # uses the optimizer's weight_decay = train.wd
+        if keep:
+            groups.append({"params": keep, "lr": lr, "weight_decay": 0.0})
+    return groups
+
+
 def validate(model, keys, ev, scale, limit=0):
     model.eval()
     rows = []
@@ -82,12 +112,7 @@ def main():
     dl = DataLoader(ds, batch_size=per_item, shuffle=True, num_workers=tr["workers"], collate_fn=collate_k, worker_init_fn=worker_init,
                     pin_memory=True, drop_last=True, persistent_workers=tr["workers"] > 0)
 
-    # lower LR for pretrained encoders (smp models expose .net.encoder)
-    enc = getattr(getattr(model, "net", model), "encoder", None)
-    enc_ids = {id(p) for p in enc.parameters()} if enc is not None and cfg["model"].get("weights", "imagenet") else set()
-    groups = [{"params": [p for p in model.parameters() if id(p) not in enc_ids], "lr": tr["lr"]}]
-    if enc_ids:
-        groups.append({"params": [p for p in model.parameters() if id(p) in enc_ids], "lr": tr["lr"] * tr["encoder_lr_mult"]})
+    groups = param_groups(model, cfg["model"], tr)
     opt = torch.optim.AdamW(groups, weight_decay=tr["wd"])
     base_lrs = [g["lr"] for g in groups]
     steps_per_epoch = len(dl) // accum  # optimizer steps; leftover micro-batches at epoch end are dropped

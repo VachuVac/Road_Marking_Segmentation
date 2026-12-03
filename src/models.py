@@ -62,11 +62,21 @@ class ToInputSize(nn.Module):
 def build_model(cfg):
     arch = cfg["arch"]
     if arch == "SmallUNet":
+        if cfg.get("drop_path"):
+            raise ValueError("model.drop_path is not supported for SmallUNet")
         return SmallUNet(base=cfg.get("base", 32))
     enc = cfg["encoder"]
     # "imagenet" = pretrained; for timm "tu-" encoders smp then loads the tag in the name (e.g. .dinov3_lvd1689m)
     kw = dict(encoder_name=enc, encoder_weights=cfg.get("weights", "imagenet"), in_channels=3, classes=1)
     kw.update(cfg.get("kwargs", {}))
+    # model.drop_path: stochastic depth in the timm encoder (default 0 = off, kwarg not passed). smp 0.6 forwards extra
+    # kwargs to timm.create_model only for "tu-" encoders (TimmUniversalEncoder; DPT's TimmViTEncoder) and drops them
+    # silently for its own encoders (mit_b*, efficientnet-*), so refuse those.
+    dp = float(cfg.get("drop_path", 0) or 0)
+    if dp:
+        if not enc.startswith("tu-"):
+            raise ValueError(f"model.drop_path needs a timm 'tu-' encoder; smp would ignore it for {enc!r}")
+        kw["drop_path_rate"] = dp
     return ToInputSize(getattr(smp, arch)(**kw))
 
 
