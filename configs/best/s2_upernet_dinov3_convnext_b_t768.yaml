@@ -1,0 +1,6 @@
+# Best-model phase step 2 (crop/scale) for upernet_dinov3_convnext_b: tuned LR (head 1e-4, encoder 1e-5, from the DINOv3 ConvNeXt-T sweep), 30 epochs, EMA
+name: s2_upernet_dinov3_convnext_b_t768
+model: {arch: UPerNet, encoder: tu-convnext_base.dinov3_lvd1689m}
+data: {tile: 768}
+train: {workers: 20, epochs: 30, lr: 0.0001, encoder_lr_mult: 0.1, warmup_epochs: 5,
+  ema: 0.999, val_every: 3, accum: 4}
