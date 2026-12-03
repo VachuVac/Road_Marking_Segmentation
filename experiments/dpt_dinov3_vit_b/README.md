@@ -24,7 +24,7 @@
 - Command: `python src/train.py --config configs/dpt_dinov3_vit_b.yaml` (PCI bus order, one
   GPU). Eval (on GPU 1): `python src/evaluate.py runs/dpt_dinov3_vit_b --split val --sweep`,
   then `--thr 0.55`.
-- Code version / commit: `src/train.py` as of 74317f3 (config from 1079043).
+- Code version / commit: `src/train.py` as of f99c395 (config from 55f05d3).
 
 ## Results
 The threshold comes from the val sweep: 0.55 gives pooled IoU 0.81004, against 0.81000 at 0.5,

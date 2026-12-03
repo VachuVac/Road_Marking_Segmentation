@@ -25,7 +25,7 @@
   `CUDA_VISIBLE_DEVICES=3` (PCI bus order). Eval (on GPU 3): `python src/evaluate.py
   runs/upernet_dinov3_convnext_b --split val --sweep`. The sweep picked 0.5, so no second
   `--thr` run was needed.
-- Code version / commit: `src/train.py` as of 74317f3 (config from 1079043).
+- Code version / commit: `src/train.py` as of f99c395 (config from 55f05d3).
 
 ## Results
 The threshold comes from the val sweep: 0.5 is the best, with pooled IoU 0.7521. The sweep is

@@ -20,7 +20,7 @@
 - Command: `python src/train.py --config configs/unet_r34.yaml` with `CUDA_VISIBLE_DEVICES=2`
   (PCI bus order). Eval: `python src/evaluate.py runs/unet_r34 --split val --sweep`, then
   `--thr 0.65`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 
 ## Results
 The threshold comes from the val sweep: 0.65 gives a pooled IoU of 0.7566, against 0.7555 at

@@ -24,7 +24,7 @@
 - Command: `python src/train.py --config configs/segformer_b2.yaml` with
   `CUDA_VISIBLE_DEVICES=2` (PCI bus order). Eval: `python src/evaluate.py runs/segformer_b2
   --split val --sweep`, then `--thr 0.25`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 
 ## Results
 The threshold comes from the val sweep: 0.25 gives a pooled IoU of 0.7876, against 0.7828 at

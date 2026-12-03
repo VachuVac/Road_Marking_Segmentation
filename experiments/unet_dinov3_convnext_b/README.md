@@ -23,7 +23,7 @@
 - Command: `python src/train.py --config configs/unet_dinov3_convnext_b.yaml` with
   `CUDA_VISIBLE_DEVICES=1` (PCI bus order). Eval (on GPU 2): `python src/evaluate.py
   runs/unet_dinov3_convnext_b --split val --sweep`, then `--thr 0.55`.
-- Code version / commit: `src/train.py` as of 74317f3 (config from 1079043).
+- Code version / commit: `src/train.py` as of f99c395 (config from 55f05d3).
 
 ## Results
 The threshold comes from the val sweep: 0.55 gives a pooled IoU of 0.7239, against 0.7238 at

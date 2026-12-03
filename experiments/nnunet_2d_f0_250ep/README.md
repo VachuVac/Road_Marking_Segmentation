@@ -32,7 +32,7 @@
   `CUDA_VISIBLE_DEVICES=1` (PCI bus order). Eval: `python src/evaluate.py runs/nnunet_2d_f0_250ep
   --split val --pred-dir F:/nnunet/nnUNet_results/Dataset501_VDZ/nnUNetTrainer_250epochs__nnUNetPlans__2d/fold_0/validation`
   (CPU only).
-- Code version / commit: 56aa560 (for `evaluate.py` and `to_nnunet.py`). nnU-Net's own training
+- Code version / commit: 9448c32 (for `evaluate.py` and `to_nnunet.py`). nnU-Net's own training
   log is kept as `runs/nnunet_2d_f0_250ep/training_log_2026_12_2_02_44_54.txt`.
 
 ## Results

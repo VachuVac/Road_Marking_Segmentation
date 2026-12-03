@@ -18,7 +18,7 @@
 - Command: `python src/train.py --config configs/a0_prev_smallunet_scratch.yaml` with
   `CUDA_VISIBLE_DEVICES=1`. Eval:
   `python src/evaluate.py runs/a0_prev_smallunet_scratch --split val --sweep`, then `--thr 0.6`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 
 ## Results
 The threshold comes from the val sweep: 0.60 gives a pooled IoU of 0.5759, against 0.5749 at

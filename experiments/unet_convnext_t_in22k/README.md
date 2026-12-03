@@ -23,7 +23,7 @@
 - Command: `python src/train.py --config configs/unet_convnext_t_in22k.yaml` with
   `CUDA_VISIBLE_DEVICES=3` (PCI bus order). Eval: `python src/evaluate.py
   runs/unet_convnext_t_in22k --split val --sweep`, then `--thr 0.3`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 
 ## Results
 The threshold comes from the val sweep: 0.3 gives a pooled IoU of 0.7883, against 0.7857 at
@@ -68,7 +68,7 @@ kept in `runs/unet_convnext_t_in22k/eval_val/summary_sweep.json` and `per_image_
 
 ## Supervised vs DINOv3 (same architecture and recipe)
 `unet_dinov3_convnext_t` differs only in the encoder weights (`convnext_tiny.dinov3_lvd1689m`).
-Both start from commit 74317f3 and the same config apart from the encoder name; each at its own
+Both start from commit f99c395 and the same config apart from the encoder name; each at its own
 val-chosen threshold.
 
 | Encoder weights | thr | IoU (pooled) | IoU (img) | IoU (place) | P | R | clDice | FP on hard neg | FP px on empty images (n with any) | Best epoch |

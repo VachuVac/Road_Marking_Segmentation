@@ -24,7 +24,7 @@
 - Command: `python src/train.py --config configs/unet_hrnet_w18.yaml` with
   `CUDA_VISIBLE_DEVICES=1` (PCI bus order). Eval (on GPU 2): `python src/evaluate.py
   runs/unet_hrnet_w18 --split val --sweep`, then `--thr 0.35`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 
 ## Results
 The threshold comes from the val sweep: 0.35 gives a pooled IoU of 0.7740, against 0.7722 at

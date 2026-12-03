@@ -24,7 +24,7 @@
 - Command: `python src/train.py --config configs/unetpp_effb5.yaml` with
   `CUDA_VISIBLE_DEVICES=3` (PCI bus order). Eval (on GPU 1): `python src/evaluate.py
   runs/unetpp_effb5 --split val --sweep`, then `--thr 0.2`.
-- Code version / commit: `src/train.py` as of 74317f3 (config from 1079043).
+- Code version / commit: `src/train.py` as of f99c395 (config from 55f05d3).
 
 ## Results
 The threshold comes from the val sweep: 0.2 gives a pooled IoU of 0.7811, against 0.7780 at

@@ -22,7 +22,7 @@
 - Command: `python src/train.py --config configs/deeplabv3plus_r50.yaml` with
   `CUDA_VISIBLE_DEVICES=3` (PCI bus order). Eval: `python src/evaluate.py runs/deeplabv3plus_r50
   --split val --sweep`, then `--thr 0.3`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 
 ## Results
 The threshold comes from the val sweep: 0.3 gives a pooled IoU of 0.7675, against 0.7635 at

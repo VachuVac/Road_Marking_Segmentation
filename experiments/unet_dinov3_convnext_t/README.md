@@ -23,7 +23,7 @@
 - Command: `python src/train.py --config configs/unet_dinov3_convnext_t.yaml` with
   `CUDA_VISIBLE_DEVICES=2` (PCI bus order). Eval: `python src/evaluate.py
   runs/unet_dinov3_convnext_t --split val --sweep`, then `--thr 0.45`.
-- Code version / commit: 74317f3
+- Code version / commit: f99c395
 - **Weights check (orchestrator, before this write-up):** all 178 encoder tensors in the smp
   encoder equal timm's pretrained DINOv3 weights, and timm's `pretrained_cfg` for both ConvNeXt-T
   variants uses the ImageNet mean/std that `data.normalize` applies. The result below is not a
