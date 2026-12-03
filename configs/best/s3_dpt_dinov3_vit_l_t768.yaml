@@ -1,0 +1,6 @@
+# Best-model phase: DINOv3 ViT-L + DPT with the tuned DPT-B recipe (head 1e-4, encoder 3e-6, 768 px, EMA). L comes back because the tuned B models clearly gained (DPT-B 0.815, UperNet-B 0.822). accum 8 = micro-batch 2 for VRAM.
+name: s3_dpt_dinov3_vit_l_t768
+model: {arch: DPT, encoder: tu-vit_large_patch16_dinov3.lvd1689m}
+data: {tile: 768}
+train: {workers: 20, epochs: 30, lr: 0.0001, encoder_lr_mult: 0.03, warmup_epochs: 5,
+  ema: 0.999, val_every: 3, accum: 8}
