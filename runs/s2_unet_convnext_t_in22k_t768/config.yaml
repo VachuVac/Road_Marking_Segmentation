@@ -1,0 +1,34 @@
+data:
+  tile: 768
+  scale: 1.0
+  k: 1
+  aug: full
+  p_fg: 0.5
+  p_hn: 0.2
+  tiles_per_epoch: 4000
+  copy_paste: 0.0
+train:
+  epochs: 30
+  batch: 16
+  lr: 0.0001
+  encoder_lr_mult: 0.5
+  wd: 0.0001
+  warmup_epochs: 2
+  skel_weight: 0.0
+  workers: 20
+  amp: bf16
+  val_every: 3
+  val_limit: 0
+  seed: 0
+  plain_aug_last_frac: 0.0
+  accum: 2
+  ema: 0.999
+eval:
+  tile: 1024
+  overlap: 0.25
+  batch: 4
+  thr: 0.5
+name: s2_unet_convnext_t_in22k_t768
+model:
+  arch: Unet
+  encoder: tu-convnext_tiny.fb_in22k_ft_in1k

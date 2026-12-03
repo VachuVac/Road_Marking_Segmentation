@@ -1,0 +1,35 @@
+F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init__.py:86: UserWarning: For 'tu-' (timm universal) encoders, `encoder_weights` should be set to True to download pretrained weights or None for random initialization. The pretrained variant is defined in the encoder name i.e 'tu-<model_name>.<pretrained_tag>'. Got encoder_weights='imagenet'.
+  warnings.warn(
+model {'arch': 'Unet', 'encoder': 'tu-convnext_tiny.fb_in22k_ft_in1k'}  params 31.9 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 2s)
+epoch 1/30 loss 1.4555 304.9s val_pooled_iou  peak 7.42 GB
+epoch 2/30 loss 1.0154 70.1s val_pooled_iou  peak 7.42 GB
+epoch 3/30 loss 0.7180 70.3s val_pooled_iou 0.7215 peak 7.42 GB
+epoch 4/30 loss 0.5564 178.6s val_pooled_iou  peak 7.42 GB
+epoch 5/30 loss 0.4719 85.4s val_pooled_iou  peak 7.42 GB
+epoch 6/30 loss 0.4404 74.5s val_pooled_iou 0.7605 peak 7.42 GB
+epoch 7/30 loss 0.4269 117.0s val_pooled_iou  peak 7.42 GB
+epoch 8/30 loss 0.4065 106.9s val_pooled_iou  peak 7.42 GB
+epoch 9/30 loss 0.4090 99.4s val_pooled_iou 0.7834 peak 7.42 GB
+epoch 10/30 loss 0.4074 156.6s val_pooled_iou  peak 7.42 GB
+epoch 11/30 loss 0.3997 170.8s val_pooled_iou  peak 7.42 GB
+epoch 12/30 loss 0.3868 170.0s val_pooled_iou 0.7873 peak 7.42 GB
+epoch 13/30 loss 0.3854 69.2s val_pooled_iou  peak 7.42 GB
+epoch 14/30 loss 0.2634 114.0s val_pooled_iou  peak 7.42 GB
+epoch 15/30 loss 0.1853 154.8s val_pooled_iou 0.7652 peak 7.42 GB
+epoch 16/30 loss 0.1491 70.0s val_pooled_iou  peak 7.42 GB
+epoch 17/30 loss 0.1466 69.2s val_pooled_iou  peak 7.42 GB
+epoch 18/30 loss 0.1331 69.2s val_pooled_iou 0.7485 peak 7.42 GB
+epoch 19/30 loss 0.1259 183.4s val_pooled_iou  peak 7.42 GB
+epoch 20/30 loss 0.1181 93.4s val_pooled_iou  peak 7.42 GB
+epoch 21/30 loss 0.1175 84.2s val_pooled_iou 0.772 peak 7.42 GB
+epoch 22/30 loss 0.1118 113.5s val_pooled_iou  peak 7.42 GB
+epoch 23/30 loss 0.1199 106.9s val_pooled_iou  peak 7.42 GB
+epoch 24/30 loss 0.1134 101.4s val_pooled_iou 0.7805 peak 7.42 GB
+epoch 25/30 loss 0.1159 178.6s val_pooled_iou  peak 7.42 GB
+epoch 26/30 loss 0.1046 151.2s val_pooled_iou  peak 7.42 GB
+epoch 27/30 loss 0.1165 101.9s val_pooled_iou 0.7827 peak 7.42 GB
+epoch 28/30 loss 0.1066 94.8s val_pooled_iou  peak 7.42 GB
+epoch 29/30 loss 0.1103 110.4s val_pooled_iou  peak 7.42 GB
+epoch 30/30 loss 0.1120 175.2s val_pooled_iou 0.7833 peak 7.42 GB
+done. best val pooled IoU 0.7873 -> F:\AI_FINAL\runs\s2_unet_convnext_t_in22k_t512_s05

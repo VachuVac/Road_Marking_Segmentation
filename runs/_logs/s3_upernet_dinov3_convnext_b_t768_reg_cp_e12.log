@@ -1,0 +1,18 @@
+F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init__.py:86: UserWarning: For 'tu-' (timm universal) encoders, `encoder_weights` should be set to True to download pretrained weights or None for random initialization. The pretrained variant is defined in the encoder name i.e 'tu-<model_name>.<pretrained_tag>'. Got encoder_weights='imagenet'.
+  warnings.warn(
+model {'arch': 'UPerNet', 'encoder': 'tu-convnext_base.dinov3_lvd1689m', 'drop_path': 0.2}  params 97.7 M  device cuda
+copy-paste bank: class 1: 9298 objects, class 2: 4149 objects
+dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
+epoch 1/12 loss 0.9926 485.8s val_pooled_iou  peak 10.08 GB
+epoch 2/12 loss 0.5709 254.3s val_pooled_iou 0.7884 peak 10.08 GB
+epoch 3/12 loss 0.4751 255.2s val_pooled_iou  peak 10.08 GB
+epoch 4/12 loss 0.4406 254.9s val_pooled_iou 0.8096 peak 10.08 GB
+epoch 5/12 loss 0.3984 255.2s val_pooled_iou  peak 10.08 GB
+epoch 6/12 loss 0.3926 254.1s val_pooled_iou 0.8236 peak 10.08 GB
+epoch 7/12 loss 0.3796 254.7s val_pooled_iou  peak 10.08 GB
+epoch 8/12 loss 0.3786 256.2s val_pooled_iou 0.8208 peak 10.08 GB
+epoch 9/12 loss 0.3780 254.1s val_pooled_iou  peak 10.08 GB
+epoch 10/12 loss 0.3824 254.6s val_pooled_iou 0.8287 peak 10.08 GB
+epoch 11/12 loss 0.3518 255.6s val_pooled_iou  peak 10.08 GB
+epoch 12/12 loss 0.3596 255.2s val_pooled_iou 0.83 peak 10.08 GB
+done. best val pooled IoU 0.8300 -> F:\AI_FINAL\runs\s3_upernet_dinov3_convnext_b_t768_reg_cp_e12

@@ -1,0 +1,33 @@
+model {'arch': 'UnetPlusPlus', 'encoder': 'efficientnet-b5'}  params 31.9 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 2s)
+epoch 1/30 loss 1.2380 569.7s val_pooled_iou  peak 10.38 GB
+epoch 2/30 loss 0.7592 310.0s val_pooled_iou  peak 10.38 GB
+epoch 3/30 loss 0.5671 315.3s val_pooled_iou 0.681 peak 10.38 GB
+epoch 4/30 loss 0.5235 312.9s val_pooled_iou  peak 10.38 GB
+epoch 5/30 loss 0.4954 315.8s val_pooled_iou  peak 10.38 GB
+epoch 6/30 loss 0.4923 319.2s val_pooled_iou 0.7462 peak 10.38 GB
+epoch 7/30 loss 0.4942 313.5s val_pooled_iou  peak 10.38 GB
+epoch 8/30 loss 0.4802 316.1s val_pooled_iou  peak 10.38 GB
+epoch 9/30 loss 0.4637 312.0s val_pooled_iou 0.7568 peak 10.38 GB
+epoch 10/30 loss 0.4593 318.0s val_pooled_iou  peak 10.38 GB
+epoch 11/30 loss 0.4219 307.9s val_pooled_iou  peak 10.38 GB
+epoch 12/30 loss 0.2704 307.8s val_pooled_iou 0.4962 peak 10.38 GB
+epoch 13/30 loss 0.2445 314.9s val_pooled_iou  peak 10.38 GB
+epoch 14/30 loss 0.2113 311.0s val_pooled_iou  peak 10.38 GB
+epoch 15/30 loss 0.2083 314.5s val_pooled_iou 0.7326 peak 10.38 GB
+epoch 16/30 loss 0.2013 315.4s val_pooled_iou  peak 10.38 GB
+epoch 17/30 loss 0.1970 314.7s val_pooled_iou  peak 10.38 GB
+epoch 18/30 loss 0.1929 314.0s val_pooled_iou 0.745 peak 10.38 GB
+epoch 19/30 loss 0.1933 315.8s val_pooled_iou  peak 10.38 GB
+epoch 20/30 loss 0.1780 310.8s val_pooled_iou  peak 10.38 GB
+epoch 21/30 loss 0.1831 309.7s val_pooled_iou 0.7614 peak 10.38 GB
+epoch 22/30 loss 0.1814 309.8s val_pooled_iou  peak 10.38 GB
+epoch 23/30 loss 0.1720 313.3s val_pooled_iou  peak 10.38 GB
+epoch 24/30 loss 0.1808 321.2s val_pooled_iou 0.7652 peak 10.38 GB
+epoch 25/30 loss 0.1680 308.7s val_pooled_iou  peak 10.38 GB
+epoch 26/30 loss 0.1724 319.0s val_pooled_iou  peak 10.38 GB
+epoch 27/30 loss 0.1589 318.8s val_pooled_iou 0.7491 peak 10.38 GB
+epoch 28/30 loss 0.1641 322.5s val_pooled_iou  peak 10.38 GB
+epoch 29/30 loss 0.1592 322.7s val_pooled_iou  peak 10.38 GB
+epoch 30/30 loss 0.1634 308.4s val_pooled_iou 0.7623 peak 10.38 GB
+done. best val pooled IoU 0.7652 -> F:\AI_FINAL\runs\s2_unetpp_effb5_t768

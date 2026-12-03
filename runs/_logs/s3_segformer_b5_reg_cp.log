@@ -1,0 +1,8 @@
+model {'arch': 'Segformer', 'encoder': 'mit_b5'}  params 82.0 M  device cuda
+copy-paste bank: class 1: 9298 objects, class 2: 4149 objects
+dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
+epoch 1/30 loss 1.1084 453.1s val_pooled_iou  peak 13.55 GB
+epoch 2/30 loss 0.5873 227.1s val_pooled_iou  peak 13.54 GB
+epoch 3/30 loss 0.4801 227.3s val_pooled_iou 0.6903 peak 13.54 GB
+epoch 4/30 loss 0.4512 228.9s val_pooled_iou  peak 13.54 GB
+epoch 5/30 loss 0.4390 227.9s val_pooled_iou  peak 13.54 GB

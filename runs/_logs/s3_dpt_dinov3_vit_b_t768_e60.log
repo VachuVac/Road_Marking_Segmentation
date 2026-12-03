@@ -1,0 +1,41 @@
+model {'arch': 'DPT', 'encoder': 'tu-vit_base_patch16_dinov3.lvd1689m'}  params 120.9 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 13s)
+epoch 1/60 loss 1.2916 646.0s val_pooled_iou  peak 9.19 GB
+epoch 2/60 loss 0.7990 427.2s val_pooled_iou  peak 9.19 GB
+epoch 3/60 loss 0.6493 424.8s val_pooled_iou 0.7148 peak 9.19 GB
+epoch 4/60 loss 0.5587 425.8s val_pooled_iou  peak 9.19 GB
+epoch 5/60 loss 0.5144 426.6s val_pooled_iou  peak 9.19 GB
+epoch 6/60 loss 0.4816 426.0s val_pooled_iou 0.7764 peak 9.19 GB
+epoch 7/60 loss 0.4702 424.3s val_pooled_iou  peak 9.19 GB
+epoch 8/60 loss 0.4589 426.5s val_pooled_iou  peak 9.19 GB
+epoch 9/60 loss 0.4524 424.5s val_pooled_iou 0.7745 peak 9.19 GB
+epoch 10/60 loss 0.4582 424.4s val_pooled_iou  peak 9.19 GB
+epoch 11/60 loss 0.4495 423.9s val_pooled_iou  peak 9.19 GB
+epoch 12/60 loss 0.4452 424.9s val_pooled_iou 0.7227 peak 9.19 GB
+epoch 13/60 loss 0.4555 423.9s val_pooled_iou  peak 9.19 GB
+epoch 14/60 loss 0.4390 424.7s val_pooled_iou  peak 9.19 GB
+epoch 15/60 loss 0.3528 424.0s val_pooled_iou 0.7797 peak 9.19 GB
+epoch 16/60 loss 0.2165 425.6s val_pooled_iou  peak 9.19 GB
+epoch 17/60 loss 0.1603 423.8s val_pooled_iou  peak 9.19 GB
+epoch 18/60 loss 0.1352 425.0s val_pooled_iou 0.8 peak 9.19 GB
+epoch 19/60 loss 0.1284 423.8s val_pooled_iou  peak 9.19 GB
+epoch 20/60 loss 0.1277 425.7s val_pooled_iou  peak 9.19 GB
+epoch 21/60 loss 0.1192 424.3s val_pooled_iou 0.7931 peak 9.19 GB
+epoch 22/60 loss 0.1099 425.7s val_pooled_iou  peak 9.19 GB
+epoch 23/60 loss 0.1132 425.3s val_pooled_iou  peak 9.19 GB
+epoch 24/60 loss 0.1187 424.8s val_pooled_iou 0.801 peak 9.19 GB
+epoch 25/60 loss 0.1136 424.7s val_pooled_iou  peak 9.19 GB
+epoch 26/60 loss 0.1041 426.2s val_pooled_iou  peak 9.19 GB
+epoch 27/60 loss 0.1100 426.7s val_pooled_iou 0.7894 peak 9.19 GB
+epoch 28/60 loss 0.1031 424.8s val_pooled_iou  peak 9.19 GB
+epoch 29/60 loss 0.1097 424.1s val_pooled_iou  peak 9.19 GB
+epoch 30/60 loss 0.1023 425.0s val_pooled_iou 0.8052 peak 9.19 GB
+epoch 31/60 loss 0.0965 424.3s val_pooled_iou  peak 9.19 GB
+epoch 32/60 loss 0.1028 425.0s val_pooled_iou  peak 9.19 GB
+epoch 33/60 loss 0.1000 426.4s val_pooled_iou 0.8179 peak 9.19 GB
+epoch 34/60 loss 0.0948 426.1s val_pooled_iou  peak 9.19 GB
+epoch 35/60 loss 0.0987 425.9s val_pooled_iou  peak 9.19 GB
+epoch 36/60 loss 0.0982 428.4s val_pooled_iou 0.8206 peak 9.19 GB
+epoch 37/60 loss 0.0954 425.8s val_pooled_iou  peak 9.19 GB
+epoch 38/60 loss 0.0985 425.7s val_pooled_iou  peak 9.19 GB
+epoch 39/60 loss 0.0926 426.0s val_pooled_iou 0.8217 peak 9.19 GB

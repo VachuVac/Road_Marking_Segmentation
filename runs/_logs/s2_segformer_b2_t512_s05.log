@@ -1,0 +1,33 @@
+model {'arch': 'Segformer', 'encoder': 'mit_b2'}  params 24.7 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 2s)
+epoch 1/30 loss 1.0793 299.2s val_pooled_iou  peak 11.53 GB
+epoch 2/30 loss 0.5723 82.7s val_pooled_iou  peak 11.53 GB
+epoch 3/30 loss 0.4847 81.6s val_pooled_iou 0.6708 peak 11.53 GB
+epoch 4/30 loss 0.4466 79.0s val_pooled_iou  peak 11.53 GB
+epoch 5/30 loss 0.4373 77.8s val_pooled_iou  peak 11.53 GB
+epoch 6/30 loss 0.2580 79.0s val_pooled_iou 0.6882 peak 11.53 GB
+epoch 7/30 loss 0.2059 90.8s val_pooled_iou  peak 11.53 GB
+epoch 8/30 loss 0.2072 84.0s val_pooled_iou  peak 11.53 GB
+epoch 9/30 loss 0.1997 79.5s val_pooled_iou 0.7299 peak 11.53 GB
+epoch 10/30 loss 0.1899 88.1s val_pooled_iou  peak 11.53 GB
+epoch 11/30 loss 0.1715 99.2s val_pooled_iou  peak 11.53 GB
+epoch 12/30 loss 0.1733 82.4s val_pooled_iou 0.7534 peak 11.53 GB
+epoch 13/30 loss 0.1623 76.4s val_pooled_iou  peak 11.53 GB
+epoch 14/30 loss 0.1687 76.4s val_pooled_iou  peak 11.53 GB
+epoch 15/30 loss 0.1666 78.9s val_pooled_iou 0.6869 peak 11.53 GB
+epoch 16/30 loss 0.1584 83.2s val_pooled_iou  peak 11.53 GB
+epoch 17/30 loss 0.1631 82.8s val_pooled_iou  peak 11.53 GB
+epoch 18/30 loss 0.1573 81.4s val_pooled_iou 0.7181 peak 11.53 GB
+epoch 19/30 loss 0.1549 81.9s val_pooled_iou  peak 11.53 GB
+epoch 20/30 loss 0.1562 82.1s val_pooled_iou  peak 11.53 GB
+epoch 21/30 loss 0.1468 82.6s val_pooled_iou 0.7204 peak 11.53 GB
+epoch 22/30 loss 0.1556 76.0s val_pooled_iou  peak 11.53 GB
+epoch 23/30 loss 0.1471 77.3s val_pooled_iou  peak 11.53 GB
+epoch 24/30 loss 0.1422 77.0s val_pooled_iou 0.6846 peak 11.53 GB
+epoch 25/30 loss 0.1379 81.3s val_pooled_iou  peak 11.53 GB
+epoch 26/30 loss 0.1402 82.5s val_pooled_iou  peak 11.53 GB
+epoch 27/30 loss 0.1314 81.8s val_pooled_iou 0.6807 peak 11.53 GB
+epoch 28/30 loss 0.1346 82.6s val_pooled_iou  peak 11.53 GB
+epoch 29/30 loss 0.1443 81.4s val_pooled_iou  peak 11.53 GB
+epoch 30/30 loss 0.1431 79.7s val_pooled_iou 0.6822 peak 11.53 GB
+done. best val pooled IoU 0.7534 -> F:\AI_FINAL\runs\s2_segformer_b2_t512_s05

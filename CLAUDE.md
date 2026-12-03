@@ -57,7 +57,8 @@ first), and keep `docs/STATUS.md` current.
 - **Rebuilding `.venv`:** use `setup_server.bat`, never Anaconda's Python.
 - **Git:** commit code, docs and run results (the `.gitignore` keeps out
   data, weights and images), and push them to the private repo. Never
-  commit data or anything with GPS.
+  commit data or anything with GPS. No `Co-Authored-By` trailer or other
+  AI attribution in commit messages (owner decision, 2026-12-04).
 - **Image keys** are `<batch>/<file>` everywhere (splits, masks, CSVs). The
   batch is the source batch; images are looked up in `data/vdz` by file name
   (`data.image_path`).

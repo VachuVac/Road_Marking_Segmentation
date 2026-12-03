@@ -1,0 +1,21 @@
+model {'arch': 'DPT', 'encoder': 'tu-vit_large_patch16_dinov3.lvd1689m'}  params 342.7 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 2s)
+epoch 1/30 loss 1.3957 1148.8s val_pooled_iou  peak 13.35 GB
+epoch 2/30 loss 0.8124 929.4s val_pooled_iou  peak 13.35 GB
+epoch 3/30 loss 0.6676 927.5s val_pooled_iou 0.7267 peak 13.35 GB
+epoch 4/30 loss 0.5747 932.8s val_pooled_iou  peak 13.35 GB
+epoch 5/30 loss 0.5121 932.8s val_pooled_iou  peak 13.35 GB
+epoch 6/30 loss 0.4778 929.9s val_pooled_iou 0.8115 peak 13.35 GB
+epoch 7/30 loss 0.4555 931.3s val_pooled_iou  peak 13.35 GB
+epoch 8/30 loss 0.4558 933.0s val_pooled_iou  peak 13.35 GB
+epoch 9/30 loss 0.4486 933.6s val_pooled_iou 0.8222 peak 13.35 GB
+epoch 10/30 loss 0.4403 935.4s val_pooled_iou  peak 13.35 GB
+epoch 11/30 loss 0.4237 934.3s val_pooled_iou  peak 13.35 GB
+epoch 12/30 loss 0.4438 935.4s val_pooled_iou 0.8266 peak 13.35 GB
+epoch 13/30 loss 0.4167 934.5s val_pooled_iou  peak 13.35 GB
+epoch 14/30 loss 0.4165 934.0s val_pooled_iou  peak 13.35 GB
+epoch 15/30 loss 0.4227 935.6s val_pooled_iou 0.797 peak 13.35 GB
+epoch 16/30 loss 0.3766 937.6s val_pooled_iou  peak 13.35 GB
+epoch 17/30 loss 0.2393 934.4s val_pooled_iou  peak 13.35 GB
+epoch 18/30 loss 0.1998 938.7s val_pooled_iou 0.8338 peak 13.35 GB
+epoch 19/30 loss 0.1778 930.2s val_pooled_iou  peak 13.35 GB

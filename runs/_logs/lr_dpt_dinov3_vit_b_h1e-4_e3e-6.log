@@ -1,0 +1,33 @@
+model {'arch': 'DPT', 'encoder': 'tu-vit_base_patch16_dinov3.lvd1689m'}  params 120.9 M  device cuda
+dataset: 861 train images, 4000 items/epoch x k=1  (index 2s)
+epoch 1/30 loss 1.3185 380.0s val_pooled_iou  peak 13.8 GB
+epoch 2/30 loss 0.8233 161.8s val_pooled_iou  peak 13.8 GB
+epoch 3/30 loss 0.6903 165.1s val_pooled_iou 0.6517 peak 13.8 GB
+epoch 4/30 loss 0.6091 161.4s val_pooled_iou  peak 13.8 GB
+epoch 5/30 loss 0.5744 159.6s val_pooled_iou  peak 13.8 GB
+epoch 6/30 loss 0.5335 160.7s val_pooled_iou 0.7579 peak 13.8 GB
+epoch 7/30 loss 0.5349 160.9s val_pooled_iou  peak 13.8 GB
+epoch 8/30 loss 0.5269 166.5s val_pooled_iou  peak 13.8 GB
+epoch 9/30 loss 0.5101 162.7s val_pooled_iou 0.781 peak 13.8 GB
+epoch 10/30 loss 0.5125 159.2s val_pooled_iou  peak 13.8 GB
+epoch 11/30 loss 0.5050 160.9s val_pooled_iou  peak 13.8 GB
+epoch 12/30 loss 0.4934 161.0s val_pooled_iou 0.5707 peak 13.8 GB
+epoch 13/30 loss 0.3294 162.0s val_pooled_iou  peak 13.8 GB
+epoch 14/30 loss 0.1896 163.2s val_pooled_iou  peak 13.8 GB
+epoch 15/30 loss 0.1814 161.5s val_pooled_iou 0.7876 peak 13.8 GB
+epoch 16/30 loss 0.1458 160.1s val_pooled_iou  peak 13.8 GB
+epoch 17/30 loss 0.1304 160.1s val_pooled_iou  peak 13.8 GB
+epoch 18/30 loss 0.1392 164.3s val_pooled_iou 0.7901 peak 13.8 GB
+epoch 19/30 loss 0.1209 162.5s val_pooled_iou  peak 13.8 GB
+epoch 20/30 loss 0.1220 163.2s val_pooled_iou  peak 13.8 GB
+epoch 21/30 loss 0.1340 162.9s val_pooled_iou 0.803 peak 13.8 GB
+epoch 22/30 loss 0.1211 163.5s val_pooled_iou  peak 13.8 GB
+epoch 23/30 loss 0.1194 160.0s val_pooled_iou  peak 13.8 GB
+epoch 24/30 loss 0.1230 161.5s val_pooled_iou 0.8014 peak 13.8 GB
+epoch 25/30 loss 0.1121 160.5s val_pooled_iou  peak 13.8 GB
+epoch 26/30 loss 0.1206 164.2s val_pooled_iou  peak 13.8 GB
+epoch 27/30 loss 0.1106 161.3s val_pooled_iou 0.7963 peak 13.8 GB
+epoch 28/30 loss 0.1156 160.0s val_pooled_iou  peak 13.8 GB
+epoch 29/30 loss 0.1179 160.0s val_pooled_iou  peak 13.8 GB
+epoch 30/30 loss 0.1279 162.7s val_pooled_iou 0.8004 peak 13.8 GB
+done. best val pooled IoU 0.8030 -> F:\AI_FINAL\runs\lr_dpt_dinov3_vit_b_h1e-4_e3e-6
