@@ -14,3 +14,5 @@ epoch 8/12 loss 0.4040 415.9s val_pooled_iou 0.8232 peak 9.86 GB
 epoch 9/12 loss 0.3721 414.2s val_pooled_iou  peak 9.86 GB
 epoch 10/12 loss 0.3654 413.6s val_pooled_iou 0.8288 peak 9.86 GB
 epoch 11/12 loss 0.3742 414.1s val_pooled_iou  peak 9.86 GB
+epoch 12/12 loss 0.3822 417.8s val_pooled_iou 0.8285 peak 9.86 GB
+done. best val pooled IoU 0.8288 -> F:\AI_FINAL\runs\s3_upernet_dinov3_convnext_l_t768_reg_cp_e12
