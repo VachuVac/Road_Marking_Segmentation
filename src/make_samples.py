@@ -4,8 +4,7 @@
 
 The prediction is the mean of the models' probabilities (one model = that model alone). For each picked image:
   NN_<why>_<key>_1_photo.jpg       the photo
-  NN_<why>_<key>_2_label.jpg       label: road marking outlined in cyan, look-alikes in yellow
-  NN_<why>_<key>_3_prediction.jpg  prediction: green = correct marking, red = false marking, blue = missed marking
+  NN_<why>_<key>_2_prediction.jpg  prediction: green = correct marking, red = false marking, blue = missed marking
 Masks are drawn after downscaling, filled and outlined with thick lines, so thin markings stay visible.
 Images are picked from the first model's eval_val/per_image.csv (best, middle, worst, look-alike-heavy).
 JPEG via OpenCV (no EXIF, so no GPS). outputs/ is git-ignored: the photos show accident sites.
@@ -101,17 +100,12 @@ def main():
 
         save(banner(base.copy(), f"{key}  ({why})"), "1_photo")
 
-        lb = base.copy()
-        paint(lb, small(lab == 2, s, grow), (255, 215, 0), 0.25, thick)
-        paint(lb, small(gt, s, grow), (0, 255, 255), 0.45, thick)
-        save(banner(lb, "label: cyan = road marking, yellow = look-alike"), "2_label")
-
         pb = base.copy()
         paint(pb, small(gt & ~pred, s, grow), (30, 90, 255), 0.6, thick)    # missed
         paint(pb, small(pred & ~gt, s, grow), (255, 30, 30), 0.6, thick)    # false
         paint(pb, small(pred & gt, s, grow), (0, 230, 0), 0.5, thick)       # correct
         txt = f"IoU {iou:.3f}" if gt.any() else f"no marking in label, {int(pred.sum())} px predicted"
-        save(banner(pb, f"{a.label}: {txt}   green = correct, red = false, blue = missed"), "3_prediction")
+        save(banner(pb, f"{a.label}: {txt}   green = correct, red = false, blue = missed"), "2_prediction")
         print(f"[{i}/{len(chosen)}] {stem}  {txt}", flush=True)
 
 
