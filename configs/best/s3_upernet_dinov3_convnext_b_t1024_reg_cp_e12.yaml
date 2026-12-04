@@ -1,0 +1,6 @@
+# UperNet-B e12 (0.830) with 1024 px crops (768 beat 512 for this model): more context per crop; accum 8 = micro-batch 2.
+name: s3_upernet_dinov3_convnext_b_t1024_reg_cp_e12
+model: {arch: UPerNet, encoder: tu-convnext_base.dinov3_lvd1689m, drop_path: 0.2}
+data: {tile: 1024, copy_paste: 0.5}
+train: {workers: 20, epochs: 12, lr: 0.0001, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 2, accum: 8, wd: 0.05, wd_exclude_norm_bias: true}

@@ -181,3 +181,31 @@ F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init_
 [179/182] batch_34/H49E-X8KD.jpg iou 0.900
 [180/182] batch_34/H9F7-NKSY.jpg iou 0.821
 [181/182] batch_35/HBDT-FMKT.jpg iou 0.874
+[182/182] batch_35/HBNC-EG6M.jpg iou 0.854
+{
+ "iou_img_mean": 0.7784,
+ "iou_img_sd": 0.2244,
+ "precision_img_mean": 0.8791,
+ "precision_img_sd": 0.2196,
+ "recall_img_mean": 0.8726,
+ "recall_img_sd": 0.1477,
+ "f1_img_mean": 0.8482,
+ "f1_img_sd": 0.219,
+ "cldice_img_mean": 0.9181,
+ "cldice_img_sd": 0.1297,
+ "skel_recall_img_mean": 0.9106,
+ "skel_recall_img_sd": 0.1452,
+ "fp_rate_hn_img_mean": 0.0039,
+ "fp_rate_hn_img_sd": 0.0273,
+ "pooled_iou": 0.8418,
+ "pooled_precision": 0.9414,
+ "pooled_recall": 0.8883,
+ "pooled_f1": 0.9141,
+ "pooled_fp_rate_hn": 0.0012,
+ "fp_px_on_empty_images": 27345,
+ "n_images": 182,
+ "iou_place_mean": 0.6453,
+ "iou_place_sd": 0.2862,
+ "n_places": 7
+}
+best threshold on val 0.4
