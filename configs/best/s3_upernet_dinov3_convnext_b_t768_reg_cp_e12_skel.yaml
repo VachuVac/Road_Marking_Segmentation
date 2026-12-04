@@ -1,0 +1,6 @@
+# UperNet-B e12 (0.830) + Skeleton Recall loss (train.skel_weight 1.0): does it help thin and faded markings?
+name: s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_skel
+model: {arch: UPerNet, encoder: tu-convnext_base.dinov3_lvd1689m, drop_path: 0.2}
+data: {tile: 768, copy_paste: 0.5}
+train: {workers: 20, epochs: 12, lr: 0.0001, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 2, accum: 4, wd: 0.05, wd_exclude_norm_bias: true, skel_weight: 1.0}

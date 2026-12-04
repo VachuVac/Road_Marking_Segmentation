@@ -1,0 +1,8 @@
+model {'arch': 'DPT', 'encoder': 'tu-vit_large_patch16_dinov3.lvd1689m', 'drop_path': 0.2}  params 342.7 M  device cuda
+copy-paste bank: class 1: 9298 objects, class 2: 4149 objects
+dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
+epoch 1/30 loss 1.5677 1158.1s val_pooled_iou  peak 13.35 GB
+epoch 2/30 loss 0.9240 943.3s val_pooled_iou  peak 13.35 GB
+epoch 3/30 loss 0.7584 941.4s val_pooled_iou 0.5808 peak 13.35 GB
+epoch 4/30 loss 0.6486 942.1s val_pooled_iou  peak 13.35 GB
+epoch 5/30 loss 0.5704 940.2s val_pooled_iou  peak 13.35 GB

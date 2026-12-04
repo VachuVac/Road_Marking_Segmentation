@@ -6,3 +6,31 @@ dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
 epoch 1/30 loss 1.4404 365.5s val_pooled_iou  peak 8.43 GB
 epoch 2/30 loss 1.0109 139.7s val_pooled_iou  peak 8.43 GB
 epoch 3/30 loss 0.7041 139.7s val_pooled_iou 0.6693 peak 8.43 GB
+epoch 4/30 loss 0.5455 140.3s val_pooled_iou  peak 8.43 GB
+epoch 5/30 loss 0.4746 138.8s val_pooled_iou  peak 8.43 GB
+epoch 6/30 loss 0.4412 139.6s val_pooled_iou 0.7712 peak 8.43 GB
+epoch 7/30 loss 0.4078 139.8s val_pooled_iou  peak 8.43 GB
+epoch 8/30 loss 0.3989 140.6s val_pooled_iou  peak 8.43 GB
+epoch 9/30 loss 0.3897 140.1s val_pooled_iou 0.7773 peak 8.43 GB
+epoch 10/30 loss 0.3903 140.8s val_pooled_iou  peak 8.43 GB
+epoch 11/30 loss 0.3756 140.0s val_pooled_iou  peak 8.43 GB
+epoch 12/30 loss 0.3681 138.3s val_pooled_iou 0.774 peak 8.43 GB
+epoch 13/30 loss 0.3628 140.0s val_pooled_iou  peak 8.43 GB
+epoch 14/30 loss 0.3600 140.6s val_pooled_iou  peak 8.43 GB
+epoch 15/30 loss 0.3661 140.2s val_pooled_iou 0.798 peak 8.43 GB
+epoch 16/30 loss 0.3490 140.3s val_pooled_iou  peak 8.43 GB
+epoch 17/30 loss 0.3520 138.8s val_pooled_iou  peak 8.43 GB
+epoch 18/30 loss 0.3598 138.5s val_pooled_iou 0.8023 peak 8.43 GB
+epoch 19/30 loss 0.3424 139.4s val_pooled_iou  peak 8.43 GB
+epoch 20/30 loss 0.3406 139.3s val_pooled_iou  peak 8.43 GB
+epoch 21/30 loss 0.2907 141.3s val_pooled_iou 0.8057 peak 8.43 GB
+epoch 22/30 loss 0.2688 138.6s val_pooled_iou  peak 8.43 GB
+epoch 23/30 loss 0.2247 138.6s val_pooled_iou  peak 8.43 GB
+epoch 24/30 loss 0.2214 138.9s val_pooled_iou 0.8052 peak 8.43 GB
+epoch 25/30 loss 0.2147 139.6s val_pooled_iou  peak 8.43 GB
+epoch 26/30 loss 0.2116 140.6s val_pooled_iou  peak 8.43 GB
+epoch 27/30 loss 0.2041 141.2s val_pooled_iou 0.8046 peak 8.43 GB
+epoch 28/30 loss 0.1988 139.3s val_pooled_iou  peak 8.43 GB
+epoch 29/30 loss 0.2100 139.8s val_pooled_iou  peak 8.43 GB
+epoch 30/30 loss 0.1959 139.1s val_pooled_iou 0.8027 peak 8.43 GB
+done. best val pooled IoU 0.8057 -> F:\AI_FINAL\runs\s3_unet_convnext_t_in22k_t768_reg_cp
