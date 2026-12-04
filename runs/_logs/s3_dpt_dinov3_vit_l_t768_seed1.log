@@ -5,3 +5,5 @@ epoch 2/30 loss 0.7196 944.2s val_pooled_iou  peak 13.35 GB
 epoch 3/30 loss 0.6004 943.9s val_pooled_iou 0.7391 peak 13.35 GB
 epoch 4/30 loss 0.5286 943.8s val_pooled_iou  peak 13.35 GB
 epoch 5/30 loss 0.4875 944.3s val_pooled_iou  peak 13.35 GB
+epoch 6/30 loss 0.4823 944.3s val_pooled_iou 0.812 peak 13.35 GB
+epoch 7/30 loss 0.4452 942.9s val_pooled_iou  peak 13.35 GB
