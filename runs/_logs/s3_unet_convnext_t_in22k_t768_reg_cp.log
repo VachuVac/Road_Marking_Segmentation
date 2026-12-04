@@ -3,3 +3,6 @@ F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init_
 model {'arch': 'Unet', 'encoder': 'tu-convnext_tiny.fb_in22k_ft_in1k', 'drop_path': 0.1}  params 31.9 M  device cuda
 copy-paste bank: class 1: 9298 objects, class 2: 4149 objects
 dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
+epoch 1/30 loss 1.4404 365.5s val_pooled_iou  peak 8.43 GB
+epoch 2/30 loss 1.0109 139.7s val_pooled_iou  peak 8.43 GB
+epoch 3/30 loss 0.7041 139.7s val_pooled_iou 0.6693 peak 8.43 GB

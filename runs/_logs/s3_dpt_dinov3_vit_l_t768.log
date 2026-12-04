@@ -29,3 +29,5 @@ epoch 26/30 loss 0.1043 932.6s val_pooled_iou  peak 13.35 GB
 epoch 27/30 loss 0.1052 931.9s val_pooled_iou 0.8376 peak 13.35 GB
 epoch 28/30 loss 0.1022 929.3s val_pooled_iou  peak 13.35 GB
 epoch 29/30 loss 0.0995 930.8s val_pooled_iou  peak 13.35 GB
+epoch 30/30 loss 0.0981 929.3s val_pooled_iou 0.8354 peak 13.35 GB
+done. best val pooled IoU 0.8376 -> F:\AI_FINAL\runs\s3_dpt_dinov3_vit_l_t768

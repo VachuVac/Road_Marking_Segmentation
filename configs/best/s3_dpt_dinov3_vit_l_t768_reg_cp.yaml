@@ -1,0 +1,6 @@
+# Best-model phase: DPT-L 768 (0.838, the leader) + the regularisation that worked for UperNet-B: copy-paste 0.5, drop path 0.2, wd 0.05 without norm/bias/tokens. 30 epochs as before.
+name: s3_dpt_dinov3_vit_l_t768_reg_cp
+model: {arch: DPT, encoder: tu-vit_large_patch16_dinov3.lvd1689m, drop_path: 0.2}
+data: {tile: 768, copy_paste: 0.5}
+train: {workers: 20, epochs: 30, lr: 0.0001, encoder_lr_mult: 0.03, warmup_epochs: 5,
+  ema: 0.999, val_every: 3, accum: 8, wd: 0.05, wd_exclude_norm_bias: true}

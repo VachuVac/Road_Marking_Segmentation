@@ -1,0 +1,2 @@
+epoch,step,loss,lr,sec,val_pooled_iou,val_iou_img,val_f1_img,peak_gb
+1,250,1.3417346291989087,5e-05,640.8,,,,9.86
