@@ -4,3 +4,15 @@ model {'arch': 'UPerNet', 'encoder': 'tu-convnext_base.dinov3_lvd1689m', 'drop_p
 copy-paste bank: class 1: 9298 objects, class 2: 4149 objects
 dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)
 epoch 1/12 loss 1.2648 485.7s val_pooled_iou  peak 10.08 GB
+epoch 2/12 loss 0.7231 259.2s val_pooled_iou 0.7533 peak 10.08 GB
+epoch 3/12 loss 0.5781 260.1s val_pooled_iou  peak 10.08 GB
+epoch 4/12 loss 0.5333 260.0s val_pooled_iou 0.7732 peak 10.08 GB
+epoch 5/12 loss 0.4811 260.3s val_pooled_iou  peak 10.08 GB
+epoch 6/12 loss 0.4656 259.5s val_pooled_iou 0.811 peak 10.08 GB
+epoch 7/12 loss 0.4468 259.0s val_pooled_iou  peak 10.08 GB
+epoch 8/12 loss 0.4494 259.7s val_pooled_iou 0.8129 peak 10.08 GB
+epoch 9/12 loss 0.4421 258.6s val_pooled_iou  peak 10.08 GB
+epoch 10/12 loss 0.4454 259.3s val_pooled_iou 0.8179 peak 10.08 GB
+epoch 11/12 loss 0.4145 260.5s val_pooled_iou  peak 10.08 GB
+epoch 12/12 loss 0.4156 259.2s val_pooled_iou 0.8221 peak 10.08 GB
+done. best val pooled IoU 0.8221 -> F:\AI_FINAL\runs\s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_skel
