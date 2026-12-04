@@ -1,0 +1,36 @@
+data:
+  tile: 768
+  scale: 1.0
+  k: 1
+  aug: full
+  p_fg: 0.5
+  p_hn: 0.2
+  tiles_per_epoch: 4000
+  copy_paste: 0.5
+train:
+  epochs: 12
+  batch: 16
+  lr: 0.0001
+  encoder_lr_mult: 0.1
+  wd: 0.05
+  warmup_epochs: 2
+  skel_weight: 0.0
+  workers: 20
+  amp: bf16
+  val_every: 2
+  val_limit: 0
+  seed: 2
+  plain_aug_last_frac: 0.0
+  accum: 4
+  ema: 0.999
+  wd_exclude_norm_bias: true
+eval:
+  tile: 1024
+  overlap: 0.25
+  batch: 4
+  thr: 0.5
+name: s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed2
+model:
+  arch: UPerNet
+  encoder: tu-convnext_base.dinov3_lvd1689m
+  drop_path: 0.2
