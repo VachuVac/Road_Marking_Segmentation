@@ -1,0 +1,6 @@
+# Best-model phase: UperNet + DINOv3 ConvNeXt-L with the winning UperNet-B recipe (768, copy-paste 0.5, wd 0.05 without norm/bias, 12 epochs, EMA). L comes back because the tuned B models gained (UperNet-B e12 0.830; DPT-L 0.838 vs DPT-B 0.823). Drop path 0.3 for the larger model; accum 8 = micro-batch 2 for VRAM.
+name: s3_upernet_dinov3_convnext_l_t768_reg_cp_e12
+model: {arch: UPerNet, encoder: tu-convnext_large.dinov3_lvd1689m, drop_path: 0.3}
+data: {tile: 768, copy_paste: 0.5}
+train: {workers: 20, epochs: 12, lr: 0.0001, encoder_lr_mult: 0.1, warmup_epochs: 2,
+  ema: 0.999, val_every: 2, accum: 8, wd: 0.05, wd_exclude_norm_bias: true}

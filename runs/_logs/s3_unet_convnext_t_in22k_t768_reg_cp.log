@@ -1,0 +1,5 @@
+F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init__.py:86: UserWarning: For 'tu-' (timm universal) encoders, `encoder_weights` should be set to True to download pretrained weights or None for random initialization. The pretrained variant is defined in the encoder name i.e 'tu-<model_name>.<pretrained_tag>'. Got encoder_weights='imagenet'.
+  warnings.warn(
+model {'arch': 'Unet', 'encoder': 'tu-convnext_tiny.fb_in22k_ft_in1k', 'drop_path': 0.1}  params 31.9 M  device cuda
+copy-paste bank: class 1: 9298 objects, class 2: 4149 objects
+dataset: 861 train images, 4000 items/epoch x k=1  (index 3s)

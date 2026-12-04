@@ -6,3 +6,29 @@ epoch 2/30 loss 0.5873 227.1s val_pooled_iou  peak 13.54 GB
 epoch 3/30 loss 0.4801 227.3s val_pooled_iou 0.6903 peak 13.54 GB
 epoch 4/30 loss 0.4512 228.9s val_pooled_iou  peak 13.54 GB
 epoch 5/30 loss 0.4390 227.9s val_pooled_iou  peak 13.54 GB
+epoch 6/30 loss 0.4377 226.6s val_pooled_iou 0.7627 peak 13.54 GB
+epoch 7/30 loss 0.4095 230.7s val_pooled_iou  peak 13.54 GB
+epoch 8/30 loss 0.2859 230.6s val_pooled_iou  peak 13.54 GB
+epoch 9/30 loss 0.2381 229.0s val_pooled_iou 0.7663 peak 13.54 GB
+epoch 10/30 loss 0.2348 227.9s val_pooled_iou  peak 13.54 GB
+epoch 11/30 loss 0.2232 230.2s val_pooled_iou  peak 13.54 GB
+epoch 12/30 loss 0.2278 232.3s val_pooled_iou 0.7677 peak 13.54 GB
+epoch 13/30 loss 0.2270 228.4s val_pooled_iou  peak 13.54 GB
+epoch 14/30 loss 0.2160 231.2s val_pooled_iou  peak 13.54 GB
+epoch 15/30 loss 0.2196 230.8s val_pooled_iou 0.7889 peak 13.54 GB
+epoch 16/30 loss 0.1946 225.3s val_pooled_iou  peak 13.54 GB
+epoch 17/30 loss 0.1891 227.3s val_pooled_iou  peak 13.54 GB
+epoch 18/30 loss 0.1770 226.6s val_pooled_iou 0.7847 peak 13.54 GB
+epoch 19/30 loss 0.1994 227.4s val_pooled_iou  peak 13.54 GB
+epoch 20/30 loss 0.1874 226.6s val_pooled_iou  peak 13.54 GB
+epoch 21/30 loss 0.1970 226.1s val_pooled_iou 0.7823 peak 13.54 GB
+epoch 22/30 loss 0.1822 230.8s val_pooled_iou  peak 13.54 GB
+epoch 23/30 loss 0.1896 229.2s val_pooled_iou  peak 13.54 GB
+epoch 24/30 loss 0.1844 226.8s val_pooled_iou 0.7779 peak 13.54 GB
+epoch 25/30 loss 0.1734 229.3s val_pooled_iou  peak 13.54 GB
+epoch 26/30 loss 0.1839 229.8s val_pooled_iou  peak 13.54 GB
+epoch 27/30 loss 0.1779 231.1s val_pooled_iou 0.7761 peak 13.54 GB
+epoch 28/30 loss 0.1810 233.8s val_pooled_iou  peak 13.54 GB
+epoch 29/30 loss 0.1704 232.1s val_pooled_iou  peak 13.54 GB
+epoch 30/30 loss 0.1708 230.8s val_pooled_iou 0.7778 peak 13.54 GB
+done. best val pooled IoU 0.7889 -> F:\AI_FINAL\runs\s3_segformer_b5_reg_cp
