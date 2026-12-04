@@ -115,3 +115,97 @@ F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init_
 [113/182] batch_15/4f905c80-926X-4K57.jpg iou 0.872
 [114/182] batch_15/5d43edd2-525J-HWD8.jpg iou 0.745
 [115/182] batch_15/6e015846-4988-K3XQ.jpg iou 0.851
+[116/182] batch_15/80a14f88-473F-4YM3.jpg iou 0.000
+[117/182] batch_15/960eec66-3223-TWAZ.jpg iou 0.821
+[118/182] batch_15/ac44c54a-2323-5FDY.jpg iou 0.772
+[119/182] batch_15/e2509672-956G-RR53.jpg iou 0.000
+[120/182] batch_16/14127a67-A5GB-VSQS.jpg iou 0.903
+[121/182] batch_16/27a71958-A46X-HS8J.jpg iou 0.896
+[122/182] batch_16/40e1b1a4-AFAH-79R5.jpg iou 0.852
+[123/182] batch_16/431c553c-A5ZU-ZGBH.jpg iou 0.805
+[124/182] batch_16/5a394eab-ABEB-TC9P.jpg iou 0.000
+[125/182] batch_16/78af1ac7-AABT-FQ59.jpg iou 0.604
+[126/182] batch_16/dc2a73f4-A3YY-SGJJ.jpg iou 0.846
+[127/182] batch_16/dd4b9714-6776-X56D.jpg iou 0.920
+[128/182] batch_17/dc06d0d7-AKU8-NA38.jpg iou 0.779
+[129/182] batch_18/091068ff-BEGY-XAFQ.jpg iou 0.931
+[130/182] batch_18/19bd93c8-BBXL-RJZU.jpg iou 0.000
+[131/182] batch_18/29e74fa6-BAGK-3ZG7.jpg iou 0.869
+[132/182] batch_18/2ddfc977-BC2L-EJH8.jpg iou nan
+[133/182] batch_18/394c9c17-B4BJ-Q5QN.jpg iou 0.869
+[134/182] batch_18/a8218520-B8SR-HVXR.jpg iou 0.872
+[135/182] batch_18/d2709621-B44C-CYMD.jpg iou 0.598
+[136/182] batch_18/d6bcc095-B36Z-Y7QJ.jpg iou 0.844
+[137/182] batch_18/eb3e3f11-BDW5-PKG8.jpg iou 0.802
+[138/182] batch_18/ec296599-AYEB-AQBV.jpg iou 0.861
+[139/182] batch_19/3a11c8b7-BQ8V-LWLF.jpg iou nan
+[140/182] batch_19/58c82886-BU6P-VDP8.jpg iou 0.000
+[141/182] batch_19/5f8c1734-BM79-HLKS.jpg iou 0.869
+[142/182] batch_19/761e3c47-BN7N-7QDW.jpg iou 0.000
+[143/182] batch_19/aa36a667-BNET-X2P8.jpg iou 0.675
+[144/182] batch_19/ee29cc2c-BUWW-LRW4.jpg iou 0.888
+[145/182] batch_19/f794dfb7-BNXN-44DV.jpg iou 0.885
+[146/182] batch_19/fc2edba9-BMXY-JDAF.jpg iou 0.856
+[147/182] batch_20/4b4b3d5e-C7D8-46JY.jpg iou 0.797
+[148/182] batch_20/705a5650-C72D-WVT9.jpg iou 0.523
+[149/182] batch_21/2eb58cea-CQGE-DZQM.jpg iou 0.896
+[150/182] batch_21/90a6271b-CPK3-TH8R.jpg iou 0.751
+[151/182] batch_23/061c8944-DKVE-LFSG.jpg iou 0.869
+[152/182] batch_23/089e5a6d-DV86-DQPJ.jpg iou nan
+[153/182] batch_23/2a4fdba3-DTNK-5MQ8.jpg iou 0.844
+[154/182] batch_23/cba4626e-DP94-HWZZ.jpg iou 0.925
+[155/182] batch_24/0791a672-E79F-FGVV.jpg iou 0.941
+[156/182] batch_24/4ab9b659-EKA9-7YKT.jpg iou 0.858
+[157/182] batch_24/5d0940e2-ELKL-73JJ.jpg iou 0.897
+[158/182] batch_24/6b8a0182-EDHP-NVRP.jpg iou 0.876
+[159/182] batch_24/6c382991-EFNT-ERLC.jpg iou 0.939
+[160/182] batch_24/9323eaba-EG9E-EZ84.jpg iou 0.000
+[161/182] batch_24/b6ce2a4a-EH4U-4FBV.jpg iou 0.281
+[162/182] batch_24/bbd88048-E2JN-W7GG.jpg iou 0.841
+[163/182] batch_24/ca3c70dc-ELEC-65SC.jpg iou 0.880
+[164/182] batch_24/cc5d6975-EB9W-LG45.jpg iou 0.890
+[165/182] batch_25/f10daaeb-ER6Y-SS36.jpg iou 0.940
+[166/182] batch_26/04c24be0-FB6H-9UFM.jpg iou 0.628
+[167/182] batch_26/314b739b-F9K7-8JCV.jpg iou 0.551
+[168/182] batch_26/d8e49d37-F39A-8GEX.jpg iou 0.673
+[169/182] batch_26/f5b53478-F9J8-E6RW.jpg iou 0.737
+[170/182] batch_28/22eeff6e-GCX2-U4CC.jpg iou 0.851
+[171/182] batch_28/62bd7a9f-G532-ARRR.jpg iou 0.876
+[172/182] batch_28/ce2f51c2-GD8L-MYF6.jpg iou 0.916
+[173/182] batch_28/ef78dbc6-GAV2-YR2Z.jpg iou nan
+[174/182] batch_28/f51c3fb9-G97B-SLEJ.jpg iou 0.687
+[175/182] batch_31/GXGQ-CXKV.jpg iou 0.725
+[176/182] batch_32/GZPE-S3QG.jpg iou 0.778
+[177/182] batch_32/GZXE-JDVU.jpg iou 0.842
+[178/182] batch_33/H6B9-AN4K.jpg iou 0.891
+[179/182] batch_34/H49E-X8KD.jpg iou 0.899
+[180/182] batch_34/H9F7-NKSY.jpg iou 0.821
+[181/182] batch_35/HBDT-FMKT.jpg iou 0.874
+[182/182] batch_35/HBNC-EG6M.jpg iou 0.827
+{
+ "iou_img_mean": 0.7151,
+ "iou_img_sd": 0.2837,
+ "precision_img_mean": 0.8141,
+ "precision_img_sd": 0.299,
+ "recall_img_mean": 0.8649,
+ "recall_img_sd": 0.1483,
+ "f1_img_mean": 0.7862,
+ "f1_img_sd": 0.292,
+ "cldice_img_mean": 0.8926,
+ "cldice_img_sd": 0.1515,
+ "skel_recall_img_mean": 0.9102,
+ "skel_recall_img_sd": 0.1463,
+ "fp_rate_hn_img_mean": 0.0082,
+ "fp_rate_hn_img_sd": 0.0514,
+ "pooled_iou": 0.8288,
+ "pooled_precision": 0.9352,
+ "pooled_recall": 0.8793,
+ "pooled_f1": 0.9064,
+ "pooled_fp_rate_hn": 0.0019,
+ "fp_px_on_empty_images": 78694,
+ "n_images": 182,
+ "iou_place_mean": 0.6271,
+ "iou_place_sd": 0.2781,
+ "n_places": 7
+}
+best threshold on val 0.4

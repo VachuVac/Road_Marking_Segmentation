@@ -24,3 +24,6 @@ __pycache__/
 *.pyc
 .claude/settings.local.json
 external/
+
+# visual samples (photos of accident sites)
+outputs/

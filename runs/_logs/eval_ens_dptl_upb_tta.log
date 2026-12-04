@@ -1,0 +1,211 @@
+F:\AI_FINAL\.venv\Lib\site-packages\segmentation_models_pytorch\encoders\__init__.py:86: UserWarning: For 'tu-' (timm universal) encoders, `encoder_weights` should be set to True to download pretrained weights or None for random initialization. The pretrained variant is defined in the encoder name i.e 'tu-<model_name>.<pretrained_tag>'. Got encoder_weights='imagenet'.
+  warnings.warn(
+[1/182] Batch_37/HJLU-7R6F.jpg iou nan
+[2/182] Batch_38/HKPS-YA2S.jpg iou 0.834
+[3/182] Batch_38/HKTD-QSNZ.jpg iou 0.536
+[4/182] Batch_39/HPL8-H7U8.jpg iou 0.568
+[5/182] Batch_40/HSJ4-WBZV.jpg iou 0.823
+[6/182] Batch_41/HW2L-Q25F.jpg iou nan
+[7/182] Batch_41/HWCG-3VS8.jpg iou nan
+[8/182] Batch_45/J849-G8P4.jpg iou 0.891
+[9/182] Batch_45/JBRK-7Z5J.jpg iou 0.571
+[10/182] Batch_48/JL8M-Q6VQ.jpg iou 0.930
+[11/182] Batch_52/K2MB-7K7V.jpg iou nan
+[12/182] Batch_53/K5Z7-DLLB.jpg iou nan
+[13/182] Batch_53/K6J2-XFHL.jpg iou nan
+[14/182] Batch_54/K8E6-27B2.jpg iou 0.928
+[15/182] Batch_55/KAZA-C3NM.jpg iou 0.931
+[16/182] Batch_55/KB4H-QRJJ.jpg iou 0.886
+[17/182] Batch_56/KDB3-KZQ2.jpg iou nan
+[18/182] Batch_56/KEFE-HPJF.jpg iou 0.875
+[19/182] Batch_56/KEUJ-JXDJ.jpg iou 0.000
+[20/182] Batch_57/KH6H-BXAL.jpg iou 0.919
+[21/182] Batch_57/KHAB-5MJL.jpg iou nan
+[22/182] Batch_57/KJUV-D4GG.jpg iou 0.947
+[23/182] Batch_57/KK2K-HXYX.jpg iou 0.914
+[24/182] batch_01/15ef4f9e-2Q2M-B3XB.jpg iou 0.814
+[25/182] batch_01/1b65d836-2LZT-C3FD.jpg iou 0.886
+[26/182] batch_01/2a0a322c-2ECL-7F4Y.jpg iou 0.912
+[27/182] batch_01/3ea7b388-2FFV-FFZ9.jpg iou 0.379
+[28/182] batch_01/5235d829-2J8V-CYCK.jpg iou 0.873
+[29/182] batch_01/68d0ce1a-2RVW-XMJG.jpg iou 0.812
+[30/182] batch_01/b493257b-2UFM-2USQ.jpg iou 0.814
+[31/182] batch_01/be4a9f96-2P39-4XG8.jpg iou 0.860
+[32/182] batch_01/db484e63-2HY9-CPFY.jpg iou 0.616
+[33/182] batch_02/21841f28-3N8T-TGWL.jpg iou 0.856
+[34/182] batch_02/384892b9-3GE6-AUGK.jpg iou 0.903
+[35/182] batch_02/6205d86c-3G6L-K2UQ.jpg iou 0.921
+[36/182] batch_02/9128273e-3ERE-6BK7.jpg iou 0.900
+[37/182] batch_03/055c59b6-3T3G-SA8C.jpg iou 0.934
+[38/182] batch_03/0bb6c91b-3R7P-4J3Y.jpg iou 0.945
+[39/182] batch_03/0c0c4a35-4ETU-X6QN.jpg iou 0.867
+[40/182] batch_03/1b377a32-3UQC-LETL.jpg iou 0.908
+[41/182] batch_03/495e9525-3UYJ-J43R.jpg iou 0.937
+[42/182] batch_03/71e27465-4BWV-RX2R.jpg iou nan
+[43/182] batch_03/d35d2d99-4ATZ-KBSK.jpg iou nan
+[44/182] batch_03/f0a6f78e-3QA7-T398.jpg iou 0.932
+[45/182] batch_03/f1ba63d1-3XCA-4V74.jpg iou 0.874
+[46/182] batch_04/2990ecef-4FRF-GF8A.jpg iou 0.892
+[47/182] batch_04/337e1b55-4MWC-5PRS.jpg iou 0.897
+[48/182] batch_04/4e284377-4SF9-9YU5.jpg iou 0.854
+[49/182] batch_04/e9f0e364-4XCX-JHB9.jpg iou 0.888
+[50/182] batch_05/37cd2468-5QEA-N7WE.jpg iou 0.702
+[51/182] batch_05/7af30288-5N85-DH2M.jpg iou 0.939
+[52/182] batch_05/8f7c9a9d-5DZL-46VY.jpg iou 0.964
+[53/182] batch_05/edf41010-5BYY-FKJE.jpg iou 0.743
+[54/182] batch_06/1122be93-6BJ4-TGN3.jpg iou 0.847
+[55/182] batch_06/1594129b-6KLX-Q4VE.jpg iou 0.824
+[56/182] batch_06/8b2adea0-6LH3-PVMS.jpg iou 0.912
+[57/182] batch_06/933afcbf-6PEB-SCEM.jpg iou 0.920
+[58/182] batch_07/06ec2464-7AB4-CHWU.jpg iou 0.881
+[59/182] batch_07/455de343-6YSL-KMZ7.jpg iou nan
+[60/182] batch_07/869b4eca-6Z3Q-TYM2.jpg iou nan
+[61/182] batch_07/b44fd383-7DMQ-8SQF.jpg iou 0.893
+[62/182] batch_07/d70fc561-6RLX-B44N.jpg iou 0.586
+[63/182] batch_07/da33f408-6WC5-G8UT.jpg iou 0.841
+[64/182] batch_07/f7598739-6QP8-YFSZ.jpg iou 0.927
+[65/182] batch_08/28b15f6e-7PQU-352U.jpg iou 0.488
+[66/182] batch_08/7Y9Z-DSUP.jpg iou 0.960
+[67/182] batch_08/7ZH6-XM8J.jpg iou 0.951
+[68/182] batch_08/8c4e3872-7SSJ-WZAN.jpg iou 0.901
+[69/182] batch_08/a3384942-7X55-733S.jpg iou 0.656
+[70/182] batch_08/e510aedd-7N58-8SQH.jpg iou nan
+[71/182] batch_08/f1e09876-7VGH-U7QU.jpg iou 0.876
+[72/182] batch_09/16c40f07-8KV6-GGAY.jpg iou 0.821
+[73/182] batch_09/24a2e74c-8JU8-X42B.jpg iou 0.270
+[74/182] batch_09/8Q7K-KKNQ.jpg iou 0.841
+[75/182] batch_09/a0c6fb19-8B8H-Q954.jpg iou 0.813
+[76/182] batch_09/a345ef9c-8LZY-Q85D.jpg iou 0.830
+[77/182] batch_09/a93bd02c-8CHV-4F7Z.jpg iou 0.895
+[78/182] batch_09/dfd014c8-8H9W-D72D.jpg iou 0.950
+[79/182] batch_09/eed65eb9-8L8E-MHFM.jpg iou 0.871
+[80/182] batch_09/f423d85b-8NV4-8LY6.jpg iou 0.000
+[81/182] batch_10/25b2d92f-9JW9-8VAL.jpg iou 0.925
+[82/182] batch_10/556ee0e6-9GYD-CQXB.jpg iou 0.885
+[83/182] batch_10/74e03571-9E5N-F8LH.jpg iou 0.882
+[84/182] batch_10/8f62cb54-9GTY-EHXS.jpg iou 0.850
+[85/182] batch_10/aa7d1947-9C7F-6MNZ.jpg iou 0.934
+[86/182] batch_10/ae932d53-8TUS-5HXE.jpg iou 0.882
+[87/182] batch_10/b42348b9-8VDJ-YWAL.jpg iou 0.953
+[88/182] batch_10/ca88041f-8X9Y-LGJK.jpg iou 0.635
+[89/182] batch_10/d0360b8c-8TQ4-3LDD.jpg iou 0.938
+[90/182] batch_10/f0ff438f-9ARS-J8T7.jpg iou 0.879
+[91/182] batch_11/297de5c1-9LE4-BZP3.jpg iou 0.650
+[92/182] batch_11/66460201-9PTJ-WF2X.jpg iou 0.934
+[93/182] batch_11/7a4b31e9-9MMV-28ZG.jpg iou 0.591
+[94/182] batch_11/871469c1-9PMD-BGX7.jpg iou 0.876
+[95/182] batch_11/92afd728-9PUW-RPXN.jpg iou 0.910
+[96/182] batch_11/a31cfd08-9M5V-EVRX.jpg iou 0.516
+[97/182] batch_11/a4a41f50-9Y3W-UCSY.jpg iou 0.626
+[98/182] batch_11/b35a2c54-9SR6-622S.jpg iou 0.895
+[99/182] batch_12/188a8502-46C4-JJ5T.jpg iou 0.924
+[100/182] batch_12/7933d59d-44AU-RSJ8.jpg iou 0.217
+[101/182] batch_12/92410734-44PD-6B95.jpg iou 0.711
+[102/182] batch_12/a04aeca0-33NS-3RFL.jpg iou 0.821
+[103/182] batch_12/ad5a1fcd-43D4-WMP6.jpg iou 0.436
+[104/182] batch_13/035eee2d-79C7-25SU.jpg iou 0.895
+[105/182] batch_13/4d4749fe-68P9-C5H5.jpg iou nan
+[106/182] batch_13/7461cdf1-73ZU-R768.jpg iou 0.896
+[107/182] batch_13/88060ed3-72SS-45TB.jpg iou nan
+[108/182] batch_13/e921db38-76W7-KQND.jpg iou nan
+[109/182] batch_13/fd72f36c-72CW-7QCE.jpg iou 0.897
+[110/182] batch_13/fe414b7b-73RF-SK9R.jpg iou 0.919
+[111/182] batch_15/0a7981d5-385P-5AYJ.jpg iou 0.897
+[112/182] batch_15/17b1f567-3834-YQKX.jpg iou 0.000
+[113/182] batch_15/4f905c80-926X-4K57.jpg iou 0.913
+[114/182] batch_15/5d43edd2-525J-HWD8.jpg iou 0.771
+[115/182] batch_15/6e015846-4988-K3XQ.jpg iou 0.878
+[116/182] batch_15/80a14f88-473F-4YM3.jpg iou nan
+[117/182] batch_15/960eec66-3223-TWAZ.jpg iou 0.827
+[118/182] batch_15/ac44c54a-2323-5FDY.jpg iou 0.948
+[119/182] batch_15/e2509672-956G-RR53.jpg iou nan
+[120/182] batch_16/14127a67-A5GB-VSQS.jpg iou 0.897
+[121/182] batch_16/27a71958-A46X-HS8J.jpg iou 0.900
+[122/182] batch_16/40e1b1a4-AFAH-79R5.jpg iou 0.860
+[123/182] batch_16/431c553c-A5ZU-ZGBH.jpg iou 0.866
+[124/182] batch_16/5a394eab-ABEB-TC9P.jpg iou 0.000
+[125/182] batch_16/78af1ac7-AABT-FQ59.jpg iou 0.624
+[126/182] batch_16/dc2a73f4-A3YY-SGJJ.jpg iou 0.845
+[127/182] batch_16/dd4b9714-6776-X56D.jpg iou 0.924
+[128/182] batch_17/dc06d0d7-AKU8-NA38.jpg iou 0.812
+[129/182] batch_18/091068ff-BEGY-XAFQ.jpg iou 0.932
+[130/182] batch_18/19bd93c8-BBXL-RJZU.jpg iou nan
+[131/182] batch_18/29e74fa6-BAGK-3ZG7.jpg iou 0.876
+[132/182] batch_18/2ddfc977-BC2L-EJH8.jpg iou nan
+[133/182] batch_18/394c9c17-B4BJ-Q5QN.jpg iou 0.899
+[134/182] batch_18/a8218520-B8SR-HVXR.jpg iou 0.889
+[135/182] batch_18/d2709621-B44C-CYMD.jpg iou 0.623
+[136/182] batch_18/d6bcc095-B36Z-Y7QJ.jpg iou 0.843
+[137/182] batch_18/eb3e3f11-BDW5-PKG8.jpg iou 0.829
+[138/182] batch_18/ec296599-AYEB-AQBV.jpg iou 0.869
+[139/182] batch_19/3a11c8b7-BQ8V-LWLF.jpg iou nan
+[140/182] batch_19/58c82886-BU6P-VDP8.jpg iou nan
+[141/182] batch_19/5f8c1734-BM79-HLKS.jpg iou 0.897
+[142/182] batch_19/761e3c47-BN7N-7QDW.jpg iou nan
+[143/182] batch_19/aa36a667-BNET-X2P8.jpg iou 0.679
+[144/182] batch_19/ee29cc2c-BUWW-LRW4.jpg iou 0.901
+[145/182] batch_19/f794dfb7-BNXN-44DV.jpg iou 0.898
+[146/182] batch_19/fc2edba9-BMXY-JDAF.jpg iou 0.874
+[147/182] batch_20/4b4b3d5e-C7D8-46JY.jpg iou 0.826
+[148/182] batch_20/705a5650-C72D-WVT9.jpg iou 0.536
+[149/182] batch_21/2eb58cea-CQGE-DZQM.jpg iou 0.897
+[150/182] batch_21/90a6271b-CPK3-TH8R.jpg iou 0.782
+[151/182] batch_23/061c8944-DKVE-LFSG.jpg iou 0.850
+[152/182] batch_23/089e5a6d-DV86-DQPJ.jpg iou nan
+[153/182] batch_23/2a4fdba3-DTNK-5MQ8.jpg iou 0.850
+[154/182] batch_23/cba4626e-DP94-HWZZ.jpg iou 0.920
+[155/182] batch_24/0791a672-E79F-FGVV.jpg iou 0.932
+[156/182] batch_24/4ab9b659-EKA9-7YKT.jpg iou 0.871
+[157/182] batch_24/5d0940e2-ELKL-73JJ.jpg iou 0.889
+[158/182] batch_24/6b8a0182-EDHP-NVRP.jpg iou 0.877
+[159/182] batch_24/6c382991-EFNT-ERLC.jpg iou 0.949
+[160/182] batch_24/9323eaba-EG9E-EZ84.jpg iou 0.000
+[161/182] batch_24/b6ce2a4a-EH4U-4FBV.jpg iou 0.302
+[162/182] batch_24/bbd88048-E2JN-W7GG.jpg iou 0.854
+[163/182] batch_24/ca3c70dc-ELEC-65SC.jpg iou 0.884
+[164/182] batch_24/cc5d6975-EB9W-LG45.jpg iou 0.877
+[165/182] batch_25/f10daaeb-ER6Y-SS36.jpg iou 0.942
+[166/182] batch_26/04c24be0-FB6H-9UFM.jpg iou 0.626
+[167/182] batch_26/314b739b-F9K7-8JCV.jpg iou 0.405
+[168/182] batch_26/d8e49d37-F39A-8GEX.jpg iou 0.671
+[169/182] batch_26/f5b53478-F9J8-E6RW.jpg iou 0.808
+[170/182] batch_28/22eeff6e-GCX2-U4CC.jpg iou 0.874
+[171/182] batch_28/62bd7a9f-G532-ARRR.jpg iou 0.886
+[172/182] batch_28/ce2f51c2-GD8L-MYF6.jpg iou 0.934
+[173/182] batch_28/ef78dbc6-GAV2-YR2Z.jpg iou nan
+[174/182] batch_28/f51c3fb9-G97B-SLEJ.jpg iou 0.676
+[175/182] batch_31/GXGQ-CXKV.jpg iou 0.728
+[176/182] batch_32/GZPE-S3QG.jpg iou 0.800
+[177/182] batch_32/GZXE-JDVU.jpg iou 0.836
+[178/182] batch_33/H6B9-AN4K.jpg iou 0.893
+[179/182] batch_34/H49E-X8KD.jpg iou 0.901
+[180/182] batch_34/H9F7-NKSY.jpg iou 0.823
+[181/182] batch_35/HBDT-FMKT.jpg iou 0.870
+[182/182] batch_35/HBNC-EG6M.jpg iou 0.857
+{
+ "iou_img_mean": 0.7975,
+ "iou_img_sd": 0.2026,
+ "precision_img_mean": 0.9104,
+ "precision_img_sd": 0.1697,
+ "recall_img_mean": 0.8697,
+ "recall_img_sd": 0.1532,
+ "f1_img_mean": 0.8664,
+ "f1_img_sd": 0.1892,
+ "cldice_img_mean": 0.9246,
+ "cldice_img_sd": 0.1289,
+ "skel_recall_img_mean": 0.909,
+ "skel_recall_img_sd": 0.1512,
+ "fp_rate_hn_img_mean": 0.0035,
+ "fp_rate_hn_img_sd": 0.0255,
+ "pooled_iou": 0.8438,
+ "pooled_precision": 0.9447,
+ "pooled_recall": 0.8877,
+ "pooled_f1": 0.9153,
+ "pooled_fp_rate_hn": 0.0012,
+ "fp_px_on_empty_images": 37433,
+ "n_images": 182,
+ "iou_place_mean": 0.7574,
+ "iou_place_sd": 0.1211,
+ "n_places": 7
+}
+best threshold on val 0.4
