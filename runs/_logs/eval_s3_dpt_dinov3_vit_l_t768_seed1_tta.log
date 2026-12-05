@@ -135,3 +135,75 @@
 [135/182] batch_18/d2709621-B44C-CYMD.jpg iou 0.641
 [136/182] batch_18/d6bcc095-B36Z-Y7QJ.jpg iou 0.844
 [137/182] batch_18/eb3e3f11-BDW5-PKG8.jpg iou 0.807
+[138/182] batch_18/ec296599-AYEB-AQBV.jpg iou 0.875
+[139/182] batch_19/3a11c8b7-BQ8V-LWLF.jpg iou nan
+[140/182] batch_19/58c82886-BU6P-VDP8.jpg iou nan
+[141/182] batch_19/5f8c1734-BM79-HLKS.jpg iou 0.893
+[142/182] batch_19/761e3c47-BN7N-7QDW.jpg iou nan
+[143/182] batch_19/aa36a667-BNET-X2P8.jpg iou 0.715
+[144/182] batch_19/ee29cc2c-BUWW-LRW4.jpg iou 0.909
+[145/182] batch_19/f794dfb7-BNXN-44DV.jpg iou 0.902
+[146/182] batch_19/fc2edba9-BMXY-JDAF.jpg iou 0.885
+[147/182] batch_20/4b4b3d5e-C7D8-46JY.jpg iou 0.841
+[148/182] batch_20/705a5650-C72D-WVT9.jpg iou 0.576
+[149/182] batch_21/2eb58cea-CQGE-DZQM.jpg iou 0.904
+[150/182] batch_21/90a6271b-CPK3-TH8R.jpg iou 0.781
+[151/182] batch_23/061c8944-DKVE-LFSG.jpg iou 0.886
+[152/182] batch_23/089e5a6d-DV86-DQPJ.jpg iou nan
+[153/182] batch_23/2a4fdba3-DTNK-5MQ8.jpg iou 0.866
+[154/182] batch_23/cba4626e-DP94-HWZZ.jpg iou 0.840
+[155/182] batch_24/0791a672-E79F-FGVV.jpg iou 0.921
+[156/182] batch_24/4ab9b659-EKA9-7YKT.jpg iou 0.864
+[157/182] batch_24/5d0940e2-ELKL-73JJ.jpg iou 0.883
+[158/182] batch_24/6b8a0182-EDHP-NVRP.jpg iou 0.894
+[159/182] batch_24/6c382991-EFNT-ERLC.jpg iou 0.951
+[160/182] batch_24/9323eaba-EG9E-EZ84.jpg iou 0.000
+[161/182] batch_24/b6ce2a4a-EH4U-4FBV.jpg iou 0.310
+[162/182] batch_24/bbd88048-E2JN-W7GG.jpg iou 0.774
+[163/182] batch_24/ca3c70dc-ELEC-65SC.jpg iou 0.897
+[164/182] batch_24/cc5d6975-EB9W-LG45.jpg iou 0.897
+[165/182] batch_25/f10daaeb-ER6Y-SS36.jpg iou 0.939
+[166/182] batch_26/04c24be0-FB6H-9UFM.jpg iou 0.639
+[167/182] batch_26/314b739b-F9K7-8JCV.jpg iou 0.294
+[168/182] batch_26/d8e49d37-F39A-8GEX.jpg iou 0.671
+[169/182] batch_26/f5b53478-F9J8-E6RW.jpg iou 0.856
+[170/182] batch_28/22eeff6e-GCX2-U4CC.jpg iou 0.888
+[171/182] batch_28/62bd7a9f-G532-ARRR.jpg iou 0.900
+[172/182] batch_28/ce2f51c2-GD8L-MYF6.jpg iou 0.941
+[173/182] batch_28/ef78dbc6-GAV2-YR2Z.jpg iou nan
+[174/182] batch_28/f51c3fb9-G97B-SLEJ.jpg iou 0.675
+[175/182] batch_31/GXGQ-CXKV.jpg iou 0.744
+[176/182] batch_32/GZPE-S3QG.jpg iou 0.827
+[177/182] batch_32/GZXE-JDVU.jpg iou 0.849
+[178/182] batch_33/H6B9-AN4K.jpg iou 0.891
+[179/182] batch_34/H49E-X8KD.jpg iou 0.896
+[180/182] batch_34/H9F7-NKSY.jpg iou 0.832
+[181/182] batch_35/HBDT-FMKT.jpg iou 0.864
+[182/182] batch_35/HBNC-EG6M.jpg iou 0.858
+{
+ "iou_img_mean": 0.8046,
+ "iou_img_sd": 0.1845,
+ "precision_img_mean": 0.9121,
+ "precision_img_sd": 0.1534,
+ "recall_img_mean": 0.8761,
+ "recall_img_sd": 0.1418,
+ "f1_img_mean": 0.8753,
+ "f1_img_sd": 0.1643,
+ "cldice_img_mean": 0.9314,
+ "cldice_img_sd": 0.105,
+ "skel_recall_img_mean": 0.9176,
+ "skel_recall_img_sd": 0.1351,
+ "fp_rate_hn_img_mean": 0.0048,
+ "fp_rate_hn_img_sd": 0.0347,
+ "pooled_iou": 0.8447,
+ "pooled_precision": 0.941,
+ "pooled_recall": 0.8919,
+ "pooled_f1": 0.9158,
+ "pooled_fp_rate_hn": 0.0014,
+ "fp_px_on_empty_images": 14709,
+ "n_images": 182,
+ "iou_place_mean": 0.6526,
+ "iou_place_sd": 0.2885,
+ "n_places": 7
+}
+best threshold on val 0.4

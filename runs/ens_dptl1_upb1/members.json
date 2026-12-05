@@ -1,0 +1,15 @@
+{
+  "members": [
+    "s3_dpt_dinov3_vit_l_t768_seed1",
+    "s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed1"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "ckpt": "best.pt",
+  "epochs": [
+    30,
+    10
+  ]
+}
