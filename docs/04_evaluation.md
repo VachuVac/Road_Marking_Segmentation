@@ -61,3 +61,134 @@ is the selection metric, at the threshold chosen on val (`thr`). The
 | upernet_dinov3_convnext_b | UPerNet ConvNeXt-B (DINOv3 LVD-1689M) | val | 0.50 | 0.7521 | 0.7521 | 0.6548 | 0.5369 | 0.9041 | 0.8172 | 0.8585 | 0.8069 | 0.0058 | 45 (spike) | 3:07 |
 | segformer_b5 | SegFormer MiT-B5 (ImageNet) | val | 0.35 | 0.7950 | 0.7950 | 0.7260 | 0.6101 | 0.9259 | 0.8490 | 0.8858 | 0.8647 | 0.0035 | 85 | 6:07 |
 | dpt_dinov3_vit_b | DPT ViT-B/16 (DINOv3 LVD-1689M) | val | 0.55 | 0.8100 | 0.8100 | 0.7670 | 0.6147 (0.7172 w/o place 49) | 0.9313 | 0.8615 | 0.8950 | 0.8877 | 0.0022 | 100 (last) | 4:33 |
+
+## Best-model phase (val)
+Owner decision Q8: tuned runs get their own section, and the phase-1 table
+above stays as it is. The plan and the full story are in
+[ORCHESTRATION.md](ORCHESTRATION.md) ("Best-model phase" and the progress
+log from 2026-12-02 on). Each run has a short README in `experiments/<name>/`.
+
+**Test has not been scored.** Every number here is on val (182 images, 7
+places). The owner picks the 2–3 finals, and each final is scored on test
+once, with `--final`.
+
+### Leaderboard (val)
+- **IoU** is pooled IoU at the threshold chosen on val (`thr`), plain and
+  with TTA.
+- **Place** is the mean per-place IoU over the 6 places with markings
+  (TTA, thr 0.5). The evaluator's own mean is in brackets. It counts the
+  marking-free place 49 as 0 when any pixel is predicted there, and skips
+  it otherwise.
+- **P / R** are pooled, TTA, thr 0.5.
+
+| Candidate | Members / model | IoU plain (thr) | IoU TTA (thr) | Place, 6 (eval) | P | R |
+|---|---|---:|---:|---:|---:|---:|
+| `ens_dptl1_upb1` | DPT-L s1 + UperNet-B s1 | – | **0.8495** (0.40) | 0.7580 (0.6497) | 0.9429 | 0.8908 |
+| `ens_dptl_upb` | DPT-L s0 + UperNet-B s0 | 0.8429 (0.45) | 0.8466 (0.40) | 0.7574 (0.7574) | 0.9447 | 0.8877 |
+| *2-member ensemble, mean of 2 seeds* | | | *0.8481* | | | |
+| `ens_dptl01_upb01` | DPT-L s0+s1 + UperNet-B s0+s1 | pending | pending | | | |
+| `ens_dptl_upb_dptb` | DPT-L s0 + UperNet-B s0 + DPT-B e60 | – | 0.8442 (0.35) | 0.7558 (0.7558) | 0.9437 | 0.8832 |
+| `ens_dptl_upb_upb1` | DPT-L s0 + UperNet-B s0 + UperNet-B s1 | – | 0.8433 (0.40) | 0.7528 (0.6453) | 0.9414 | 0.8883 |
+| `s3_dpt_dinov3_vit_l_t768_seed1` | DPT ViT-L/16 DINOv3, seed 1 | 0.8439 (0.40) | 0.8458 (0.40) | 0.7614 (0.6526) | 0.9410 | 0.8919 |
+| `s3_dpt_dinov3_vit_l_t768` | DPT ViT-L/16 DINOv3, seed 0 | 0.8389 (0.35) | 0.8396 (0.45) | 0.7510 (0.7510) | 0.9380 | 0.8885 |
+| *DPT-L, mean of 2 seeds* | | *0.8414* | *0.8427* | | | |
+| `s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed1` | UperNet ConvNeXt-B DINOv3, seed 1 | 0.8313 (0.55) | 0.8344 (0.45) | 0.7414 (0.6355) | 0.9335 | 0.8868 |
+| `s3_upernet_dinov3_convnext_b_t768_reg_cp_e12` | UperNet ConvNeXt-B DINOv3, seed 0 | 0.8302 (0.45) | 0.8331 (0.45) | 0.7430 (0.6369) | 0.9372 | 0.8818 |
+| *UperNet-B, mean of seeds 0–1* | | *0.8308* | *0.8338* | | | |
+| `s3_upernet_dinov3_convnext_l_t768_reg_cp_e12` | UperNet ConvNeXt-L DINOv3 | 0.8297 (0.40) | 0.8338 (0.40) | 0.7364 (0.6312) | 0.9395 | 0.8804 |
+| `s3_dpt_dinov3_vit_b_t768_e60` | DPT ViT-B/16 DINOv3, 60 ep | 0.8228 (0.50) | 0.8190 (0.55) | 0.7377 (0.7377) | 0.9368 | 0.8668 |
+| `s3_unet_convnext_t_in22k_t768_reg_cp` | U-Net ConvNeXt-T (IN-22k) | 0.8067 (0.30) | 0.8123 (0.25) | 0.7185 (0.6159) | 0.9390 | 0.8531 |
+
+- UperNet-B seed 2 (`_seed2`) reached 0.8215 in training and has no val
+  eval. With it, the 3-seed mean of in-train best is 0.8276.
+- The leader is `ens_dptl1_upb1` at 0.8495, which is +0.274 over the bar
+  (`a0`, 0.5759) and +0.040 over the best phase-1 model (`dpt_dinov3_vit_b`,
+  0.8100).
+- The 2-member ensemble beats DPT-L alone on both seeds: +0.007 (seed 0)
+  and +0.004 (seed 1), both with TTA.
+- The 3-member ensembles score below the 2-member pair. Adding DPT-B e60 or
+  a second UperNet-B seed does not help.
+- TTA adds 0.001–0.006 on every model except DPT-B e60, where it costs
+  0.004.
+- The best thresholds are 0.25–0.55. Single models are flat within 0.002
+  between 0.35 and 0.5. Ensembles with TTA are less flat (up to 0.005) and
+  prefer 0.35–0.40.
+
+### Seed noise
+- **UperNet-B:** three seeds give 0.8300, 0.8313 and 0.8215 (in-train
+  best).
+- **DPT-L:** two seeds give 0.8376 and 0.8431.
+- So a gap under about 0.01 between two single runs is a tie. Claims about
+  finalists rest on seed means.
+- By that rule DPT-L (mean 0.843 with TTA) is ahead of UperNet-B (0.834)
+  by about 0.009, a near-tie. The ensemble (seed mean 0.848) beats DPT-L
+  on both seeds.
+
+### Recipes (per model, from the tuning steps)
+| Model | LR head / encoder | Crop / scale | Epochs | Regularisation | Best val (in-train) |
+|---|---|---|---|---|---:|
+| DPT ViT-L DINOv3 | 1e-4 / 3e-6 (from the DPT-B sweep) | 768 / 1.0 | 30 (45 no gain) | none: copy-paste + drop path hurt; EMA 0.999 | 0.8376 / 0.8431 |
+| UperNet ConvNeXt-B DINOv3 | 1e-4 / 1e-5 (from the DINOv3 ConvNeXt-T sweep) | 768 / 1.0 (512, 1024, scale 0.5 worse) | 12, short cosine | drop path 0.2, wd 0.05 without norm/bias, copy-paste 0.5; EMA 0.999 | 0.8300 / 0.8313 / 0.8215 |
+| UperNet ConvNeXt-L DINOv3 | 1e-4 / 1e-5 | 768 / 1.0 | 12 | as UperNet-B, drop path 0.3 | 0.8288 |
+| DPT ViT-B DINOv3 | 1e-4 / 3e-6 | 768 / 1.0 | 60, EMA 0.9995 | none (no overfitting) | 0.8228 |
+| U-Net ConvNeXt-T IN-22k | 1e-4 / 5e-5 | 768 / 1.0 | 30 | drop path 0.1, wd 0.05, copy-paste 0.5 | 0.8057 |
+| SegFormer MiT-B2 → B5 | 3e-4 / 3e-5 (phase-1 LR kept) | 512 / 1.0 | 30 | copy-paste 0.5, wd 0.05 (B5) | 0.7889 (dropped) |
+| U-Net++ EfficientNet-B5 | 3e-4 / 3e-5 (phase-1 LR kept) | 512 / 1.0 | 30 | none | 0.7722 (dropped after step 2) |
+
+All runs use batch 16 (`accum` for VRAM), `full` augmentation, k 1, bf16,
+and whole-image sliding-window eval (tile 1024, overlap 0.25).
+
+### What helped
+- **A lower encoder LR for DINOv3.** DINOv3 ConvNeXt-T rose from 0.730 in
+  phase 1 to 0.808 with encoder 1e-5, a 30-epoch schedule and EMA. UperNet-B
+  rose from 0.752 to 0.811 at 512 px.
+- **768 px crops** for the DINOv3 models and ConvNeXt-T: UperNet-B 0.822 vs
+  0.811, DPT-B 0.815 vs 0.803, ConvNeXt-T 0.800 vs 0.794.
+- **Copy-paste** of markings and look-alikes, against the early-peak
+  overfitting of UperNet-B. With drop path and wd alone it peaked at 0.816
+  and ended at 0.796. With copy-paste added it peaked at 0.823 and held
+  0.81–0.82. On ConvNeXt-T it gave 0.806 vs 0.800.
+- **A short cosine that ends near the peak:** UperNet-B at 12 epochs scored
+  0.830, against a 0.823 peak at 30 epochs.
+- **A longer run for DPT-B,** which does not overfit: 0.823 at 60 epochs vs
+  0.815 at 30.
+- **The ViT-L encoder for DPT:** 0.838 / 0.843 vs 0.823 for DPT-B.
+- **TTA:** about +0.003 on most models.
+- **Ensemble DPT-L + UperNet-B:** +0.004 to +0.007 over DPT-L alone.
+
+### What did not help
+- **Scale 0.5** for every model: UperNet-B 0.801 vs 0.811, DPT-B 0.800 vs
+  0.803, SegFormer-B2 0.753 vs 0.778, EffB5 0.747 vs 0.772.
+- **768 px for SegFormer-B2 and EffB5:** 0.764 vs 0.778, and 0.765 vs 0.772.
+- **1024 px for UperNet-B:** 0.823 vs 0.830.
+- **Copy-paste + drop path + wd on DPT-L:** 0.814 vs 0.838.
+- **Training DPT-L longer** (45 epochs, EMA 0.9995): 0.836 vs 0.838 /
+  0.843.
+- **ConvNeXt-L instead of B in UperNet:** 0.829 vs 0.830 (TTA 0.8338 vs
+  0.8331).
+- **Skeleton Recall loss** (`skel_weight` 1.0): 0.822 vs 0.830.
+- **Repeated augmentation k=4:** 0.829 vs 0.830.
+- **SegFormer-B5 with regularisation:** 0.789, below its own phase-1 run
+  (0.795).
+- **3-member ensembles:** 0.8433 and 0.8442, vs 0.8466 for the pair.
+- **A frozen encoder** (DINOv3 ConvNeXt-T 0.762, DPT-B 0.787). The DPT-B
+  result does show that DINOv3 features are strong as they come.
+
+### Known limits
+- **Markings under tree canopy** are often missed. An example is the val
+  place that contains `batch_12/7933d59d-44AU-RSJ8`. The owner kept the
+  labels as they are. The effect on pooled IoU is 0.0008.
+- **Place 49 has no markings.** Its IoU is 0 when a model predicts any
+  pixel there, and it is skipped when the model predicts none. This makes
+  the evaluator's per-place mean jump between 0.65 and 0.76 for models of
+  equal quality, so the table also gives the 6-place mean. Rank by pooled
+  IoU.
+- **Label-issue candidates for the owner to check:** `batch_07/7FS4-5ZJ2.jpg`
+  (train; look-alike over the whole photo) and
+  `batch_09/f423d85b-8NV4-8LY6.jpg` (val, place 28).
+
+### Finalists
+These are chosen by the owner. The val candidates are the 2-member
+ensemble DPT-L + UperNet-B with TTA (thr 0.40), and DPT-L alone as the best
+single model. The 4-member ensemble result is pending. No model has been
+copied to `models/` yet, and test is untouched.

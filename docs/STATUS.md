@@ -1,25 +1,23 @@
 # Project status
 
-**Now (2026-12-02):**
+**Now (2026-12-05):**
 - The work runs on the Windows server (`F:\AI_FINAL`, 4× A5000 24 GB). See
   [SERVER_SETUP.md](SERVER_SETUP.md) §1–2.
 - The data is final: the curated dataset `data/vdz/` holds 13 066
   `road_marking`, and the split is frozen.
-- **Phase 1 is nearly done.** Every run clears the bar: a0 0.576 val pooled
-  IoU, the top three (`unet_convnext_t_in22k`, `segformer_b2`,
-  `unetpp_effb5`) are at 0.78–0.79. `segformer_b5` and `dpt_dinov3_vit_b`
-  are still training; the DINOv3 L runs are on hold. Results:
-  [04_evaluation.md](04_evaluation.md); live queue: the progress log in
+- **Phase 1 and the best-model tuning are done.** Tuned LR, crop/scale,
+  length, regularisation, copy-paste, Skeleton Recall, k, TTA, L encoders,
+  seeds and ensembles. Results: "Best-model phase (val)" in
+  [04_evaluation.md](04_evaluation.md); story: the progress log in
   [ORCHESTRATION.md](ORCHESTRATION.md).
-- **Next: the best-model phase (owner, 12-02).** It replaces phases 2–3.
-  Short list of ~5 models, each with its own tuned LR, crop/scale and
-  length, EMA weights, then copy-paste / Skeleton Recall / k=3 / TTA on the
-  best, seeds and an ensemble for the finals. Plan:
-  [ORCHESTRATION.md](ORCHESTRATION.md); reasons: [decisions.md](decisions.md)
-  12-02. Done for it: `train.ema` in `train.py`; a DINOv3 encoder-LR check
-  is running; copy-paste is being implemented.
-- Test is still untouched; the owner picks the finals from the val
-  leaderboard.
+- **Leader on val:** the ensemble DPT ViT-L + UperNet ConvNeXt-B (DINOv3)
+  with TTA, 0.8495 pooled IoU for seed 1 and 0.8481 as the mean of 2
+  seeds. The bar (a0) is 0.5759. The best single model is DPT ViT-L
+  (seeds 0.8376 / 0.8431). Gaps under ~0.01 between single runs are ties
+  (seed noise). The 4-member ensemble eval is still running.
+- **Waiting for the owner** to pick the 2–3 finals. Only then are they
+  copied to `models/` and scored on test once (`--final`). Test is still
+  untouched.
 
 This is a one-page summary of what was established from 2026-11-18 on.
 Details are in the linked docs, and the reasons for each decision are in
