@@ -86,7 +86,7 @@ once, with `--final`.
 | `ens_dptl1_upb1` | DPT-L s1 + UperNet-B s1 | – | **0.8495** (0.40) | 0.7580 (0.6497) | 0.9429 | 0.8908 |
 | `ens_dptl_upb` | DPT-L s0 + UperNet-B s0 | 0.8429 (0.45) | 0.8466 (0.40) | 0.7574 (0.7574) | 0.9447 | 0.8877 |
 | *2-member ensemble, mean of 2 seeds* | | | *0.8481* | | | |
-| `ens_dptl01_upb01` | DPT-L s0+s1 + UperNet-B s0+s1 | pending | pending | | | |
+| `ens_dptl01_upb01` | DPT-L s0+s1 + UperNet-B s0+s1 | – | 0.8493 (0.40) | 0.7584 | 0.9440 | 0.8900 |
 | `ens_dptl_upb_dptb` | DPT-L s0 + UperNet-B s0 + DPT-B e60 | – | 0.8442 (0.35) | 0.7558 (0.7558) | 0.9437 | 0.8832 |
 | `ens_dptl_upb_upb1` | DPT-L s0 + UperNet-B s0 + UperNet-B s1 | – | 0.8433 (0.40) | 0.7528 (0.6453) | 0.9414 | 0.8883 |
 | `s3_dpt_dinov3_vit_l_t768_seed1` | DPT ViT-L/16 DINOv3, seed 1 | 0.8439 (0.40) | 0.8458 (0.40) | 0.7614 (0.6526) | 0.9410 | 0.8919 |
@@ -190,5 +190,7 @@ and whole-image sliding-window eval (tile 1024, overlap 0.25).
 ### Finalists
 These are chosen by the owner. The val candidates are the 2-member
 ensemble DPT-L + UperNet-B with TTA (thr 0.40), and DPT-L alone as the best
-single model. The 4-member ensemble result is pending. No model has been
+single model. The balanced 4-member ensemble (both seeds of both models)
+scores 0.8493, level with the best 2-member pair (0.8495) and above the
+2-member seed mean (0.8481): it does not depend on one lucky seed. No model has been
 copied to `models/` yet, and test is untouched.
