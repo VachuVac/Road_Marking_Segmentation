@@ -8,6 +8,27 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-06: Finalists for the single test scoring
+- **Context:** The best-model phase is done on val (leaderboard in
+  `docs/04_evaluation.md`, "Best-model phase (val)"). The owner left the
+  finalist choice to the agent ("you decide what is best").
+- **Options considered:** the seed-1 pair ensemble (val 0.8495), the
+  balanced 4-member ensemble (0.8493), DPT-L seed 1 (0.8458), UperNet-B
+  seed 1 (0.8344), all with TTA. Seed noise is up to ~0.01.
+- **Decision:** three finalists, each scored once on test with TTA at its
+  val-chosen threshold:
+  1. `ens_dptl01_upb01` (DPT-L s0+s1 + UperNet-B s0+s1, equal weights),
+     thr 0.40: the most accurate option that does not rest on one seed.
+     Chosen over the seed-1 pair, which ties it on val and would be picked
+     only for being the luckier seed.
+  2. `s3_dpt_dinov3_vit_l_t768_seed1`, thr 0.40: the best single model,
+     about 4x cheaper than the ensemble.
+  3. `s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed1`, thr 0.45: the
+     cheapest strong model, and a second architecture family.
+- **Consequences:** no more tuning after the test scores; the test numbers
+  are reported as they come, whatever the order. Checkpoints, configs and
+  val summaries go to `models/<name>/`.
+
 ## 2026-12-02: Copy-paste augmentation (`data.copy_paste`, arm S6): how objects are pasted
 - **Context:** The main failure is false positives on look-alikes (spray
   marks, evidence markers, curbs). The augmentation report proposes
