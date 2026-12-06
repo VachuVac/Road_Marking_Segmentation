@@ -1,0 +1,184 @@
+[1/184] 001_place11_Batch_38_HKSK-RRKS  IoU 0.904
+[2/184] 002_place11_Batch_46_JDXV-33K3  IoU 0.855
+[3/184] 003_place11_Batch_47_JKDD-D8RY  IoU 0.894
+[4/184] 004_place11_batch_01_0a5f6c35-2M4J-29Q3  IoU 0.797
+[5/184] 005_place11_batch_02_ea159e93-2XL4-SE42  IoU 0.917
+[6/184] 006_place11_batch_04_082ac024-4VMK-VYYS  IoU 0.796
+[7/184] 007_place11_batch_04_2846008c-4G7B-KDP9  IoU 0.842
+[8/184] 008_place11_batch_04_e924fa61-4QFR-QGGH  IoU 0.770
+[9/184] 009_place11_batch_05_400805c1-5NG6-RF5X  IoU 0.789
+[10/184] 010_place11_batch_06_3cd6d08c-6NCQ-7QPZ  IoU 0.933
+[11/184] 011_place11_batch_06_66397ef9-6GUE-84FV  IoU 0.706
+[12/184] 012_place11_batch_07_7K6T-YK7J  IoU 0.935
+[13/184] 013_place11_batch_08_f5735404-7WUQ-CNB8  IoU 0.676
+[14/184] 014_place11_batch_09_395c85d8-8P6B-YGJP  IoU 0.870
+[15/184] 015_place11_batch_11_6db3864f-9TQ7-BC7D  IoU 0.853
+[16/184] 016_place11_batch_16_844fc2e4-ADB2-MNSX  IoU 0.342
+[17/184] 017_place11_batch_17_c41ec274-AJP4-VMD4  IoU 0.924
+[18/184] 018_place11_batch_18_ce1a2a4c-BD89-UE6A  IoU 0.809
+[19/184] 019_place11_batch_18_f53d5d01-BFJ2-T3KP  IoU 0.752
+[20/184] 020_place11_batch_23_91f65965-DWWU-DBPF  IoU 0.838
+[21/184] 021_place11_batch_24_35a4556f-E3LH-WBHL  IoU 0.825
+[22/184] 022_place11_batch_24_72c6be07-E7RL-3J3Z  IoU 0.885
+[23/184] 023_place11_batch_29_GR8A-8AQX  no marking in label, 31810 px predicted
+[24/184] 024_place11_batch_35_HBT7-QFVU  IoU 0.832
+[25/184] 025_place16_Batch_48_JMF9-DWM7  IoU 0.934
+[26/184] 026_place16_Batch_53_K6EF-W55E  IoU 0.925
+[27/184] 027_place16_Batch_54_K8EW-LKS6  IoU 0.908
+[28/184] 028_place16_Batch_56_KFXR-KZQ6  IoU 0.934
+[29/184] 029_place16_batch_01_2206bb97-2ARX-CDGQ  IoU 0.959
+[30/184] 030_place16_batch_01_70374fc4-2AUP-NQPK  IoU 0.886
+[31/184] 031_place16_batch_01_7e659236-2DM5-7WKB  IoU 0.923
+[32/184] 032_place16_batch_03_d2f31c06-4D8T-TBZ4  IoU 0.925
+[33/184] 033_place16_batch_04_2f8c37ff-4HZ2-KELZ  IoU 0.924
+[34/184] 034_place16_batch_07_10d73431-6TPB-VS4D  IoU 0.919
+[35/184] 035_place16_batch_07_55ae4b0b-6S3Y-LZAB  IoU 0.946
+[36/184] 036_place16_batch_09_72d1f7ee-8JSS-8HFR  IoU 0.961
+[37/184] 037_place16_batch_11_0a370886-22LF-HPFX  IoU 0.897
+[38/184] 038_place16_batch_11_8c6514af-9PJX-Z2Q5  IoU 0.923
+[39/184] 039_place16_batch_12_acb2118d-47SY-VPXZ  IoU 0.940
+[40/184] 040_place16_batch_17_f4a7a20a-AH56-6H5A  IoU 0.952
+[41/184] 041_place16_batch_18_78e417d3-BKSM-CZJ2  IoU 0.879
+[42/184] 042_place16_batch_23_1da12372-DQPB-3YA8  IoU 0.980
+[43/184] 043_place16_batch_23_2f80d63c-DXVD-MP4Q  IoU 0.964
+[44/184] 044_place16_batch_23_a542af06-DMXH-7WBA  IoU 0.938
+[45/184] 045_place18_Batch_48_JNZ7-9WZR  IoU 0.932
+[46/184] 046_place18_batch_01_36aa186b-2KEK-MYRB  IoU 0.758
+[47/184] 047_place18_batch_02_a478ba37-3GPB-6ASY  IoU 0.931
+[48/184] 048_place18_batch_03_bdadc40c-3V3B-LJ92  IoU 0.928
+[49/184] 049_place18_batch_03_fe113bbf-4DCD-ZQVL  IoU 0.899
+[50/184] 050_place18_batch_04_f99f2e4f-4RSC-DEEA  IoU 0.899
+[51/184] 051_place18_batch_05_f887b50e-5B4N-GA29  IoU 0.930
+[52/184] 052_place18_batch_09_89c387d6-8MM9-RTXA  IoU 0.946
+[53/184] 053_place18_batch_09_af892ce9-8GDT-QMW3  IoU 0.936
+[54/184] 054_place18_batch_09_c6da21f7-8HMW-YCWD  IoU 0.907
+[55/184] 055_place18_batch_11_75225731-9RZ3-Z46A  IoU 0.787
+[56/184] 056_place18_batch_11_eb13dfd8-22N3-YNZE  IoU 0.912
+[57/184] 057_place18_batch_12_65428d04-28N5-XD4P  IoU 0.807
+[58/184] 058_place18_batch_12_c1c78e14-52T2-FQ2R  IoU 0.924
+[59/184] 059_place18_batch_12_de03a322-33QR-6679  IoU 0.873
+[60/184] 060_place18_batch_15_14e58279-977N-MTBL  IoU 0.943
+[61/184] 061_place18_batch_16_00782d79-ADV5-KLZA  IoU 0.851
+[62/184] 062_place18_batch_19_864c7dbc-BQP5-QPLJ  IoU 0.878
+[63/184] 063_place18_batch_19_ab8f9851-BX6B-TLNN  IoU 0.933
+[64/184] 064_place18_batch_19_ff5c151d-BPW2-KTFM  IoU 0.800
+[65/184] 065_place18_batch_24_b0050294-E8PF-HYLC  IoU 0.909
+[66/184] 066_place18_batch_32_GZTL-SK7W  IoU 0.896
+[67/184] 067_place26_Batch_52_JYNJ-MGWB  IoU 0.926
+[68/184] 068_place26_Batch_53_K4PD-59L7  IoU 0.929
+[69/184] 069_place26_Batch_55_K732-YFL4  IoU 0.944
+[70/184] 070_place26_batch_01_bf6ec8f6-2UYZ-KWWG  IoU 0.877
+[71/184] 071_place26_batch_01_fd26a140-2AJX-2U45  IoU 0.947
+[72/184] 072_place26_batch_02_19c17f3f-3BAS-DYXS  IoU 0.962
+[73/184] 073_place26_batch_02_3cdd2748-3EXG-2MYD  IoU 0.975
+[74/184] 074_place26_batch_02_72dc9c1f-2VSQ-AY87  IoU 0.881
+[75/184] 075_place26_batch_02_d6344a85-3MF9-LLSQ  IoU 0.850
+[76/184] 076_place26_batch_03_38342760-3UWN-TYPC  IoU 0.913
+[77/184] 077_place26_batch_04_8955a034-4MUX-24RP  IoU 0.923
+[78/184] 078_place26_batch_05_0e2bbf36-5MK4-KS5N  IoU 0.964
+[79/184] 079_place26_batch_05_de86c6ba-5LXF-VMZ8  IoU 0.962
+[80/184] 080_place26_batch_07_2805db60-7E8F-GZGB  IoU 0.927
+[81/184] 081_place26_batch_07_57a8c880-6WTB-5R6R  IoU 0.784
+[82/184] 082_place26_batch_07_68d1e73e-6UDM-7XTY  IoU 0.943
+[83/184] 083_place26_batch_08_6a224bfc-7NPL-ANAR  IoU 0.873
+[84/184] 084_place26_batch_08_7ZBR-6862  IoU 0.873
+[85/184] 085_place26_batch_12_078255dc-44RE-578L  IoU 0.923
+[86/184] 086_place26_batch_12_8242c80e-42AG-7BR3  IoU 0.939
+[87/184] 087_place26_batch_13_449f6382-66FE-QJLS  IoU 0.896
+[88/184] 088_place26_batch_13_cc33905a-72UF-HPAH  IoU 0.913
+[89/184] 089_place26_batch_15_0a03ff4a-458S-QGC3  IoU 0.956
+[90/184] 090_place26_batch_15_da38fd3e-3896-SNLD  IoU 0.960
+[91/184] 091_place26_batch_18_17b168c7-BDVY-99U5  IoU 0.891
+[92/184] 092_place26_batch_20_574111ae-C9PQ-2ZYC  IoU 0.894
+[93/184] 093_place26_batch_23_ad461536-DM2Z-ZZZX  IoU 0.945
+[94/184] 094_place26_batch_24_2e0899d4-E7KC-ABHX  IoU 0.945
+[95/184] 095_place26_batch_24_3ede9053-ECA2-VLS8  IoU 0.898
+[96/184] 096_place26_batch_24_f67c9b7a-EKHW-58DJ  IoU 0.963
+[97/184] 097_place26_batch_26_1106b6e3-F9J9-4C2B  IoU 0.952
+[98/184] 098_place26_batch_26_45669aa2-FCC7-XXS5  IoU 0.896
+[99/184] 099_place26_batch_28_bfefd935-G82F-ELT2  IoU 0.949
+[100/184] 100_place26_batch_30_GVJS-4WKS  IoU 0.915
+[101/184] 101_place26_batch_34_H9NU-7HQA  IoU 0.968
+[102/184] 102_place32_Batch_39_HQHL-M8PV  IoU 0.827
+[103/184] 103_place32_Batch_46_JDPT-MQCD  IoU 0.000
+[104/184] 104_place32_Batch_46_JG5S-AP4L  no marking in label, 0 px predicted
+[105/184] 105_place32_Batch_51_JWPH-JQ32  IoU 0.881
+[106/184] 106_place32_Batch_57_KHK4-WUBF  no marking in label, 0 px predicted
+[107/184] 107_place32_batch_02_0ab947d4-3A3X-LLWA  no marking in label, 0 px predicted
+[108/184] 108_place32_batch_06_bd1987db-5W62-K68M  no marking in label, 0 px predicted
+[109/184] 109_place32_batch_07_7HAQ-LKHF  no marking in label, 5109 px predicted
+[110/184] 110_place32_batch_07_998634e6-6ZET-ZEKK  no marking in label, 2359 px predicted
+[111/184] 111_place32_batch_07_ea8428f7-6XT9-L5UQ  no marking in label, 0 px predicted
+[112/184] 112_place32_batch_07_fa4a2ff4-7FKB-L2KV  no marking in label, 0 px predicted
+[113/184] 113_place32_batch_12_1dd05211-39V9-8HCM  IoU 0.000
+[114/184] 114_place32_batch_12_95e9ab50-39DQ-NH4G  no marking in label, 0 px predicted
+[115/184] 115_place32_batch_13_fd7b68ff-77NH-MLZ3  no marking in label, 0 px predicted
+[116/184] 116_place32_batch_16_059aa785-AD8H-V3M9  IoU 0.808
+[117/184] 117_place32_batch_19_0a55300c-BP3R-3EFK  IoU 0.000
+[118/184] 118_place32_batch_19_56db2917-BMWY-7965  IoU 0.826
+[119/184] 119_place42_batch_02_7e669c11-3MLQ-YVCD  IoU 0.844
+[120/184] 120_place43_Batch_51_JWQC-VF2R  IoU 0.880
+[121/184] 121_place43_batch_02_7f423d49-3E6T-ZFCA  no marking in label, 0 px predicted
+[122/184] 122_place43_batch_02_b9a207a4-2VNS-J9GP  no marking in label, 0 px predicted
+[123/184] 123_place43_batch_05_296c89dd-5L8C-KSHA  no marking in label, 26293 px predicted
+[124/184] 124_place43_batch_06_a9fb2f26-6KVQ-N5ED  no marking in label, 0 px predicted
+[125/184] 125_place43_batch_06_fbcc175e-6FCP-XAKA  no marking in label, 0 px predicted
+[126/184] 126_place43_batch_08_890ccadc-7UKU-PSVE  IoU 0.797
+[127/184] 127_place43_batch_09_d4ecaece-8D8K-EVC2  no marking in label, 0 px predicted
+[128/184] 128_place43_batch_11_f7cc6c72-26LG-W2K4  no marking in label, 24933 px predicted
+[129/184] 129_place43_batch_15_3bdc580b-534E-PHQP  IoU 0.841
+[130/184] 130_place43_batch_16_40430659-A7KM-LND8  no marking in label, 0 px predicted
+[131/184] 131_place43_batch_16_92919455-A7T3-96RP  IoU 0.874
+[132/184] 132_place43_batch_16_d8ede249-AFFS-L6DV  IoU 0.861
+[133/184] 133_place43_batch_19_C2E2-YDNR  IoU 0.905
+[134/184] 134_place43_batch_20_07e14b3f-C8CL-ZUVL  IoU 0.818
+[135/184] 135_place43_batch_24_86b17dee-EGJW-2ZSM  no marking in label, 0 px predicted
+[136/184] 136_place43_batch_24_9380a209-EMHA-FM8X  IoU 0.812
+[137/184] 137_place43_batch_28_b01c1bdb-G97S-GPT4  IoU 0.836
+[138/184] 138_place43_batch_33_H6HN-Z4MC  IoU 0.858
+[139/184] 139_place43_batch_34_H67K-GEYB  IoU 0.877
+[140/184] 140_place44_Batch_37_HKGK-TW8Z  IoU 0.854
+[141/184] 141_place44_batch_02_928b1f30-3FQH-P3TD  IoU 0.861
+[142/184] 142_place44_batch_06_187a767d-5TJ4-Q7F4  IoU 0.880
+[143/184] 143_place44_batch_23_a67fc7e4-DU3N-V48L  IoU 0.893
+[144/184] 144_place44_batch_31_GWV5-84ZF  IoU 0.884
+[145/184] 145_place51_Batch_57_KHQ3-SZTA  no marking in label, 0 px predicted
+[146/184] 146_place51_batch_03_9a65c057-3R9P-H4UJ  no marking in label, 0 px predicted
+[147/184] 147_place51_batch_09_9b796dea-8BYS-QVBR  no marking in label, 0 px predicted
+[148/184] 148_place51_batch_10_9c6c4556-9FSK-2Y93  no marking in label, 0 px predicted
+[149/184] 149_place51_batch_12_7e26e022-38P3-ZZVW  no marking in label, 0 px predicted
+[150/184] 150_place51_batch_13_eb9bfccc-57D2-PASF  no marking in label, 0 px predicted
+[151/184] 151_place51_batch_15_940af378-865Q-CE4D  no marking in label, 0 px predicted
+[152/184] 152_place51_batch_15_f35f3bb1-534N-FMQZ  no marking in label, 0 px predicted
+[153/184] 153_place51_batch_16_591eb344-A8XU-499Q  no marking in label, 0 px predicted
+[154/184] 154_place51_batch_35_HBP7-86XG  no marking in label, 0 px predicted
+[155/184] 155_place52_Batch_39_HP9J-8PED  IoU 0.919
+[156/184] 156_place52_batch_03_cf7e16fb-3TAJ-TR7J  IoU 0.948
+[157/184] 157_place52_batch_08_7XU4-LXHT  IoU 0.957
+[158/184] 158_place52_batch_15_c327b4e9-5679-QZ8D  IoU 0.948
+[159/184] 159_place52_batch_17_f8e9be5a-ALPZ-NR4W  IoU 0.951
+[160/184] 160_place52_batch_18_759968a8-BGBE-RA5E  IoU 0.919
+[161/184] 161_place52_batch_21_8e637c0a-CQTV-9Q5M  IoU 0.830
+[162/184] 162_place52_batch_30_GSS7-Y4RV  IoU 0.933
+[163/184] 163_place54_batch_03_fc5da085-3US4-LJJW  IoU 0.850
+[164/184] 164_place54_batch_18_bc86e1dc-BJM6-2B7X  IoU 0.910
+[165/184] 165_place54_batch_19_c5793a32-BQVN-GB58  IoU 0.835
+[166/184] 166_place59_batch_04_756df745-4PMZ-TQYY  IoU 0.583
+[167/184] 167_place59_batch_08_446b7f51-7SAD-HQ6X  IoU 0.850
+[168/184] 168_place59_batch_16_8f50efdb-8984-QRYE  IoU 0.733
+[169/184] 169_place59_batch_19_C5CH-4MEU  IoU 0.685
+[170/184] 170_place67_batch_05_c2b73c00-5PTC-E368  IoU 0.902
+[171/184] 171_place67_batch_06_d3bb1ff7-6GKR-BDUP  IoU 0.936
+[172/184] 172_place67_batch_18_c0407750-B554-BRCP  IoU 0.856
+[173/184] 173_place76_Batch_39_HPC2-NX3T  IoU 0.898
+[174/184] 174_place76_Batch_51_JWRY-6FZZ  IoU 0.894
+[175/184] 175_place76_Batch_55_KAFM-JDU2  IoU 0.929
+[176/184] 176_place76_batch_08_4c437485-7U7J-97QD  IoU 0.852
+[177/184] 177_place76_batch_08_7YMB-ZVD9  IoU 0.891
+[178/184] 178_place76_batch_11_e564f6cd-9TGV-97P5  IoU 0.913
+[179/184] 179_place76_batch_13_c7395b6f-55GM-FE5L  IoU 0.884
+[180/184] 180_place76_batch_19_6bc1c914-BNCC-JQFK  IoU 0.905
+[181/184] 181_place76_batch_24_ba52c2df-EBX9-K3HD  IoU 0.903
+[182/184] 182_place76_batch_29_GSGQ-9LGC  IoU 0.898
+[183/184] 183_place84_Batch_38_HMM6-HGJX  IoU 0.880
+[184/184] 184_place84_batch_11_24435651-9VJ5-YGBZ  IoU 0.856

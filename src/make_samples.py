@@ -1,4 +1,5 @@
-"""Visual examples of predictions on val images (never test), one file per view.
+"""Visual examples of predictions, one file per view. Val by default; --split test --all draws every test
+image for a model already scored with --final (drawing only: nothing here may be used for tuning).
 
   .venv/Scripts/python src/make_samples.py --models runs/A runs/B --thr 0.45 --out outputs/val_samples
 
@@ -6,7 +7,8 @@ The prediction is the mean of the models' probabilities (one model = that model 
   NN_<why>_<key>_1_photo.jpg       the photo
   NN_<why>_<key>_2_prediction.jpg  prediction: green = correct marking, red = false marking, blue = missed marking
 Masks are drawn after downscaling, filled and outlined with thick lines, so thin markings stay visible.
-Images are picked from the first model's eval_val/per_image.csv (best, middle, worst, look-alike-heavy).
+Images are picked from the first model's eval_<split>[_tta]/per_image.csv (best, middle, worst, look-alike-heavy),
+or all of them with --all (named place, then key).
 JPEG via OpenCV (no EXIF, so no GPS). outputs/ is git-ignored: the photos show accident sites.
 """
 import argparse, csv
@@ -66,6 +68,9 @@ def main():
     ap.add_argument("--out", default="outputs/val_samples")
     ap.add_argument("--n", type=int, default=9)
     ap.add_argument("--width", type=int, default=2400)
+    ap.add_argument("--split", default="val", choices=["val", "test"])
+    ap.add_argument("--all", action="store_true", help="every image of the split")
+    ap.add_argument("--tta", action="store_true")
     a = ap.parse_args()
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -76,7 +81,14 @@ def main():
         models.append((m, ck["cfg"]))
         del ck
 
-    chosen = pick(Path(a.models[0]) / "eval_val" / "per_image.csv", a.n)
+    csv_path = Path(a.models[0]) / f"eval_{a.split}{'_tta' if a.tta else ''}" / "per_image.csv"
+    if a.split == "test" and not csv_path.exists():
+        raise SystemExit("Draw test only for a model already scored once with --final.")
+    if a.all:
+        rows = sorted(csv.DictReader(open(csv_path, encoding="utf-8")), key=lambda r: (int(r["place"]), r["image"]))
+        chosen = {r["image"]: f"place{r['place']}" for r in rows}
+    else:
+        chosen = pick(csv_path, a.n)
     out = ROOT / a.out
     out.mkdir(parents=True, exist_ok=True)
     for i, (key, why) in enumerate(chosen.items(), 1):
@@ -84,7 +96,7 @@ def main():
         x = normalize(img)
         with torch.no_grad():
             prob = np.mean([np.asarray(predict_image(m, x, tile=c["eval"]["tile"], overlap=c["eval"]["overlap"],
-                                                     batch=c["eval"]["batch"], scale=c["data"]["scale"]))
+                                                     batch=c["eval"]["batch"], scale=c["data"]["scale"], tta=a.tta))
                             for m, c in models], 0)
         valid = lab != 255
         pred, gt = (prob >= a.thr) & valid, (lab == 1) & valid
@@ -94,7 +106,7 @@ def main():
         grow = max(1, int(round(1 / s)))
         base = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
         thick = max(2, base.shape[1] // 600)
-        stem = f"{i:02d}_{why}_{key.replace('/', '_').rsplit('.', 1)[0]}"
+        stem = f"{i:03d}_{why}_{key.replace('/', '_').rsplit('.', 1)[0]}"
         save = lambda im, suffix: cv2.imwrite(str(out / f"{stem}_{suffix}.jpg"), cv2.cvtColor(im, cv2.COLOR_RGB2BGR),
                                               [cv2.IMWRITE_JPEG_QUALITY, 90])
 
