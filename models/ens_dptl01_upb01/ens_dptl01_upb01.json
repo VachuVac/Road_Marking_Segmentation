@@ -1,0 +1,24 @@
+{
+  "experiment": "ens_dptl01_upb01",
+  "model": "ensemble (mean prob) of s3_dpt_dinov3_vit_l_t768, _seed1, s3_upernet_dinov3_convnext_b_t768_reg_cp_e12, _seed1",
+  "checkpoint": "members' best.pt in models/<member>/",
+  "data": "data/vdz curated dataset, frozen place-based split (2026-11-30): train 861 / val 182 / test 184",
+  "threshold": 0.4,
+  "threshold_chosen_on": "val",
+  "tta": "D4",
+  "eval": "whole image, sliding window",
+  "val": {
+    "pooled_iou_at_thr": 0.8492907101279855
+  },
+  "test": {
+    "pooled_iou": 0.8703281609571025,
+    "pooled_precision": 0.918875110746753,
+    "pooled_recall": 0.942769449316383,
+    "pooled_f1": 0.9306689372754028,
+    "cldice_img_mean": 0.9235419523466876,
+    "pooled_fp_rate_hn": 0.01331178318924436,
+    "fp_px_on_empty_images": 248025,
+    "n_images": 184
+  },
+  "test_scored": "once, 2026-12-06, evaluate.py/ensemble.py --final"
+}

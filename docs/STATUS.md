@@ -1,23 +1,22 @@
 # Project status
 
-**Now (2026-12-05):**
+**Now (2026-12-06): done. Test scored once per finalist.**
 - The work runs on the Windows server (`F:\AI_FINAL`, 4× A5000 24 GB). See
   [SERVER_SETUP.md](SERVER_SETUP.md) §1–2.
 - The data is final: the curated dataset `data/vdz/` holds 13 066
   `road_marking`, and the split is frozen.
-- **Phase 1 and the best-model tuning are done.** Tuned LR, crop/scale,
-  length, regularisation, copy-paste, Skeleton Recall, k, TTA, L encoders,
-  seeds and ensembles. Results: "Best-model phase (val)" in
-  [04_evaluation.md](04_evaluation.md); story: the progress log in
-  [ORCHESTRATION.md](ORCHESTRATION.md).
-- **Leader on val:** the ensemble DPT ViT-L + UperNet ConvNeXt-B (DINOv3)
-  with TTA, 0.8495 pooled IoU for seed 1 and 0.8481 as the mean of 2
-  seeds. The bar (a0) is 0.5759. The best single model is DPT ViT-L
-  (seeds 0.8376 / 0.8431). Gaps under ~0.01 between single runs are ties
-  (seed noise). The 4-member ensemble eval is still running.
-- **Waiting for the owner** to pick the 2–3 finals. Only then are they
-  copied to `models/` and scored on test once (`--final`). Test is still
-  untouched.
+- **Phase 1 and the best-model tuning are done.** Results: "Best-model
+  phase (val)" and "Test" in [04_evaluation.md](04_evaluation.md).
+- **Test (once each, `--final`, val threshold, TTA), pooled IoU:**
+  DPT ViT-L (DINOv3) seed 1 **0.8841**; 4-member ensemble 0.8703;
+  UperNet ConvNeXt-B seed 1 0.8446. On val they were 0.8458 / 0.8493 /
+  0.8344, and the bar (a0) 0.5759.
+- **Recommended model:** `models/s3_dpt_dinov3_vit_l_t768_seed1/` (thr 0.40,
+  D4 TTA). Each finalist has `models/<name>/<name>.json` with its val and
+  test scores.
+- **Open for the owner:** two label-issue candidates
+  (`batch_07/7FS4-5ZJ2.jpg`, `batch_09/f423d85b-8NV4-8LY6.jpg`); the
+  DINOv3 licence applies to all finalists.
 
 This is a one-page summary of what was established from 2026-11-18 on.
 Details are in the linked docs, and the reasons for each decision are in

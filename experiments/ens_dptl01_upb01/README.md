@@ -22,5 +22,14 @@
 
 - P, R, the place means and FP on hard negatives are at thr 0.5. "IoU (place)" is the evaluator's mean; it counts place 49 (no markings) as 0 when any pixel is predicted there and skips it otherwise. "w/o 49" is the mean over the other 6 places, computed from `per_image.csv`, and is comparable across runs.
 
+## Results (test, scored once 2026-12-06)
+`--final`, thr 0.40 (from val), D4 TTA, 184 images, 15 places. Log: `runs/_logs/test_ens_dptl01_upb01.log`.
+
+| Split | thr | IoU (pooled) | P | R | F1 | clDice | FP on hard neg | IoU (place, excl. empty place 51) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| test | 0.40 | 0.8703 | 0.9189 | 0.9428 | 0.9307 | 0.9235 | 0.0133 | 0.8531 |
+
+Below DPT-L seed 1 alone on test (0.8841): the UperNet-B members add false positives (place 11, marking-free place 51). Comparison of the three: "Test" in `docs/04_evaluation.md`.
+
 ## Conclusion / next step
-TTA 0.8493 (thr 0.40), level with the best pair (0.8495) and above the pair seed mean (0.8481). The most robust candidate; costs 4 forward passes x 8 TTA views. Test not scored.
+TTA 0.8493 (thr 0.40), level with the best pair (0.8495) and above the pair seed mean (0.8481). The most robust candidate; costs 4 forward passes x 8 TTA views.

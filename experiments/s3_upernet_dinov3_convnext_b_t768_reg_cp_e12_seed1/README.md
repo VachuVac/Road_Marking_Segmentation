@@ -28,5 +28,14 @@ Best in-train val pooled IoU (thr 0.5, EMA weights): **0.8313** at epoch 10 of 1
 - **Val curve (pooled IoU, thr 0.5):** 2: 0.789, 4: 0.814, 6: 0.822, 8: 0.827, 10: 0.831, 12: 0.831. Same shape as seed 0; best 0.831 at epoch 10, last 0.831.
 - Train loss at the end 0.371; peak VRAM 10.08 GB; about 0.9 h on one A5000.
 
+## Results (test, scored once 2026-12-06)
+`--final`, thr 0.45 (from val), D4 TTA, 184 images, 15 places. Log: `runs/_logs/test_s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed1.log`.
+
+| Split | thr | IoU (pooled) | P | R | F1 | clDice | FP on hard neg | IoU (place, excl. empty place 51) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| test | 0.45 | 0.8446 | 0.8966 | 0.9358 | 0.9158 | 0.9000 | 0.0203 | 0.8175 |
+
+Third of three on test; lowest precision and the most false positives on look-alikes. Comparison of the three: "Test" in `docs/04_evaluation.md`.
+
 ## Conclusion / next step
 Seed 0 and 1 agree within 0.0013. Seed 2 later showed the noise is larger (up to ~0.01). Ensemble member.

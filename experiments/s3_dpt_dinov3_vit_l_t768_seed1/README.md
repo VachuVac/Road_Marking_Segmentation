@@ -28,5 +28,14 @@ Best in-train val pooled IoU (thr 0.5, EMA weights): **0.8431** at epoch 30 of 3
 - **Val curve (pooled IoU, thr 0.5):** 3: 0.739, 6: 0.812, 9: 0.800, 12: 0.829, 15: 0.816, 18: 0.811, 21: 0.836, 24: 0.841, 27: 0.842, 30: 0.843. Rises to 0.836 by epoch 21 and keeps rising to 0.8431 at the last epoch.
 - Train loss at the end 0.094; peak VRAM 13.35 GB; about 7.9 h on one A5000.
 
+## Results (test, scored once 2026-12-06)
+`--final`, thr 0.40 (from val), D4 TTA, 184 images, 15 places. Log: `runs/_logs/test_s3_dpt_dinov3_vit_l_t768_seed1.log`.
+
+| Split | thr | IoU (pooled) | P | R | F1 | clDice | FP on hard neg | IoU (place, excl. empty place 51) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| test | 0.40 | 0.8841 | 0.9435 | 0.9336 | 0.9385 | 0.9517 | 0.0037 | 0.8614 |
+
+Best finalist on test and the recommended model. Comparison of the three: "Test" in `docs/04_evaluation.md`.
+
 ## Conclusion / next step
 Best single model (seed mean 0.8404). Ensemble member.

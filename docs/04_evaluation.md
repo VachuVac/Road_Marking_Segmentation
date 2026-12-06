@@ -188,9 +188,40 @@ and whole-image sliding-window eval (tile 1024, overlap 0.25).
   `batch_09/f423d85b-8NV4-8LY6.jpg` (val, place 28).
 
 ### Finalists
-These are chosen by the owner. The val candidates are the 2-member
-ensemble DPT-L + UperNet-B with TTA (thr 0.40), and DPT-L alone as the best
-single model. The balanced 4-member ensemble (both seeds of both models)
-scores 0.8493, level with the best 2-member pair (0.8495) and above the
-2-member seed mean (0.8481): it does not depend on one lucky seed. No model has been
-copied to `models/` yet, and test is untouched.
+The owner left the choice to the orchestrator (2026-12-06, `docs/decisions.md`).
+Three finalists, each with its val-chosen threshold and D4 TTA:
+the balanced 4-member ensemble `ens_dptl01_upb01` (thr 0.40), DPT-L seed 1
+alone (thr 0.40), and UperNet-B e12 seed 1 alone (thr 0.45). Checkpoints,
+configs, val and test summaries are in `models/<name>/`.
+
+## Test (scored once, 2026-12-06)
+Each finalist was scored on test exactly once, with `--final`, the val
+threshold and TTA. Nothing was tuned after this. Test has 184 images from
+15 places. No test image is on the open label-issue list, so "w/o LI" equals
+the full set.
+
+| Finalist | thr | Val IoU (pooled, TTA) | **Test IoU (pooled)** | Test P | Test R | Test F1 | clDice | FP on hard neg | Place mean (excl. empty place 51) | FP px on empty place 51 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| s3_dpt_dinov3_vit_l_t768_seed1 | 0.40 | 0.8458 | **0.8841** | 0.9435 | 0.9336 | 0.9385 | 0.9517 | 0.0037 | 0.8614 | 0 |
+| ens_dptl01_upb01 | 0.40 | 0.8493 | **0.8703** | 0.9189 | 0.9428 | 0.9307 | 0.9235 | 0.0133 | 0.8531 | 18 193 |
+| s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed1 | 0.45 | 0.8344 | **0.8446** | 0.8966 | 0.9358 | 0.9158 | 0.9000 | 0.0203 | 0.8175 | 51 045 |
+
+- **The order flipped against val.** On val the ensemble led DPT-L by
+  0.0035 (a tie under the ~0.01 seed noise). On test DPT-L alone leads the
+  ensemble by 0.014. DPT-L is above the ensemble in 12 of the 14 test
+  places with markings; the ensemble wins place 44 (5 images, +0.010) and
+  place 84 (2 images, +0.001).
+- **Why:** the UperNet-B members make more false positives on test
+  (P 0.897 vs 0.943, look-alike FP rate 5× DPT-L's, 51k px on the
+  marking-free place 51). Averaging them in dilutes DPT-L's precision more
+  than it adds recall. Most false positives of all three sit in place 11.
+- **Evaluator place mean** is 0.861 for DPT-L but 0.796 / 0.763 for the
+  others, because place 51 has no marking: any predicted pixel gives IoU 0,
+  none gives NaN (dropped). The table shows the mean without place 51.
+- **Against the bar:** a0 was not scored on test (test is for finalists
+  only). On val, a0 has 0.5759 and the finalists 0.834–0.849.
+- **Recommended model:** DPT-L seed 1 (`models/s3_dpt_dinov3_vit_l_t768_seed1/`,
+  thr 0.40, TTA). It was the best single model on val and is the best on
+  test. It is also one model instead of four, so inference is ~4× cheaper.
+  Choosing it after seeing test is a reporting choice, not tuning: no
+  number above changes.
