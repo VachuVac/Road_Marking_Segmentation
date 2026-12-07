@@ -206,6 +206,16 @@ the full set.
 | ens_dptl01_upb01 | 0.40 | 0.8493 | **0.8703** | 0.9189 | 0.9428 | 0.9307 | 0.9235 | 0.0133 | 0.8531 | 18 193 |
 | s3_upernet_dinov3_convnext_b_t768_reg_cp_e12_seed1 | 0.45 | 0.8344 | **0.8446** | 0.8966 | 0.9358 | 0.9158 | 0.9000 | 0.0203 | 0.8175 | 51 045 |
 
+
+**Reference, not a comparison: the previous author's original checkpoint** (`unet.pt`, owner's request
+2026-12-07, `docs/decisions.md`). It was trained on a random by-photo split of the same photos, so our
+test images were probably in its training data, which can only inflate its score. Settings fixed on val
+(`/255` input, 256 px tiles, 1 − p(background), val-best thr 0.75; val 0.6639, his own thr 0.45 gives 0.6449).
+
+| Model | thr | Val IoU (pooled) | **Test IoU (pooled)** | Test P | Test R | Test F1 | clDice | FP on hard neg | FP px on empty images |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prev_author_unet_orig (his `unet.pt`) | 0.75 | 0.6639 | **0.6034** | 0.7676 | 0.7382 | 0.7526 | 0.7054 | 0.0394 | 3 288 898 |
+
 - **The order flipped against val.** On val the ensemble led DPT-L by
   0.0035 (a tie under the ~0.01 seed noise). On test DPT-L alone leads the
   ensemble by 0.014. DPT-L is above the ensemble in 12 of the 14 test

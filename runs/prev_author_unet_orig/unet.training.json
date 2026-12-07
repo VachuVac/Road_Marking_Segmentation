@@ -1,0 +1,15 @@
+{
+  "checkpoint": "C:\\Users\\Pavel Vrtal\\Desktop\\AI_FINAL\\models\\unet.pt",
+  "history_csv": "C:\\Users\\Pavel Vrtal\\Desktop\\AI_FINAL\\models\\unet.training.csv",
+  "best_val_miou_no_background": 0.8013344078676831,
+  "seconds_total": 3604.838,
+  "classes": {
+    "0": "continuous_line",
+    "1": "dashed_line",
+    "2": "entry_exit_lane_separation",
+    "3": "background"
+  },
+  "resumed": true,
+  "time_limit_minutes": 60.0,
+  "note": "Metadata renamed for AI_FINAL. This checkpoint is used as the U-Net VDZ model."
+}

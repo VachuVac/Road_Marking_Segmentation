@@ -18,6 +18,10 @@ Training and evaluation scripts are run from inside `src/`.
 | `metrics.py` | Losses (BCE+Dice, Skeleton Recall), sliding-window inference (+D4 TTA), metrics and summaries |
 | `train.py` | Trains one config. Use `--smoke` for a 2-minute check. Writes `runs/<name>/`. Opt-in `train.wd_exclude_norm_bias` (default false): AdamW applies `train.wd` only to weight matrices/kernels, not to norm weights, biases, layer-scale gammas or ViT pos/cls/register tokens; encoder/decoder LR split unchanged |
 | `evaluate.py` | Whole-image evaluation; threshold sweep on val only; test needs `--final`; `--pred-dir` for nnU-Net |
+| `ensemble.py` | Evaluates the mean probability of several runs (same layout as `evaluate.py`; test needs `--final`) |
+| `predict.py` | Runs a trained model on new, unlabelled images: full resolution, sliding window (model's eval tile/overlap), optional D4 TTA, val threshold. Writes `<stem>_mask.png` (original size, 255 = marking) and `<stem>_overlay.jpg`, without EXIF |
+| `make_samples.py` | Visual examples (photo + prediction coloured correct/false/missed) on val, or `--split test --all` for an already scored model. Writes to git-ignored `outputs/` |
+| `eval_prev_unet.py` | Scores the previous author's original `unet.pt` (4-class SmallUNet) on our split, as a reference only (it was probably trained on our test images) |
 | `to_nnunet.py` | Exports to nnU-Net v2 raw format, keeping our split (server only, ~40 GB) |
 | `preview_aug.py` | Renders augmented tiles with mask outlines for a visual check |
 | `test_metrics.py` | Self-checks for the metrics and inference. Run after any change to `metrics.py` |

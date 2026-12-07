@@ -8,6 +8,25 @@ Newest first. One entry per decision.
 - **Decision:**
 - **Consequences:**
 
+## 2026-12-07: Score the previous author's original U-Net on test (reference only)
+- **Context:** The owner asked to run the previous author's own checkpoint
+  (`unet.pt`, 4-class SmallUNet base 16, epoch 117) on our test set. It
+  was trained on a random by-photo split of the same VDZ photos, so our
+  val and test images were probably in its training data. The copy on the
+  server was found in a deleted app folder in the recycle bin; it is
+  copied to `runs/prev_author_unet_orig/unet.pt` (not committed).
+- **Options considered:** skip it (a0 is the fair version of his method);
+  run it on test once as a marked reference.
+- **Decision:** run it once on test, owner's request. This is an
+  exception to "test only for the final 2–3 models". Settings are fixed
+  on val: input `/255` (ImageNet normalisation gives near-zero output),
+  256 px tiles with 32 px overlap as in his app, marking probability =
+  1 − p(background), threshold from the val sweep. Script
+  `src/eval_prev_unet.py`.
+- **Consequences:** its score is a reference marked "probably trained on
+  test images", never a fair comparison. The bar stays a0. Nothing of
+  ours is tuned on it.
+
 ## 2026-12-06: Finalists for the single test scoring
 - **Context:** The best-model phase is done on val (leaderboard in
   `docs/04_evaluation.md`, "Best-model phase (val)"). The owner left the
