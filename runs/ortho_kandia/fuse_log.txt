@@ -1,0 +1,6 @@
+14:56:20 copied chunk Kandia in 35s
+14:56:20 reference orthomosaic 35766x17107, res 0.010000782687412597
+14:56:20 photos replaced by probability maps; missing 0 (disabled)
+15:05:03 mosaic: built 35766x17107 in 492s, exported in 32s
+15:12:37 average: built 35766x17107 in 423s, exported in 31s
+15:12:38 done

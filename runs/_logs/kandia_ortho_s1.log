@@ -1,0 +1,12 @@
+35766x17107, valid 36.2%, read 19s; tile 1024 overlap 0.25 scale 1.0 tta True thr 0.4
+block 2/15 done, 131s
+block 3/15 done, 263s
+block 4/15 done, 395s
+block 5/15 done, 450s
+block 6/15 done, 582s
+block 7/15 done, 726s
+block 8/15 done, 869s
+block 9/15 done, 1012s
+block 10/15 done, 1071s
+block 11/15 done, 1093s
+{"width": 35766, "height": 17107, "valid_share": 0.36170278736208755, "megapixels_inferred": 649.3, "scale": 1.0, "tta": true, "thr": 0.4, "read_s": 19.0, "inference_s": 1093.3, "write_s": 8.8, "marking_share_of_valid": 0.005532519857270975}

@@ -6,12 +6,16 @@
 Procedure (the same as in evaluation): the whole image at full resolution (model's data.scale, 1.0 for DPT-L),
 ImageNet normalisation, sliding window with the model's eval tile (1024 px) and overlap (0.25, Hann-weighted
 blending), optional D4 TTA (8 views averaged), threshold on the probability (chosen on val). No downscaling.
-Outputs per image:
+Outputs per image (under <out>/<parent folder name>/ when --list is used):
   <stem>_mask.png     original size, 255 = road marking, 0 = background
   <stem>_overlay.jpg  downscaled to --width, road marking filled green and outlined
+  <stem>_prob.png     with --save-prob: probability x 255 (8-bit), original size, raw pixel orientation
+--list FILE takes image paths (one per line) instead of --input; --shard i/n processes every n-th of them.
+Pixels are read in raw sensor orientation (EXIF orientation ignored), so masks align with photogrammetry cameras.
+timing.jsonl in <out> gets one line per image (seconds).
 Images are read and written with OpenCV, so no EXIF (and no GPS) reaches the outputs.
 """
-import argparse, time
+import argparse, json, time
 from pathlib import Path
 
 import cv2
@@ -41,7 +45,10 @@ def overlay(img, mask, width):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="run or models/ folder with best.pt")
-    ap.add_argument("--input", required=True)
+    ap.add_argument("--input", default=None)
+    ap.add_argument("--list", default=None, help="text file with one image path per line")
+    ap.add_argument("--shard", default="0/1", help="i/n: process every n-th image starting at i")
+    ap.add_argument("--save-prob", action="store_true")
     ap.add_argument("--out", required=True)
     ap.add_argument("--thr", type=float, required=True, help="threshold chosen on val")
     ap.add_argument("--tta", action="store_true")
@@ -56,19 +63,34 @@ def main():
     del ck
     ev, scale = cfg["eval"], a.scale or cfg["data"]["scale"]
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    files = sorted(p for p in Path(a.input).iterdir() if p.suffix.lower() in EXT)
+    if a.list:
+        files = [Path(l.strip()) for l in open(a.list, encoding="utf-8") if l.strip()]
+    else:
+        files = sorted(p for p in Path(a.input).iterdir() if p.suffix.lower() in EXT)
+    si, sn = map(int, a.shard.split("/"))
+    files = files[si::sn]
     print(f"{len(files)} images; tile {ev['tile']} overlap {ev['overlap']} scale {scale} tta {a.tta} thr {a.thr}", flush=True)
     for i, p in enumerate(files, 1):
         t0 = time.time()
-        bgr = cv2.imread(str(p), cv2.IMREAD_COLOR)
+        od = out / p.parent.name if a.list else out
+        od.mkdir(parents=True, exist_ok=True)
+        if (od / f"{p.stem}_mask.png").exists():
+            continue  # resume
+        bgr = cv2.imdecode(np.fromfile(str(p), np.uint8), cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
         img = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB); del bgr
         with torch.no_grad():
             prob = predict_image(model, normalize(img), tile=ev["tile"], overlap=ev["overlap"], batch=ev["batch"],
                                  scale=scale, tta=a.tta)
+        t_inf = time.time() - t0
         mask = prob >= a.thr
-        cv2.imwrite(str(out / f"{p.stem}_mask.png"), mask.astype(np.uint8) * 255)
-        cv2.imwrite(str(out / f"{p.stem}_overlay.jpg"), cv2.cvtColor(overlay(img, mask, a.width), cv2.COLOR_RGB2BGR),
+        if a.save_prob:
+            cv2.imwrite(str(od / f"{p.stem}_prob.png"), np.clip(prob * 255 + 0.5, 0, 255).astype(np.uint8))
+        cv2.imwrite(str(od / f"{p.stem}_overlay.jpg"), cv2.cvtColor(overlay(img, mask, a.width), cv2.COLOR_RGB2BGR),
                     [cv2.IMWRITE_JPEG_QUALITY, 90])
+        cv2.imwrite(str(od / f"{p.stem}_mask.png"), mask.astype(np.uint8) * 255)  # last: marks the image done
+        with open(out / "timing.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"image": p.name, "w": img.shape[1], "h": img.shape[0], "inference_s": round(t_inf, 2),
+                                "total_s": round(time.time() - t0, 2)}) + "\n")
         print(f"[{i}/{len(files)}] {p.name} {img.shape[1]}x{img.shape[0]}  marking {mask.mean()*100:.2f}% of px  "
               f"{time.time()-t0:.0f}s", flush=True)
         torch.cuda.empty_cache()

@@ -1,0 +1,38 @@
+photos fused (mosaic) {'source': {'mode': 'L', 'size': [35766, 17107], 'dtype': 'uint8'}, 'fused_coverage_of_valid': 1.0, 'marking_share_of_valid': 0.005175902892570619}
+photos fused (average) {'source': {'mode': 'L', 'size': [35766, 17107], 'dtype': 'uint8'}, 'fused_coverage_of_valid': 1.0, 'marking_share_of_valid': 0.005364965643388232}
+{
+ "direct (ortho)": {
+  "marking_share_of_valid": 0.005532519857270975
+ },
+ "photos fused (mosaic)": {
+  "source": {
+   "mode": "L",
+   "size": [
+    35766,
+    17107
+   ],
+   "dtype": "uint8"
+  },
+  "fused_coverage_of_valid": 1.0,
+  "marking_share_of_valid": 0.005175902892570619,
+  "agreement_iou_with_direct": 0.8885841997846722,
+  "share_of_direct_also_found": 0.9106778243497976,
+  "share_found_also_in_direct": 0.9734230435473423
+ },
+ "photos fused (average)": {
+  "source": {
+   "mode": "L",
+   "size": [
+    35766,
+    17107
+   ],
+   "dtype": "uint8"
+  },
+  "fused_coverage_of_valid": 1.0,
+  "marking_share_of_valid": 0.005364965643388232,
+  "agreement_iou_with_direct": 0.8826364927948042,
+  "share_of_direct_also_found": 0.9234613537538754,
+  "share_found_also_in_direct": 0.9523021425798045
+ }
+}
+crops written (no coordinates)

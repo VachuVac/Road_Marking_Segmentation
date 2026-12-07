@@ -1,0 +1,13 @@
+{
+  "width": 35766,
+  "height": 17107,
+  "valid_share": 0.36170278736208755,
+  "megapixels_inferred": 649.3,
+  "scale": 1.0,
+  "tta": true,
+  "thr": 0.4,
+  "read_s": 19.0,
+  "inference_s": 1093.3,
+  "write_s": 8.8,
+  "marking_share_of_valid": 0.005532519857270975
+}

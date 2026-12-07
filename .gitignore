@@ -27,3 +27,7 @@ external/
 
 # visual samples (photos of accident sites)
 outputs/
+
+# Owner inputs for inference tests (orthophotos, Metashape projects): never committed
+Inputs/
+runs/ortho_kandia/photos.txt
