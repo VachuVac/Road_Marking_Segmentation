@@ -31,3 +31,7 @@ outputs/
 # Owner inputs for inference tests (orthophotos, Metashape projects): never committed
 Inputs/
 runs/ortho_kandia/photos.txt
+
+# seminar work: photo figures and the compiled PDF show accident sites
+docs/seminar/figures/photo_*
+docs/seminar/main.pdf
