@@ -1,12 +1,18 @@
-% Seminar work: pretrained models for road-marking segmentation in drone images of traffic accident sites.
+﻿% Seminar work: pretrained models for road-marking segmentation in drone images of traffic accident sites.
 % Compiles with pdfLaTeX (Overleaf default) or Tectonic. Figures: run make_figures.py first (photo figures are
 % generated from git-ignored outputs/ and are not in git).
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{helvet}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
 \usepackage[english]{babel}
-\usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[a4paper,left=2.5cm,right=2.5cm,top=3.2cm,bottom=2.6cm,headheight=34pt,headsep=18pt]{geometry}
 \usepackage{graphicx}
@@ -19,14 +25,15 @@
 \usepackage{caption}
 \usepackage{float}
 \usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{url}
 \def\UrlBreaks{\do\/\do-\do.\do_}
 
 \definecolor{ctublue}{HTML}{0065BD}
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-\setstretch{1.3}
-\setlength{\parskip}{0.45em}
+\setstretch{1.25}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
 \setlength{\parindent}{0pt}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 
@@ -89,7 +96,7 @@ the compute.
 accidents, orthophoto
 
 \vspace{0.6cm}
-{\setstretch{1.1}\tableofcontents}
+{\setstretch{1.0}\small\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 % ======================================================================================= 1 introduction
@@ -484,15 +491,13 @@ against 0.603 for the previous U-Net. The same model works on a full orthophoto:
 closely with the far more expensive route through the source photos, which helps only where the orthophoto view is
 occluded.
 
-Three next steps follow. First, annotate parts of the orthophoto, so that the direct and photo routes can be scored
-rather than compared. Second, restrict the photo route to the contributing part of each photo, to make it cheap
-enough for routine use where canopy hides markings. Third, connect the masks to the department's vectorisation
-pipeline \cite{vrtal2025}, which is the step that actually saves the expert's time.
+Next steps: annotate parts of the orthophoto so the two routes can be scored, restrict the photo route to the
+contributing part of each photo, and connect the masks to the department's vectorisation pipeline \cite{vrtal2025}.
 
 % ======================================================================================= references
 \newpage
-{\setstretch{1.1}\small
-\begin{thebibliography}{99}\setlength\itemsep{0.25em}
+{\setstretch{1.0}\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength\itemsep{0pt}
 
 \bibitem{liu2019uav} LIU, Xiaofeng; ZOU, Hui; NIU, Wanyu; SONG, Yuqing; HE, Wenzhang. An Approach of Traffic
 Accident Scene Reconstruction Using Unmanned Aerial Vehicle Photogrammetry. In: \emph{Proceedings of the 2019 2nd
