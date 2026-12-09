@@ -376,13 +376,15 @@ Previous U-Net (reference) & 0.603 & 0.768 & 0.738 & 0.753 & 0.705 & 0.039 \\
 The single DPT ViT-L model is the best on test. The ensemble, which led on validation within seed noise, loses
 precision to the false positives of its ConvNeXt members, and it is four times slower, so the single model is the
 recommended one. Figure \ref{fig:test}
-shows a test photo at the median IoU. The evidence markers and the orange spray marks of the police are left out,
-and the errors sit mostly at marking ends and next to a parked vehicle.
+shows a night-time test photo next to the prediction. Lane lines, crossings and hatched areas are found almost
+completely, while the evidence markers and the orange spray marks of the police are left out.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.6\textwidth]{figures/photo_test_median.jpg}
-\caption{Test photo at the median IoU (0.898), DPT ViT-L. Green: correct, red: false positive, blue: missed.}
+\includegraphics[width=0.495\textwidth]{figures/photo_test_example_photo.jpg}\hfill
+\includegraphics[width=0.495\textwidth]{figures/photo_test_example_pred.jpg}
+\caption{Test photo taken at night (left) and the prediction of DPT ViT-L (right, IoU 0.913). Green: correct,
+red: false positive, blue: missed.}
 \label{fig:test}
 \end{figure}
 

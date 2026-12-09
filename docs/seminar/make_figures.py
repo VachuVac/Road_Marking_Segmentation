@@ -32,12 +32,13 @@ ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout(); fig.savefig(F / "phase1.pdf"); plt.close(fig)
 
 # 2. photos (git-ignored): one median test image, ortho crops, agreement overview
-def save(src, dst, width):
-    im = cv2.imread(str(src)); s = width / im.shape[1]
+def save(src, dst, width, top=0):
+    im = cv2.imread(str(src))[top:]; s = width / im.shape[1]
     cv2.imwrite(str(F / dst), cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 t = R / "outputs/test_dpt_vit_l_seed1"
-save(next(t.glob("*GSGQ-9LGC_2_prediction.jpg")), "photo_test_median.jpg", 1800)
+save(next(t.glob("*9TGV-97P5_1_photo.jpg")), "photo_test_example_photo.jpg", 1200, top=66)  # drop the label strip
+save(next(t.glob("*9TGV-97P5_2_prediction.jpg")), "photo_test_example_pred.jpg", 1200, top=66)
 k = R / "outputs/kandia_ortho_vs_photos"
 save(k / "agreement_direct_vs_mosaic.jpg", "photo_ortho_agreement.jpg", 2400)
 for n in ["crop_01", "crop_06", "crop_disagree_01", "crop_disagree_02"]:
