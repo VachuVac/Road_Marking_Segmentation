@@ -177,15 +177,12 @@ web-trained model outperforms their own satellite-trained variant on several ove
 natural photograph than a satellite image. The risk is the ViT patch size of 16 pixels: a 9-pixel marking is
 thinner than one patch, so the decoder must recover sub-patch detail.
 
-\subsubsection*{Promptable and open-vocabulary models}
-SAM \cite{kirillov2023}, SAM 3 \cite{carion2026} and
-SegEarth-OV3 \cite{li2025segearth} segment from points, boxes or text without task-specific training. SAM 3
-takes minutes per image and has no head trained for our class. These models are better suited to pre-annotation than to being the final segmenter.
-
-\subsubsection*{Remote-sensing foundation models}
-These models are pretrained on satellite imagery at decimetre-to-metre resolution and
-often on multispectral bands. That resolution gap of one to two orders of magnitude makes them a poor fit for
-drone photos at about 1 cm per pixel \cite{marsocci2024}.
+\subsubsection*{Families left out}
+Two further families were considered and left out. Promptable models such as SAM \cite{kirillov2023}, SAM 3
+\cite{carion2026} and SegEarth-OV3 \cite{li2025segearth} segment from points, boxes or text without task-specific
+training, but they are slow and have no head trained for road markings, so they suit pre-annotation better than
+final segmentation. Remote-sensing foundation models are pretrained on satellite imagery at decimetre-to-metre
+resolution, one to two orders of magnitude coarser than drone photos at about 1 cm per pixel \cite{marsocci2024}.
 
 \subsection{Decoders}
 The decoder turns encoder features back into a full-resolution mask. U-Net \cite{ronneberger2015} and its nested
