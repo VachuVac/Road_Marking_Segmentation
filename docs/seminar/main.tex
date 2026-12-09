@@ -118,9 +118,9 @@ Four properties of the data decide which models are plausible.
 \item Thin, long structures at high resolution. The photos are 1\,920 to 8\,192 pixels wide (most
 5\,280$\times$3\,956). Measured on the annotations, a marking is 28 pixels wide at the median and 8.8 pixels at the
 5th percentile, but it can run across the whole image. A model has to keep fine spatial detail and still see
-enough context to tell a lane line from a kerb.
+enough context to tell a lane line from a curb.
 \item Look-alikes. Accident sites are full of white or bright objects that are not markings: police spray
-paint, numbered evidence markers, kerbs, light reflections. A good model must ignore them.
+paint, numbered evidence markers, curbs, light reflections. A good model must ignore them.
 \item A small dataset. About 1\,200 photos is small for semantic segmentation, which favours transfer from
 large-scale pretraining over training from scratch.
 \item Generalisation to new places. The model will be used on accident sites it has never seen. The
@@ -236,7 +236,7 @@ The data are 1\,227 drone photos of traffic accident sites, annotated in the thr
 \cite{vachuska2026}. That work's set of 1\,067 images grew by 160 new ones. Every road marking is a polygon of the
 class \emph{road marking}: 12\,745 instances in 1\,016 images. The other 211 photos have no markings and are kept
 as a test of false positives. Three look-alike classes from the same annotations are used as \emph{hard negatives}:
-police spray marks (3\,132 instances), evidence markers (777) and kerbs. The red surface inside painted pictograms is
+police spray marks (3\,132 instances), evidence markers (777) and curbs. The red surface inside painted pictograms is
 marked \emph{ignore} and excluded from the loss and the metrics.
 
 The split groups photos into \emph{places}: photos taken within 300 m of each other, using the EXIF position. All
