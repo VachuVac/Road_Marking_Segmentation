@@ -21,6 +21,8 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
+\usepackage{titlesec}
+\newcommand{\sectionbreak}{\clearpage}
 \usepackage{setspace}
 \usepackage{caption}
 \usepackage{float}
@@ -120,7 +122,7 @@ orthophoto it gives almost the same result as running it on the 519 source photo
 compute.
 
 % ======================================================================================= 2 research
-\section{Research: which pretrained models to start from}\label{sec:research}
+\section{Research}\label{sec:research}
 
 \subsection{What the task demands}
 Four properties of the data decide which models are plausible.
@@ -294,7 +296,7 @@ Figure \ref{fig:phase1} shows the validation IoU.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/phase1.pdf}
+\includegraphics[width=0.8\textwidth]{figures/phase1.pdf}
 \caption{Phase 1: validation IoU of the shortlisted models under one shared recipe (182 images, 7 places).}
 \label{fig:phase1}
 \end{figure}
@@ -371,15 +373,14 @@ and the errors sit mostly at marking ends and next to a parked vehicle.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/photo_test_median.jpg}
+\includegraphics[width=0.6\textwidth]{figures/photo_test_median.jpg}
 \caption{Test photo at the median IoU (0.898), DPT ViT-L. Green: correct, red: false positive, blue: missed.}
 \label{fig:test}
 \end{figure}
 
-All finalists scored higher on test than on validation. This is not leakage: test was untouched until the end, and
-the validation set has only seven places, one of which has no markings at all. With so few places, the score
-depends heavily on how hard those particular places happen to be, and IoU varies widely from place to place. The test set, with fifteen
-places, is the more representative of the two.
+All finalists scored higher on test than on validation. Test was untouched until the end; the validation set has only
+seven places, so its score depends on how hard those few places are. The test set, with fifteen places, is the more
+representative of the two.
 
 \subsection{Application to a full orthophoto}
 In practice, scene plans are drawn on an orthophoto rather than on single photos. The model was therefore applied
@@ -420,23 +421,20 @@ They differ in two places. Under tree canopy, the photo route recovers more of t
 saw it from the side, between the branches (Figure \ref{fig:ortho}, bottom). At the far edge of the flight, where
 few photos overlap at oblique angles, the average route doubles the line, because small errors in the elevation
 model project the line from each photo a few centimetres apart. The mosaic route takes each pixel from one photo
-and avoids this. The model also handled the coarser scale of the orthophoto, where a line is about 12 pixels wide
-against a median of 28 in the training photos.
+and avoids this.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figures/photo_crop_01.jpg}\\[0.15cm]
-\includegraphics[width=\textwidth]{figures/photo_crop_disagree_02.jpg}
+\includegraphics[width=0.82\textwidth]{figures/photo_crop_01.jpg}\\[0.15cm]
+\includegraphics[width=0.82\textwidth]{figures/photo_crop_disagree_02.jpg}
 \caption{Orthophoto crops of 15$\times$15 m: orthophoto, direct route, photo route with mosaic blending. Top: open
 road, where the routes agree. Bottom: under tree canopy, where the photo route finds more of the line.}
 \label{fig:ortho}
 \end{figure}
 
-The photo route costs about sixteen times more compute, simply because the overlapping photos contain sixteen
-times more pixels than the orthophoto blocks. Metashape's seamlines show where this goes: 510 of the 519 photos contribute
-to the orthophoto, but each supplies a median of only 20 m$^2$, about 1\,\% of its footprint. Processing only the
-contributing part of each photo, plus a margin for context, would bring the photo route close to the direct one in
-cost while keeping its advantage where the view is occluded.
+The photo route costs sixteen times more compute because the overlapping photos hold sixteen times more pixels.
+Each photo supplies only about 1\,\% of its footprint to the orthophoto, so processing just those parts would make
+the photo route nearly as cheap as the direct one.
 
 % ======================================================================================= 4 discussion
 \section{Discussion}\label{sec:discussion}
@@ -486,7 +484,7 @@ contributing part of each photo, and connect the masks to the department's vecto
 
 % ======================================================================================= references
 \newpage
-{\setstretch{1.0}\footnotesize\setlength{\parskip}{0pt}
+{\setstretch{0.97}\footnotesize\setlength{\parskip}{0pt}
 \begin{thebibliography}{99}\setlength\itemsep{0pt}
 
 \bibitem{liu2019uav} LIU, Xiaofeng; ZOU, Hui; NIU, Wanyu; SONG, Yuqing; HE, Wenzhang. An Approach of Traffic
