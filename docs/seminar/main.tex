@@ -123,6 +123,11 @@ compute.
 
 % ======================================================================================= 2 research
 \section{Research}\label{sec:research}
+This section answers the research question from the literature: which pretrained models are worth starting from
+when segmenting road markings in drone photos of accident sites. It first describes what the data demand of a
+model, then explains why pretrained weights matter, surveys the main families of pretrained encoders and the
+decoders that go with them, summarises how such models are usually fine-tuned, and ends with a shortlist of
+candidates for the practical part.
 
 \subsection{What the task demands}
 Four properties of the data decide which models are plausible.
@@ -237,6 +242,10 @@ DINOv3 ViT-B/16, ViT-L/16 & self-supervised, 1.7\,B images & strongest dense fea
 
 % ======================================================================================= 3 practical
 \section{Practical part}\label{sec:practical}
+This section tests the shortlist on real accident data. It describes the annotated photos and the location-based
+split, the common training and evaluation protocol, a comparison of the pretrained encoders under one recipe, the
+tuning of the best candidates, and their single score on the test set. Finally, the best model is applied to a
+full orthophoto of a road section.
 
 \subsection{Data}
 The data are 1\,227 drone photos of traffic accident sites, annotated in the three-level scheme of
@@ -364,10 +373,9 @@ Previous U-Net (reference) & 0.603 & 0.768 & 0.738 & 0.753 & 0.705 & 0.039 \\
 \end{tabularx}
 \end{table}
 
-The single DPT ViT-L model is the best on test, ahead of the ensemble that led on validation by a margin within
-seed noise. The ConvNeXt members of the ensemble produce more false positives on test, most of them at one place, and
-some on a test place with no markings at all. Averaging them in costs more precision than it gains
-recall. The single model is also four times cheaper to run, so it is the recommended one. Figure \ref{fig:test}
+The single DPT ViT-L model is the best on test. The ensemble, which led on validation within seed noise, loses
+precision to the false positives of its ConvNeXt members, and it is four times slower, so the single model is the
+recommended one. Figure \ref{fig:test}
 shows a test photo at the median IoU. The evidence markers and the orange spray marks of the police are left out,
 and the errors sit mostly at marking ends and next to a parked vehicle.
 
@@ -425,16 +433,13 @@ and avoids this.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\textwidth]{figures/photo_crop_01.jpg}\\[0.15cm]
-\includegraphics[width=0.82\textwidth]{figures/photo_crop_disagree_02.jpg}
+\includegraphics[width=0.66\textwidth]{figures/photo_crop_01.jpg}\\[0.15cm]
+\includegraphics[width=0.66\textwidth]{figures/photo_crop_disagree_02.jpg}
 \caption{Orthophoto crops of 15$\times$15 m: orthophoto, direct route, photo route with mosaic blending. Top: open
 road, where the routes agree. Bottom: under tree canopy, where the photo route finds more of the line.}
 \label{fig:ortho}
 \end{figure}
 
-The photo route costs sixteen times more compute because the overlapping photos hold sixteen times more pixels.
-Each photo supplies only about 1\,\% of its footprint to the orthophoto, so processing just those parts would make
-the photo route nearly as cheap as the direct one.
 
 % ======================================================================================= 4 discussion
 \section{Discussion}\label{sec:discussion}
