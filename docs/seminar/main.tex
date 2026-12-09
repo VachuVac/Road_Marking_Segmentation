@@ -142,7 +142,7 @@ scratch is in fact a very strong in-domain baseline: the self-configuring nnU-Ne
 ImageNet-pretrained HRNet on road and retinal-vessel benchmarks \cite{kirchhoff2024}. The weakness of such models
 shows when the domain changes. A 34-thousand-parameter U-Net that matches the state of the art on one retinal
 dataset falls from about 82 to 38 Dice on another \cite{galdran2022}. Pretrained encoders are the most consistent remedy in the evidence, though not a
-guaranteed one: a large benchmark of geospatial foundation models found that they ``do not consistently
+guaranteed one. A large benchmark of geospatial foundation models found that they ``do not consistently
 outperform'' a supervised U-Net \cite{marsocci2024}. The working hypothesis of this work is therefore that the
 choice of pretrained encoder matters more than the choice of decoder, and that the pretraining should be broad
 rather than domain-specific.
