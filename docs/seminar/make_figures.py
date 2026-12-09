@@ -12,7 +12,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
 BLUE = "#0065BD"
 
 # 1. phase-1 encoder comparison (val pooled IoU, val-chosen threshold)
-p1 = [("SmallUNet, scratch (previous)", 0.5759, "s"), ("nnU-Net 2D, scratch", 0.5822, "s"),
+p1 = [("Small U-Net, scratch", 0.5759, "s"), ("nnU-Net 2D, scratch", 0.5822, "s"),
       ("U-Net ConvNeXt-B (DINOv3)", 0.7239, "d"), ("U-Net ConvNeXt-T (DINOv3)", 0.7299, "d"),
       ("LinkNet ResNet34", 0.7491, "i"), ("UPerNet ConvNeXt-B (DINOv3)", 0.7521, "d"),
       ("U-Net ResNet34", 0.7566, "i"), ("DeepLabV3+ ResNet50", 0.7675, "i"),
