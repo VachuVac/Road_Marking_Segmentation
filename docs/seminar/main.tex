@@ -108,7 +108,7 @@ compute.
 \section{Research}\label{sec:research}
 This section answers the research question from the literature: which pretrained models are worth starting from
 when segmenting road markings in drone photos of accident sites. It first describes what the data demand of a
-model, then explains why pretrained weights matter, surveys the main families of pretrained encoders and the
+model, then explains why pretrained weights matter, surveys the main types of pretrained encoders and the
 decoders that go with them, summarises how such models are usually fine-tuned, and ends with a shortlist of
 candidates for the practical part.
 
@@ -147,7 +147,7 @@ outperform'' a supervised U-Net \cite{marsocci2024}. The working hypothesis of t
 choice of pretrained encoder matters more than the choice of decoder, and that the pretraining should be broad
 rather than domain-specific.
 
-\subsection{Families of pretrained encoders}
+\subsection{Types of pretrained encoders}
 \subsubsection*{Supervised ImageNet CNNs}
 ResNet \cite{he2016}, EfficientNet \cite{tan2019} and ConvNeXt
 \cite{liu2022convnext} are the default encoders of applied segmentation. Their record on comparable problems is
@@ -177,8 +177,8 @@ web-trained model outperforms their own satellite-trained variant on several ove
 natural photograph than a satellite image. The risk is the ViT patch size of 16 pixels: a 9-pixel marking is
 thinner than one patch, so the decoder must recover sub-patch detail.
 
-\subsubsection*{Families left out}
-Two further families were considered and left out. Promptable models such as SAM \cite{kirillov2023}, SAM 3
+\subsubsection*{Models left out}
+Two further groups of models were considered and left out. Promptable models such as SAM \cite{kirillov2023}, SAM 3
 \cite{carion2026} and SegEarth-OV3 \cite{li2025segearth} segment from points, boxes or text without task-specific
 training, but they are slow and have no head trained for road markings, so they suit pre-annotation better than
 final segmentation. Remote-sensing foundation models are pretrained on satellite imagery at decimetre-to-metre
@@ -436,7 +436,7 @@ research, and nothing in the results argues for revisiting that.
 A pretrained model is only as good as its fine-tuning. The DINOv3 ConvNeXt
 encoders looked weak with a generic learning rate and became competitive with a three times lower one. The shared
 first-phase recipe was fair, but it was not equally good for every encoder. Comparisons of pretrained models should
-therefore include at least a small learning-rate sweep per encoder family.
+therefore include at least a small learning-rate sweep per encoder type.
 
 \subsubsection*{Limitations}
 \begin{itemize}\setlength\itemsep{0.1em}
