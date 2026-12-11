@@ -388,22 +388,29 @@ that see it.
 
 \begin{table}[H]
 \centering\small\setstretch{1.05}
-\caption{Orthophoto test: compute time on one RTX A5000 and agreement with the direct route.}\label{tab:ortho}
+\caption{Orthophoto test. Upper part: compute cost on one RTX A5000. Lower part: how the predicted markings of
+the photo routes compare with those of the direct route, which serves as the reference.}\label{tab:ortho}
 \begin{tabularx}{\textwidth}{@{}Lrrr@{}}
 \toprule
- & Direct & Photos + mosaic & Photos + average \\
+ & Direct route & Photo route, mosaic & Photo route, average \\
 \midrule
-Pixels processed & 650\,MP & 10\,360\,MP & 10\,360\,MP \\
-Inference (with TTA) & 18 min & 5.1 h & 5.1 h \\
-Metashape (build + export) & n/a & 9 min & 8 min \\
-Marking share of the valid area & 0.55\,\% & 0.52\,\% & 0.54\,\% \\
-Agreement with direct (IoU) & n/a & 0.889 & 0.883 \\
+\multicolumn{4}{@{}l}{\emph{Compute cost}} \\
+Image pixels run through the model & 650 million & 10\,360 million & 10\,360 million \\
+Model inference time, with TTA & 18 min & 5.1 h & 5.1 h \\
+Building the result in Metashape & none & 9 min & 8 min \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Predicted markings}} \\
+Orthophoto area predicted as marking & 0.55\,\% & 0.52\,\% & 0.54\,\% \\
+Its marking pixels also found directly & reference & 97\,\% & 95\,\% \\
+Direct marking pixels it also finds & reference & 91\,\% & 92\,\% \\
+IoU with the direct route & reference & 0.889 & 0.883 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The two routes agree closely (Table \ref{tab:ortho}): 97\,\% of the marking pixels of the mosaic route are also
-found directly. On open, sunlit road the three results are practically identical (Figure \ref{fig:ortho}, top).
+Table \ref{tab:ortho} shows that the two routes agree closely. Of the marking pixels found by the mosaic route,
+97\,\% are also found by the direct route, and the mosaic route finds 91\,\% of the direct ones. IoU combines both
+directions into one number, 0.889. On open, sunlit road the three results are practically identical (Figure \ref{fig:ortho}, top).
 They differ in two places. Under tree canopy, the photo route recovers more of the edge line, because some photos
 saw it from the side, between the branches (Figure \ref{fig:ortho}, bottom). At the far edge of the flight, where
 few photos overlap at oblique angles, the average route doubles the line, because small errors in the elevation
