@@ -130,8 +130,8 @@ starts from zero.
 
 The literature on aerial road markings supports this. In a comparison of twelve models on aerial lane markings,
 U-Net came ninth of eleven with 44.6 mIoU, while SegFormer reached 76.1 \cite{liu2024lane}. On the SkyScapes
-dataset, a U-Net reached only 9.0 mIoU on twelve lane-marking classes \cite{azimi2019skyscapes}. These papers give
-mIoU in percent, so 44.6 equals 0.446 on the 0 to 1 scale used in this work. In both studies, however, U-Net was
+dataset, a U-Net reached only 8.97 mIoU on twelve lane-marking classes \cite{azimi2019skyscapes}. These papers give
+mIoU in percent, so 44.6 equals 0.446 and 8.97 equals 0.0897 on the 0 to 1 scale used in this work. In both studies, however, U-Net was
 the only model without pretraining, so the gap says more about pretraining than about U-Net itself. A well tuned
 U-Net trained from scratch, such as nnU-Net \cite{isensee2021}, can match pretrained models on data similar to its
 training data \cite{kirchhoff2024}. It struggles on data that look different. A small U-Net that is state of the
@@ -400,6 +400,9 @@ road, where the routes agree. Bottom: under trees, where the photo route finds m
 
 % ======================================================================================= 4 discussion
 \section{Discussion}\label{sec:discussion}
+This section compares the results with the expectations of the research part, explains what else influenced
+them, lists the limitations of the work and describes how the masks are used further.
+
 \subsubsection*{The research question}
 The experiments confirm the research part. The pretrained encoder decides the result, not the decoder. Every
 pretrained model clearly beat both models trained from scratch, while different decoders on the same encoder
@@ -439,8 +442,6 @@ from scratch by 0.15 to 0.23 IoU, and the best one, a DINOv3 ViT-L/16 encoder wi
 on the test set. The same model also works directly on a full orthophoto, with almost the same result as the much
 more expensive route through the source photos.
 
-Next steps: annotate parts of the orthophoto so the two routes can be scored, and use only the part of each photo
-that actually ends up in the orthophoto.
 
 % ======================================================================================= references
 \newpage
