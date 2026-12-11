@@ -124,7 +124,7 @@ paint, numbered evidence markers, curbs, light reflections. A good model must ig
 \item A small dataset. About 1\,200 photos is small for semantic segmentation, which favours transfer from
 large-scale pretraining over training from scratch.
 \item Generalisation to new places. The model will be used on accident sites it has never seen. The
-evaluation must split by location and not by photo; random splits of spatially structured data are known to give
+evaluation must split by location and not by photo, because random splits of spatially structured data are known to give
 optimistic estimates \cite{roberts2017}.
 \end{itemize}
 
@@ -194,7 +194,7 @@ number of high-resolution skips matters more than the decoder's elegance \cite{a
 \subsection{Fine-tuning practice}
 A pretrained encoder is usually trained with a smaller learning rate than the freshly initialised decoder, so that
 it adapts without forgetting. Published full fine-tunes of DINOv2-class ViTs use encoder rates of about
-$3\cdot10^{-6}$ to $10^{-5}$ with a decoder ten times faster; Depth Anything, for example, trains its DINOv2 encoder
+$3\cdot10^{-6}$ to $10^{-5}$ with a decoder ten times faster. Depth Anything, for example, trains its DINOv2 encoder
 at $5\cdot10^{-6}$ \cite{yang2024depthanything}. AdamW \cite{loshchilov2019} with warm-up and a cosine schedule
 is the common optimiser. All candidates above are available through two open libraries, segmentation\_models\_pytorch
 \cite{smp} for decoders and timm \cite{timm} for encoders, which makes it possible to compare them under one
@@ -261,9 +261,9 @@ Training samples random square tiles from the training photos at native resoluti
 comparison phase, 768 in the tuning phase. Half of the tiles are centred on a marking and a fifth on a hard
 negative. The rest are random. Augmentation is applied on the fly with Albumentations \cite{buslaev2020}:
 \begin{itemize}\setlength\itemsep{0.1em}
-\item all eight 90° rotations and flips, since a nadir photo has no canonical ``up'';
-\item a mild affine transform (rotation $\pm$45°, scale 0.8 to 1.25, applied to 30\,\% of tiles);
-\item brightness, contrast, gamma and colour-temperature jitter;
+\item all eight 90° rotations and flips, since a nadir photo has no canonical ``up'',
+\item a mild affine transform (rotation $\pm$45°, scale 0.8 to 1.25, applied to 30\,\% of tiles),
+\item brightness, contrast, gamma and colour-temperature jitter,
 \item one of downscaling, blur or JPEG compression (25\,\% of tiles), and light noise.
 \end{itemize}
 The tuning phase added copy-paste of markings and look-alikes between tiles \cite{ghiasi2021} for the CNN models.
@@ -365,7 +365,7 @@ red: false positive, blue: missed.}
 \label{fig:test}
 \end{figure}
 
-All finalists scored higher on test than on validation. Test was untouched until the end; the validation set has only
+All finalists scored higher on test than on validation. Test was untouched until the end. The validation set has only
 seven places, so its score depends on how hard those few places are. The test set, with fifteen places, is the more
 representative of the two.
 
@@ -443,7 +443,7 @@ therefore include at least a small learning-rate sweep per encoder type.
 \item The labels come from one annotation effort, so annotation style is learned along with the markings.
 Markings under canopy were annotated inconsistently and remain the main error source.
 \item Validation has only seven places. Model choices within about 0.01 IoU rest on seed means, not single runs.
-\item The orthophoto comparison has no ground truth yet; it measures agreement, not accuracy.
+\item The orthophoto comparison has no ground truth yet, so it measures agreement, not accuracy.
 \item The licences differ. The DINOv3 licence allows commercial use under conditions, while the SegFormer weights
 do not. This matters if the model is to leave the academic setting.
 \end{itemize}
@@ -481,48 +481,48 @@ Supervisor: Ing. Zdeněk Svatý, Ph.D.
 \bibitem{roberts2017} ROBERTS, David R. et al. Cross-validation strategies for data with temporal, spatial,
 hierarchical, or phylogenetic structure. \emph{Ecography}. 2017, vol. 40, no. 8, pp. 913-929. Available from DOI:
 10.1111/ecog.02881.
-\bibitem{yosinski2014} YOSINSKI, Jason; CLUNE, Jeff; BENGIO, Yoshua; LIPSON, Hod. How transferable are features in
+\bibitem{yosinski2014} YOSINSKI, Jason, CLUNE, Jeff, BENGIO, Yoshua, LIPSON, Hod. How transferable are features in
 deep neural networks? In: \emph{Advances in Neural Information Processing Systems 27 (NIPS 2014)}. 2014,
 pp. 3320-3328. Available from arXiv: 1411.1792.
-\bibitem{deng2009} DENG, Jia; DONG, Wei; SOCHER, Richard; LI, Li-Jia; LI, Kai; FEI-FEI, Li. ImageNet: A
+\bibitem{deng2009} DENG, Jia, DONG, Wei, SOCHER, Richard, LI, Li-Jia, LI, Kai, FEI-FEI, Li. ImageNet: A
 large-scale hierarchical image database. In: \emph{2009 IEEE Conference on Computer Vision and Pattern Recognition}.
 IEEE, 2009, pp. 248-255. Available from DOI: 10.1109/CVPR.2009.5206848.
-\bibitem{liu2024lane} LIU, Willow; QIAO, Shuxin; GAO, Kyle; HE, Hongjie; CHAPMAN, Michael A.; XU, Linlin; LI,
+\bibitem{liu2024lane} LIU, Willow, QIAO, Shuxin, GAO, Kyle, HE, Hongjie, CHAPMAN, Michael A., XU, Linlin, LI,
 Jonathan. \emph{Advancements in Road Lane Mapping: Comparative Fine-Tuning Analysis of Deep Learning-based Semantic
 Segmentation Methods Using Aerial Imagery}. Preprint. arXiv, 2024. Available from arXiv: 2410.05717.
-\bibitem{azimi2019skyscapes} AZIMI, Seyed Majid; HENRY, Corentin; SOMMER, Lars; SCHUMANN, Arne; VIG, Eleonora.
+\bibitem{azimi2019skyscapes} AZIMI, Seyed Majid, HENRY, Corentin, SOMMER, Lars, SCHUMANN, Arne, VIG, Eleonora.
 SkyScapes: Fine-Grained Semantic Understanding of Aerial Scenes. In: \emph{2019 IEEE/CVF International Conference on
 Computer Vision (ICCV)}. IEEE, 2019, pp. 7393-7403. Available from DOI: 10.1109/ICCV.2019.00749.
-\bibitem{isensee2021} ISENSEE, Fabian; JAEGER, Paul F.; KOHL, Simon A.\,A.; PETERSEN, Jens; MAIER-HEIN, Klaus H.
+\bibitem{isensee2021} ISENSEE, Fabian, JAEGER, Paul F., KOHL, Simon A.\,A., PETERSEN, Jens, MAIER-HEIN, Klaus H.
 nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. \emph{Nature Methods}.
 2021, vol. 18, no. 2, pp. 203-211. Available from DOI: 10.1038/s41592-020-01008-z.
 \bibitem{kirchhoff2024} KIRCHHOFF, Yannick et al. Skeleton Recall Loss for Connectivity Conserving and Resource
 Efficient Segmentation of Thin Tubular Structures. In: \emph{Computer Vision: ECCV 2024}. Springer, 2024. Available
 from arXiv: 2404.03010.
-\bibitem{galdran2022} GALDRAN, Adrian; ANJOS, André; DOLZ, José; CHAKOR, Hadi; LOMBAERT, Hervé; BEN AYED, Ismail.
+\bibitem{galdran2022} GALDRAN, Adrian, ANJOS, André, DOLZ, José, CHAKOR, Hadi, LOMBAERT, Hervé, BEN AYED, Ismail.
 State-of-the-art retinal vessel segmentation with minimalistic models. \emph{Scientific Reports}. 2022, vol. 12,
 art. 6174. Available from DOI: 10.1038/s41598-022-09675-y.
 \bibitem{marsocci2024} MARSOCCI, Valerio et al. \emph{PANGAEA: A Global and Inclusive Benchmark for Geospatial
 Foundation Models}. Preprint. arXiv, 2024. Available from arXiv: 2412.04204.
-\bibitem{he2016} HE, Kaiming; ZHANG, Xiangyu; REN, Shaoqing; SUN, Jian. Deep Residual Learning for Image
+\bibitem{he2016} HE, Kaiming, ZHANG, Xiangyu, REN, Shaoqing, SUN, Jian. Deep Residual Learning for Image
 Recognition. In: \emph{2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2016,
 pp. 770-778. Available from DOI: 10.1109/CVPR.2016.90.
-\bibitem{tan2019} TAN, Mingxing; LE, Quoc V. EfficientNet: Rethinking Model Scaling for Convolutional Neural
+\bibitem{tan2019} TAN, Mingxing, LE, Quoc V. EfficientNet: Rethinking Model Scaling for Convolutional Neural
 Networks. In: \emph{Proceedings of the 36th International Conference on Machine Learning}. PMLR, 2019, vol. 97,
 pp. 6105-6114.
-\bibitem{liu2022convnext} LIU, Zhuang; MAO, Hanzi; WU, Chao-Yuan; FEICHTENHOFER, Christoph; DARRELL, Trevor; XIE,
+\bibitem{liu2022convnext} LIU, Zhuang, MAO, Hanzi, WU, Chao-Yuan, FEICHTENHOFER, Christoph, DARRELL, Trevor, XIE,
 Saining. A ConvNet for the 2020s. In: \emph{2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition
 (CVPR)}. IEEE, 2022, pp. 11976-11986.
-\bibitem{zhou2018dlinknet} ZHOU, Lichen; ZHANG, Chuang; WU, Ming. D-LinkNet: LinkNet with Pretrained Encoder and
+\bibitem{zhou2018dlinknet} ZHOU, Lichen, ZHANG, Chuang, WU, Ming. D-LinkNet: LinkNet with Pretrained Encoder and
 Dilated Convolution for High Resolution Satellite Imagery Road Extraction. In: \emph{2018 IEEE/CVF Conference on
 Computer Vision and Pattern Recognition Workshops (CVPRW)}. IEEE, 2018, pp. 182-186.
-\bibitem{chaurasia2017} CHAURASIA, Abhishek; CULURCIELLO, Eugenio. LinkNet: Exploiting encoder representations for
+\bibitem{chaurasia2017} CHAURASIA, Abhishek, CULURCIELLO, Eugenio. LinkNet: Exploiting encoder representations for
 efficient semantic segmentation. In: \emph{2017 IEEE Visual Communications and Image Processing (VCIP)}. IEEE,
 2017. Available from DOI: 10.1109/VCIP.2017.8305148.
 \bibitem{wang2021hrnet} WANG, Jingdong et al. Deep High-Resolution Representation Learning for Visual Recognition.
 \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}. 2021, vol. 43, no. 10, pp. 3349-3364.
 Available from DOI: 10.1109/TPAMI.2020.2983686.
-\bibitem{xie2021} XIE, Enze; WANG, Wenhai; YU, Zhiding; ANANDKUMAR, Anima; ALVAREZ, Jose M.; LUO, Ping. SegFormer:
+\bibitem{xie2021} XIE, Enze, WANG, Wenhai, YU, Zhiding, ANANDKUMAR, Anima, ALVAREZ, Jose M., LUO, Ping. SegFormer:
 Simple and Efficient Design for Semantic Segmentation with Transformers. In: \emph{Advances in Neural Information
 Processing Systems}. 2021, vol. 34, pp. 12077-12090.
 \bibitem{oquab2024} OQUAB, Maxime et al. DINOv2: Learning Robust Visual Features without Supervision.
@@ -536,38 +536,38 @@ from arXiv: 2010.11929.
 on Computer Vision (ICCV)}. IEEE, 2023, pp. 4015-4026.
 \bibitem{carion2026} CARION, Nicolas et al. SAM 3: Segment Anything with Concepts. In: \emph{International
 Conference on Learning Representations (ICLR 2026)}. 2026. Available from arXiv: 2511.16719.
-\bibitem{li2025segearth} LI, Kaiyu; ZHANG, S.; WANG, Y.; DENG, Y.; WANG, Z.; MENG, Deyu; CAO, Xiangyong.
+\bibitem{li2025segearth} LI, Kaiyu, ZHANG, S., WANG, Y., DENG, Y., WANG, Z., MENG, Deyu, CAO, Xiangyong.
 \emph{SegEarth-OV3: Exploring SAM 3 for Open-Vocabulary Semantic Segmentation in Remote Sensing Images}. Preprint.
 arXiv, 2025. Available from DOI: 10.48550/arXiv.2512.08730.
-\bibitem{ronneberger2015} RONNEBERGER, Olaf; FISCHER, Philipp; BROX, Thomas. U-Net: Convolutional Networks for
+\bibitem{ronneberger2015} RONNEBERGER, Olaf, FISCHER, Philipp, BROX, Thomas. U-Net: Convolutional Networks for
 Biomedical Image Segmentation. In: \emph{Medical Image Computing and Computer-Assisted Intervention: MICCAI
 2015}. Springer, 2015, pp. 234-241. Available from DOI: 10.1007/978-3-319-24574-4\_28.
-\bibitem{zhou2018unetpp} ZHOU, Zongwei; RAHMAN SIDDIQUEE, Md Mahfuzur; TAJBAKHSH, Nima; LIANG, Jianming. UNet++:
+\bibitem{zhou2018unetpp} ZHOU, Zongwei, RAHMAN SIDDIQUEE, Md Mahfuzur, TAJBAKHSH, Nima, LIANG, Jianming. UNet++:
 A Nested U-Net Architecture for Medical Image Segmentation. In: \emph{Deep Learning in Medical Image Analysis and
 Multimodal Learning for Clinical Decision Support}. Springer, 2018, pp. 3-11. Available from DOI:
 10.1007/978-3-030-00889-5\_1.
-\bibitem{chen2018deeplab} CHEN, Liang-Chieh; ZHU, Yukun; PAPANDREOU, George; SCHROFF, Florian; ADAM, Hartwig.
+\bibitem{chen2018deeplab} CHEN, Liang-Chieh, ZHU, Yukun, PAPANDREOU, George, SCHROFF, Florian, ADAM, Hartwig.
 Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation. In: \emph{Computer Vision:
 ECCV 2018}. Springer, 2018, pp. 833-851. Available from DOI: 10.1007/978-3-030-01234-2\_49.
-\bibitem{xiao2018upernet} XIAO, Tete; LIU, Yingcheng; ZHOU, Bolei; JIANG, Yuning; SUN, Jian. Unified Perceptual
+\bibitem{xiao2018upernet} XIAO, Tete, LIU, Yingcheng, ZHOU, Bolei, JIANG, Yuning, SUN, Jian. Unified Perceptual
 Parsing for Scene Understanding. In: \emph{Computer Vision: ECCV 2018}. Springer, 2018. Available from arXiv:
 1807.10221.
-\bibitem{ranftl2021} RANFTL, René; BOCHKOVSKIY, Alexey; KOLTUN, Vladlen. Vision Transformers for Dense Prediction.
+\bibitem{ranftl2021} RANFTL, René, BOCHKOVSKIY, Alexey, KOLTUN, Vladlen. Vision Transformers for Dense Prediction.
 In: \emph{2021 IEEE/CVF International Conference on Computer Vision (ICCV)}. IEEE, 2021, pp. 12179-12188.
-\bibitem{yang2024depthanything} YANG, Lihe; KANG, Bingyi; HUANG, Zilong; XU, Xiaogang; FENG, Jiashi; ZHAO,
+\bibitem{yang2024depthanything} YANG, Lihe, KANG, Bingyi, HUANG, Zilong, XU, Xiaogang, FENG, Jiashi, ZHAO,
 Hengshuang. Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data. In: \emph{2024 IEEE/CVF Conference
 on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2024, pp. 10371-10381.
-\bibitem{loshchilov2019} LOSHCHILOV, Ilya; HUTTER, Frank. Decoupled Weight Decay Regularization. In:
+\bibitem{loshchilov2019} LOSHCHILOV, Ilya, HUTTER, Frank. Decoupled Weight Decay Regularization. In:
 \emph{International Conference on Learning Representations (ICLR 2019)}. 2019. Available from arXiv: 1711.05101.
 \bibitem{smp} IAKUBOVSKII, Pavel. \emph{Segmentation Models Pytorch} [software]. GitHub, 2019 [cited 2026-12-08].
 Available from: \url{https://github.com/qubvel-org/segmentation_models.pytorch}.
 \bibitem{timm} WIGHTMAN, Ross. \emph{PyTorch Image Models} [software]. GitHub, 2019 [cited 2026-12-08]. Available
 from DOI: 10.5281/zenodo.4414861.
-\bibitem{buslaev2020} BUSLAEV, Alexander; IGLOVIKOV, Vladimir I.; KHVEDCHENYA, Eugene; PARINOV, Alex; DRUZHININ,
-Mikhail; KALININ, Alexandr A. Albumentations: Fast and Flexible Image Augmentations. \emph{Information}. 2020,
+\bibitem{buslaev2020} BUSLAEV, Alexander, IGLOVIKOV, Vladimir I., KHVEDCHENYA, Eugene, PARINOV, Alex, DRUZHININ,
+Mikhail, KALININ, Alexandr A. Albumentations: Fast and Flexible Image Augmentations. \emph{Information}. 2020,
 vol. 11, no. 2, art. 125. Available from DOI: 10.3390/info11020125.
-\bibitem{ghiasi2021} GHIASI, Golnaz; CUI, Yin; SRINIVAS, Aravind; QIAN, Rui; LIN, Tsung-Yi; CUBUK, Ekin D.; LE,
-Quoc V.; ZOPH, Barret. Simple Copy-Paste is a Strong Data Augmentation Method for Instance Segmentation. In:
+\bibitem{ghiasi2021} GHIASI, Golnaz, CUI, Yin, SRINIVAS, Aravind, QIAN, Rui, LIN, Tsung-Yi, CUBUK, Ekin D., LE,
+Quoc V., ZOPH, Barret. Simple Copy-Paste is a Strong Data Augmentation Method for Instance Segmentation. In:
 \emph{2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2021, pp. 2918-2928.
 \bibitem{shit2021} SHIT, Suprosanna et al. clDice: a Novel Topology-Preserving Loss Function for Tubular Structure
 Segmentation. In: \emph{2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2021,
@@ -575,7 +575,7 @@ pp. 16560-16569.
 \bibitem{agisoft2024} AGISOFT. \emph{Agisoft Metashape User Manual: Professional Edition, Version 2.2} [online].
 St. Petersburg: Agisoft LLC, 2025 [cited 2026-12-08]. Available from:
 \url{https://www.agisoft.com/downloads/user-manuals/}.
-\bibitem{vrtal2025} VRTAL, Pavel; SVATÝ, Zdeněk; KOHOUT, Tomáš; NOUZOVSKÝ, Luboš; BLODEK, Tomáš. Methods for
+\bibitem{vrtal2025} VRTAL, Pavel, SVATÝ, Zdeněk, KOHOUT, Tomáš, NOUZOVSKÝ, Luboš, BLODEK, Tomáš. Methods for
 Identification and Vectorization of Traffic Elements from Orthographic Images. \emph{Transportation Research
 Procedia}. 2025, vol. 91, pp. 297-304. Available from DOI: 10.1016/j.trpro.2025.10.039.
 \end{thebibliography}}
