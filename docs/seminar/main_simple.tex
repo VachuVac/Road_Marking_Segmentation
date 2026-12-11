@@ -1,0 +1,555 @@
+﻿% Seminar work: pretrained models for road-marking segmentation in drone images of traffic accident sites.
+% Compiles with pdfLaTeX (Overleaf default) or Tectonic. Figures: run make_figures.py first (photo figures are
+% generated from git-ignored outputs/ and are not in git).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{helvet}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[english]{babel}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=3.2cm,bottom=2.6cm,headheight=34pt,headsep=18pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\newcommand{\sectionbreak}{\clearpage}
+\titleformat*{\subsubsection}{\normalsize\bfseries}
+\titlespacing*{\subsubsection}{0pt}{0.9ex plus 0.3ex}{0.1ex}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do.\do_}
+
+\definecolor{ctublue}{HTML}{0065BD}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setstretch{1.25}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---- fill in -------------------------------------------------------------------------------------------
+\newcommand{\worktitle}{Pretrained Models for Road Marking Segmentation in Drone Images of Traffic Accident Sites}
+\newcommand{\worktype}{Seminar work}
+\newcommand{\course}{Course: 16DITS-E}
+\newcommand{\authorname}{Václav Vachuška}
+\newcommand{\placeyear}{Prague 2026}
+% ---------------------------------------------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Faculty of Transportation Sciences\\Czech Technical University in Prague}
+\fancyhead[R]{\includegraphics[height=26pt]{figures/ctu_symbol.pdf}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ======================================================================================= title page
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+\includegraphics[height=2.6cm]{figures/ctu_symbol.pdf}\\[0.5cm]
+{\Large CZECH TECHNICAL UNIVERSITY IN PRAGUE}\\[0.15cm]
+{\color{ctublue}\rule{0.75\textwidth}{1.2pt}}\\[0.3cm]
+{\large Faculty of Transportation Sciences}\\[0.15cm]
+Department of Forensic Experts in Transportation\\[2.8cm]
+{\large\bfseries \worktitle}\\[0.6cm]
+{\bfseries \worktype}\\
+\vfill
+\begin{flushleft}
+\course
+\end{flushleft}
+\vspace{2.2cm}
+{\large\bfseries \authorname}\\[0.1cm]
+{\color{ctublue}\rule{0.75\textwidth}{1.2pt}}\\[0.2cm]
+\placeyear
+\end{titlepage}
+
+% ======================================================================================= contents
+{\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+
+% ======================================================================================= 1 introduction
+\section{Introduction}
+This seminar work uses a dataset of 1\,227 drone photos of traffic accident sites in which the road markings were
+annotated \cite{vachuska2026}. The goal is a model that finds the road markings in such photos automatically.
+Section \ref{sec:research}, the research part, asks which \emph{pretrained} models are good starting points for this
+task. Section \ref{sec:practical}, the practical part, trains the most promising of them on the annotated photos,
+tests the best ones on photos from places the models have never seen, and applies the winner to a large
+orthophoto. Section \ref{sec:discussion} discusses the results and Section \ref{sec:conclusion} concludes.
+
+In short, the research points to three kinds of pretrained models, classic ImageNet CNNs, the SegFormer
+transformer and the self-supervised DINOv3 models. In the experiments, every pretrained model is clearly better
+than the models trained from scratch. The best one, a DINOv3 ViT-L/16 encoder with a DPT decoder, reaches IoU 0.884
+on the test set, where 1 would be a perfect match. On the orthophoto it gives almost the same result as running it
+on all 519 photos the orthophoto was made from, at about one sixteenth of the compute.
+
+% ======================================================================================= 2 research
+\section{Research}\label{sec:research}
+This section uses the literature to answer the research question, which pretrained models are worth starting
+from. It first describes what makes the task difficult, then explains why pretraining helps, goes through the main
+types of pretrained models, and ends with a shortlist for the practical part.
+
+\subsection{What the task demands}
+Four things about the data decide which models can work.
+\begin{itemize}\setlength\itemsep{0.1em}
+\item Thin markings in large photos. Most photos are 5\,280$\times$3\,956 pixels. A typical marking is about 28
+pixels wide and the thinnest ones are under 9 pixels, but a single line can cross the whole image. The model has to
+see fine detail and still understand the wider scene, for example to tell a lane line from a curb.
+\item Look-alikes. Accident sites are full of white or bright objects that are not markings, such as police spray
+paint, numbered evidence markers, curbs and reflections. The model must ignore them.
+\item Little data. About 1\,200 photos is a small dataset for this kind of task. This favours models that have
+already been trained on a large image collection.
+\item New places. The model will be used at accident sites it has never seen, so it must be tested on places that
+were not used in training. Testing on random photos from known places gives results that are too optimistic
+\cite{roberts2017}.
+\end{itemize}
+
+\subsection{Why start from pretrained weights}
+A model trained on a large image collection has already learned general visual features such as edges, textures
+and shapes, and these carry over to new tasks \cite{yosinski2014}. A segmentation model has two parts. The
+\emph{encoder} extracts features from the image and the \emph{decoder} turns them into a mask. In practice the
+encoder starts from weights trained on ImageNet \cite{deng2009} or an even larger collection, and only the decoder
+starts from zero.
+
+The literature on aerial road markings supports this. In a comparison of twelve models on aerial lane markings,
+U-Net came ninth of eleven with 44.6 mIoU, while SegFormer reached 76.1 \cite{liu2024lane}. On the SkyScapes
+dataset, a U-Net reached only 9.0 mIoU on twelve lane-marking classes \cite{azimi2019skyscapes}. These papers give
+mIoU in percent, so 44.6 equals 0.446 on the 0 to 1 scale used in this work. In both studies, however, U-Net was
+the only model without pretraining, so the gap says more about pretraining than about U-Net itself. A well tuned
+U-Net trained from scratch, such as nnU-Net \cite{isensee2021}, can match pretrained models on data similar to its
+training data \cite{kirchhoff2024}. It struggles on data that look different. A small U-Net that is state of the
+art on one retinal dataset drops from about 82 to 38 Dice on another \cite{galdran2022}. Pretraining is the most
+reliable way to avoid this, although not a guaranteed one. Foundation models pretrained on satellite images, for
+example, do not always beat a plain U-Net \cite{marsocci2024}. This work therefore expects the choice of pretrained
+encoder to matter more than the choice of decoder.
+
+\subsection{Types of pretrained encoders}
+Four main types of pretrained encoders are used for segmentation today.
+
+\subsubsection*{Supervised ImageNet CNNs}
+ResNet \cite{he2016}, EfficientNet \cite{tan2019} and ConvNeXt \cite{liu2022convnext} are convolutional networks
+trained on labelled ImageNet photos. They are the default choice in practice and have a strong record on similar
+problems. A ResNet-34 encoder won the DeepGlobe road-extraction challenge \cite{zhou2018dlinknet}, and U-Net or
+LinkNet \cite{chaurasia2017} models on ResNet and EfficientNet encoders win most aerial segmentation competitions.
+ConvNeXt is a modern version of ResNet, trained on a version of ImageNet about ten times larger.
+
+\subsubsection*{High-resolution networks}
+HRNet \cite{wang2021hrnet} keeps the image at full resolution through the whole network. This helps with thin
+structures but needs a lot of memory.
+
+\subsubsection*{Hierarchical transformers}
+SegFormer \cite{xie2021} is a transformer that looks at the image at several scales and has a light decoder. It
+won both aerial lane-marking benchmarks in \cite{liu2024lane}. Its drawbacks are that it outputs the mask at a
+quarter of the input resolution and that its weights may only be used for research.
+
+\subsubsection*{Self-supervised foundation models}
+DINOv2 \cite{oquab2024} and DINOv3 \cite{simeoni2025} are Vision Transformers \cite{dosovitskiy2021} trained without
+any labels on huge image collections, 142 million images for DINOv2 and 1.7 billion for DINOv3. Their features work
+well for many tasks. DINOv3 also comes as smaller ConvNeXt models that fit ordinary CNN decoders. Its authors found
+that the version trained on web photos works better on overhead images than their version trained on satellite
+images \cite{simeoni2025}. This matters here, because a close-up drone photo looks more like an ordinary photo than
+like a satellite image. The risk is that a ViT splits the image into patches of 16 pixels, and a 9-pixel marking is
+thinner than one patch.
+
+\subsubsection*{Models left out}
+Two more groups of models were considered and left out. Promptable models such as SAM \cite{kirillov2023}, SAM 3
+\cite{carion2026} and SegEarth-OV3 \cite{li2025segearth} segment objects from a click, a box or a text prompt. They
+are slow and not trained for road markings, so they are better suited to speeding up annotation. Remote-sensing
+foundation models are trained on satellite images with pixels of decimetres to metres, ten to a hundred times
+coarser than drone photos at about 1 cm per pixel \cite{marsocci2024}.
+
+\subsection{Decoders}
+The decoder turns the encoder features back into a full-size mask. U-Net \cite{ronneberger2015} and U-Net++
+\cite{zhou2018unetpp} pass detail from every level of the encoder to the decoder. DeepLabV3+ \cite{chen2018deeplab}
+uses fewer of these connections. UPerNet \cite{xiao2018upernet} combines features from several scales, and DPT
+\cite{ranftl2021} does the same for ViT encoders. For thin markings, the more fine detail the decoder receives, the
+better \cite{azimi2019skyscapes}.
+
+\subsection{Fine-tuning practice}
+Fine-tuning means continuing the training of a pretrained model on the new task. The encoder is usually trained
+more slowly than the new decoder, so that it adapts without forgetting what it already knows. For large ViT encoders
+the encoder learning rate is typically about ten times lower than the decoder's, for example $5\cdot10^{-6}$ in
+Depth Anything \cite{yang2024depthanything}. The usual optimiser is AdamW \cite{loshchilov2019}. All the models above
+are available in two open libraries, segmentation\_models\_pytorch \cite{smp} and timm \cite{timm}, so they can all
+be trained with the same code.
+
+\subsection{Shortlist}
+Table \ref{tab:shortlist} lists the models taken to the practical part. Two U-Nets trained from scratch, a small
+U-Net and nnU-Net, serve as baselines without pretraining.
+
+\begin{center}\footnotesize
+\captionof{table}{Shortlisted pretrained models and their expected strengths and risks.}\label{tab:shortlist}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Encoder & Pretraining & Why it is a candidate & Risk \\
+\midrule
+ResNet-34 / 50 & ImageNet-1k & competition-proven & older features \\
+EfficientNet-B5 & ImageNet-1k & strong in U-Net++ & memory \\
+ConvNeXt-T & ImageNet-22k & modern CNN & none \\
+HRNet-W18 & ImageNet-1k & full-resolution branch & memory, slow \\
+SegFormer MiT-B2 / B5 & ImageNet-1k & best aerial lane-marking result & 1/4 output, licence \\
+DINOv3 ConvNeXt-T / B & distilled from ViT & self-supervised CNN & no fine-tuning recipe \\
+DINOv3 ViT-B / L & self-supervised (1.7\,B images) & strongest features & 16 px patches \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+% ======================================================================================= 3 practical
+\section{Practical part}\label{sec:practical}
+This section trains the shortlisted models on the accident photos. It describes the data, how the models were
+trained and evaluated, the comparison of all models, the tuning of the best ones and their final test. Finally, the
+best model is applied to an orthophoto.
+
+\subsection{Data}
+The dataset has 1\,227 drone photos of accident sites, annotated as in \cite{vachuska2026}. Every road marking is
+drawn as a polygon, 12\,745 markings in 1\,016 photos. The other 211 photos have no markings and show whether the
+model invents markings where there are none. Three kinds of look-alikes are annotated as well, police spray marks,
+evidence markers and curbs. They are used as \emph{hard negatives}, examples of what the model must not mark. The
+red surface inside painted symbols is marked \emph{ignore} and does not count in training or in the scores.
+
+The photos are split by place. Photos taken within 300 m of each other form one \emph{place}, and each place goes
+entirely into training, validation or test. A test photo therefore never shows a place seen in training. The GPS
+positions used for this stay in memory and are never saved, because they identify accident locations. The 66 photos
+without a position go to training. Table \ref{tab:split} shows the result, close to 70/15/15. The split was fixed
+before any training.
+
+\begin{table}[H]
+\centering\small\setstretch{1.05}
+\caption{Location-based split of the 1\,227 annotated drone photos.}\label{tab:split}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Subset & Places & Images & Share & Without markings \\
+\midrule
+Training & 35 + 66 images without position & 861 & 70.2\,\% & 148 \\
+Validation & 7 & 182 & 14.8\,\% & 32 \\
+Test & 15 & 184 & 15.0\,\% & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training and evaluation}
+Training uses random square crops of the photos, called tiles, at full resolution, 512 pixels wide in the first
+phase and 768 in the second. Half of the tiles show a marking and a fifth show a look-alike, so the model sees
+enough of both. To make the model robust, each tile is changed at random with Albumentations \cite{buslaev2020}. It
+is rotated and flipped, slightly scaled, made lighter or darker, and sometimes blurred or compressed. In the second
+phase, markings and look-alikes were also copied from one tile into another \cite{ghiasi2021}. The models were
+trained with AdamW \cite{loshchilov2019} on three NVIDIA RTX A5000 GPUs.
+
+Evaluation always uses whole photos at full resolution. The model goes over each photo in overlapping windows of
+1\,024 pixels, and the results are blended together. Every setting, such as the threshold that turns probabilities
+into a mask, was chosen on the validation set. The test set was used only at the end, once for each final model. The
+main score is IoU, the overlap between the predicted and the annotated markings divided by their union, from 0 to
+1. Precision, the share of the prediction that is correct, recall, the share of the markings that is found, and
+clDice \cite{shit2021}, which checks whether lines stay continuous, are reported as well.
+
+\subsection{Comparing pretrained encoders}
+In the first phase, all shortlisted models were trained with the same settings, 100 epochs of 4\,000 tiles each,
+with the encoder learning ten times slower than the decoder. Two models without pretraining, a small U-Net and
+nnU-Net 2D, were trained alongside. Figure \ref{fig:phase1} shows the validation IoU.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/phase1.pdf}
+\caption{Phase 1: validation IoU of the shortlisted models with the same settings (182 images, 7 places).}
+\label{fig:phase1}
+\end{figure}
+
+The results show three things.
+\begin{itemize}\setlength\itemsep{0.1em}
+\item Pretraining matters most. Every pretrained model scored 0.72 to 0.81 IoU, while both models trained from
+scratch stayed at 0.58. This gap is far bigger than any difference between decoders.
+\item Among ImageNet models, newer and larger encoders help a little. ConvNeXt-T and SegFormer-B5 reached about
+0.79, ResNet-34 about 0.75.
+\item DINOv3 gave both the best and the weakest results. The ViT-B/16 with a DPT decoder was the best model of the
+phase (0.810), despite its 16-pixel patches. The DINOv3 ConvNeXt models were the weakest pretrained ones, because
+they needed a lower learning rate. With it, the DINOv3 ConvNeXt-T rose from 0.730 to 0.808.
+\end{itemize}
+
+\subsection{Tuning the best candidates}
+In the second phase, each promising model got its own settings, chosen on validation. The changes that helped were
+a lower learning rate for the DINOv3 encoders, larger tiles of 768 instead of 512 pixels, copying markings between
+tiles, a shorter training schedule and the larger ViT-L/16 encoder. Shrinking the photos to half size made every
+model worse, which shows that full resolution matters for thin markings. A special loss for line continuity
+\cite{kirchhoff2024} and combining three models did not help. Two training runs of the same model differed by up to
+0.01 IoU, so smaller differences are treated as ties. Table \ref{tab:tuned} lists the tuned models.
+
+\begin{table}[H]
+\centering\small\setstretch{1.05}
+\caption{Tuned models on validation. The prediction is averaged over eight rotated and flipped copies of each photo
+(test-time augmentation, TTA).}\label{tab:tuned}
+\begin{tabularx}{\textwidth}{@{}Lrrrr@{}}
+\toprule
+Model & Tile & Epochs & Encoder / decoder LR & Val IoU \\
+\midrule
+DPT, DINOv3 ViT-L/16 (seed 1) & 768 & 30 & $3\cdot10^{-6}$ / $10^{-4}$ & 0.846 \\
+UPerNet, DINOv3 ConvNeXt-B (seed 1) & 768 & 12 & $10^{-5}$ / $10^{-4}$ & 0.834 \\
+UPerNet, DINOv3 ConvNeXt-L & 768 & 12 & $10^{-5}$ / $10^{-4}$ & 0.834 \\
+DPT, DINOv3 ViT-B/16 & 768 & 60 & $3\cdot10^{-6}$ / $10^{-4}$ & 0.819 \\
+U-Net, ConvNeXt-T (ImageNet-22k) & 768 & 30 & $5\cdot10^{-5}$ / $10^{-4}$ & 0.812 \\
+Ensemble: 2$\times$ DPT ViT-L + 2$\times$ UPerNet ConvNeXt-B & n/a & n/a & n/a & 0.849 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Test results}
+Three finalists were tested once on the test set of 184 photos from 15 places. Table \ref{tab:test} shows the
+results.
+
+\begin{table}[H]
+\centering\small\setstretch{1.05}
+\caption{Test results, each model tested once. FP on look-alikes is the share of look-alike pixels wrongly marked
+as marking.}\label{tab:test}
+\begin{tabularx}{\textwidth}{@{}Lrrrrrr@{}}
+\toprule
+Model & IoU & Precision & Recall & F1 & clDice & FP on look-alikes \\
+\midrule
+DPT, DINOv3 ViT-L/16 & \textbf{0.884} & 0.944 & 0.934 & 0.939 & 0.952 & 0.004 \\
+Ensemble of four & 0.870 & 0.919 & 0.943 & 0.931 & 0.924 & 0.013 \\
+UPerNet, DINOv3 ConvNeXt-B & 0.845 & 0.897 & 0.936 & 0.916 & 0.900 & 0.020 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The single DPT ViT-L model is the best. The ensemble of four models was slightly better on validation, but on test
+it marks more look-alikes as markings, and it is four times slower. The single model is therefore recommended.
+Figure \ref{fig:test} shows a test photo taken at night next to the prediction. Lane lines, crossings and hatched
+areas are found almost completely, while the evidence markers and the orange police spray marks are correctly left
+out.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.495\textwidth]{figures/photo_test_example_photo.jpg}\hfill
+\includegraphics[width=0.495\textwidth]{figures/photo_test_example_pred.jpg}
+\caption{Test photo taken at night (left) and the prediction of DPT ViT-L (right, IoU 0.913). Green: correct,
+red: false positive, blue: missed.}
+\label{fig:test}
+\end{figure}
+
+All finalists scored higher on test than on validation. The validation set has only seven places, so its score
+depends a lot on how hard those few places are. The test set has fifteen places and is more representative.
+
+\subsection{Application to a full orthophoto}
+Scene plans are usually drawn on an orthophoto, a single map-like image stitched from many drone photos. The best
+model was therefore tried on an orthophoto of a rural road section, made in Agisoft Metashape \cite{agisoft2024}
+from 519 drone photos. It is 35\,766$\times$17\,107 pixels at 1 cm per pixel. The model never saw an orthophoto in
+training, and this orthophoto has no annotation yet, so the test compares two ways of processing it rather than
+measuring accuracy.
+\begin{itemize}\setlength\itemsep{0.1em}
+\item Direct route. The model runs on the orthophoto itself, piece by piece.
+\item Photo route. The model runs on each of the 519 source photos, and Metashape stitches the predictions into an
+orthophoto of predictions, exactly aligned with the real one. Two ways of stitching were tried. \emph{Mosaic} takes
+each pixel from one photo, \emph{average} averages all photos that see it.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small\setstretch{1.05}
+\caption{Orthophoto test. Upper part: compute cost on one RTX A5000. Lower part: how the predicted markings of
+the photo routes compare with those of the direct route, which serves as the reference.}\label{tab:ortho}
+\begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+\toprule
+ & Direct route & Photo route, mosaic & Photo route, average \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Compute cost}} \\
+Image pixels run through the model & 650 million & 10\,360 million & 10\,360 million \\
+Model inference time, with TTA & 18 min & 5.1 h & 5.1 h \\
+Building the result in Metashape & none & 9 min & 8 min \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Predicted markings}} \\
+Orthophoto area predicted as marking & 0.55\,\% & 0.52\,\% & 0.54\,\% \\
+Its marking pixels also found directly & reference & 97\,\% & 95\,\% \\
+Direct marking pixels it also finds & reference & 91\,\% & 92\,\% \\
+IoU with the direct route & reference & 0.889 & 0.883 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table \ref{tab:ortho} shows that the two routes agree closely. Of the marking pixels found by the mosaic route,
+97\,\% are also found by the direct route, and the mosaic route finds 91\,\% of the direct ones. The direct route
+needs about one sixteenth of the compute. On open road the results are practically the same (Figure \ref{fig:ortho},
+top). They differ in two places. Under trees, the photo route finds more of the edge line, because some photos saw
+it from the side, between the branches (Figure \ref{fig:ortho}, bottom). At the edge of the flight, the average
+route sometimes draws a line twice, because each photo places it a few centimetres differently. The mosaic route
+avoids this.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/photo_crop_01.jpg}\\[0.15cm]
+\includegraphics[width=0.66\textwidth]{figures/photo_crop_disagree_02.jpg}
+\caption{Orthophoto crops of 15$\times$15 m: orthophoto, direct route, photo route with mosaic blending. Top: open
+road, where the routes agree. Bottom: under trees, where the photo route finds more of the line.}
+\label{fig:ortho}
+\end{figure}
+
+
+% ======================================================================================= 4 discussion
+\section{Discussion}\label{sec:discussion}
+\subsubsection*{The research question}
+The experiments confirm the research part. The pretrained encoder decides the result, not the decoder. Every
+pretrained model clearly beat both models trained from scratch, while different decoders on the same encoder
+differed only by a few hundredths. Pretraining on very large and varied image collections worked better than
+ImageNet. The self-supervised DINOv3 ViT gave the best results, even though its 16-pixel patches looked like a risk
+for 9-pixel lines. Its DPT decoder recovers the fine detail, and at full resolution most markings are wider than one
+patch anyway.
+
+\subsubsection*{Settings matter second}
+A pretrained model is only as good as its fine-tuning. The DINOv3 ConvNeXt models looked weak with the common
+learning rate and became competitive with a lower one. Comparisons of pretrained models should therefore try at
+least a few learning rates for each type of encoder.
+
+\subsubsection*{Limitations}
+\begin{itemize}\setlength\itemsep{0.1em}
+\item The labels come from one annotation effort, so the model also learns its annotation style. Markings under
+trees were annotated inconsistently and cause most of the errors.
+\item The validation set has only seven places, so small differences between models are uncertain.
+\item The orthophoto test has no annotation yet, so it measures agreement, not accuracy.
+\item The licences differ. DINOv3 may be used commercially under conditions, the SegFormer weights may not.
+\end{itemize}
+
+\subsubsection*{The mask is not the final product}
+The segmentation does not have to be perfect, because the masks are processed further before they become a scene
+plan. Many of the remaining errors can be fixed by algorithms rather than by the model. Short gaps in a line can be
+bridged, small isolated spots removed, and line segments straightened and extended along the road, as in the
+vectorisation pipeline of the department \cite{vrtal2025}. What matters is that most of every marking is found and
+that look-alikes are not. Small missed areas at the ends of markings or under occlusion, which make up most of the
+errors in Figure \ref{fig:test}, are therefore acceptable.
+
+% ======================================================================================= 5 conclusion
+\section{Conclusion}\label{sec:conclusion}
+This work looked at which pretrained models are good starting points for finding road markings in drone photos of
+accident sites, and tested the shortlist on 1\,227 annotated photos. The literature pointed to pretraining as the
+key to working well at new places, and the experiments confirmed it. Every pretrained model beat the models trained
+from scratch by 0.15 to 0.23 IoU, and the best one, a DINOv3 ViT-L/16 encoder with a DPT decoder, reached IoU 0.884
+on the test set. The same model also works directly on a full orthophoto, with almost the same result as the much
+more expensive route through the source photos.
+
+Next steps: annotate parts of the orthophoto so the two routes can be scored, and use only the part of each photo
+that actually ends up in the orthophoto.
+
+% ======================================================================================= references
+\newpage
+{\setstretch{0.97}\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength\itemsep{0pt}
+
+\bibitem{vachuska2026} VACHUŠKA, Václav. \emph{Annotation of Aerial Image Data from Traffic Accident Sites}.
+Bachelor's thesis. Prague: Czech Technical University in Prague, Faculty of Transportation Sciences, 2026.
+Supervisor: Ing. Zdeněk Svatý, Ph.D.
+\bibitem{roberts2017} ROBERTS, David R. et al. Cross-validation strategies for data with temporal, spatial,
+hierarchical, or phylogenetic structure. \emph{Ecography}. 2017, vol. 40, no. 8, pp. 913-929. Available from DOI:
+10.1111/ecog.02881.
+\bibitem{yosinski2014} YOSINSKI, Jason, CLUNE, Jeff, BENGIO, Yoshua, LIPSON, Hod. How transferable are features in
+deep neural networks? In: \emph{Advances in Neural Information Processing Systems 27 (NIPS 2014)}. 2014,
+pp. 3320-3328. Available from arXiv: 1411.1792.
+\bibitem{deng2009} DENG, Jia, DONG, Wei, SOCHER, Richard, LI, Li-Jia, LI, Kai, FEI-FEI, Li. ImageNet: A
+large-scale hierarchical image database. In: \emph{2009 IEEE Conference on Computer Vision and Pattern Recognition}.
+IEEE, 2009, pp. 248-255. Available from DOI: 10.1109/CVPR.2009.5206848.
+\bibitem{liu2024lane} LIU, Willow, QIAO, Shuxin, GAO, Kyle, HE, Hongjie, CHAPMAN, Michael A., XU, Linlin, LI,
+Jonathan. \emph{Advancements in Road Lane Mapping: Comparative Fine-Tuning Analysis of Deep Learning-based Semantic
+Segmentation Methods Using Aerial Imagery}. Preprint. arXiv, 2024. Available from arXiv: 2410.05717.
+\bibitem{azimi2019skyscapes} AZIMI, Seyed Majid, HENRY, Corentin, SOMMER, Lars, SCHUMANN, Arne, VIG, Eleonora.
+SkyScapes: Fine-Grained Semantic Understanding of Aerial Scenes. In: \emph{2019 IEEE/CVF International Conference on
+Computer Vision (ICCV)}. IEEE, 2019, pp. 7393-7403. Available from DOI: 10.1109/ICCV.2019.00749.
+\bibitem{isensee2021} ISENSEE, Fabian, JAEGER, Paul F., KOHL, Simon A.\,A., PETERSEN, Jens, MAIER-HEIN, Klaus H.
+nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. \emph{Nature Methods}.
+2021, vol. 18, no. 2, pp. 203-211. Available from DOI: 10.1038/s41592-020-01008-z.
+\bibitem{kirchhoff2024} KIRCHHOFF, Yannick et al. Skeleton Recall Loss for Connectivity Conserving and Resource
+Efficient Segmentation of Thin Tubular Structures. In: \emph{Computer Vision: ECCV 2024}. Springer, 2024. Available
+from arXiv: 2404.03010.
+\bibitem{galdran2022} GALDRAN, Adrian, ANJOS, André, DOLZ, José, CHAKOR, Hadi, LOMBAERT, Hervé, BEN AYED, Ismail.
+State-of-the-art retinal vessel segmentation with minimalistic models. \emph{Scientific Reports}. 2022, vol. 12,
+art. 6174. Available from DOI: 10.1038/s41598-022-09675-y.
+\bibitem{marsocci2024} MARSOCCI, Valerio et al. \emph{PANGAEA: A Global and Inclusive Benchmark for Geospatial
+Foundation Models}. Preprint. arXiv, 2024. Available from arXiv: 2412.04204.
+\bibitem{he2016} HE, Kaiming, ZHANG, Xiangyu, REN, Shaoqing, SUN, Jian. Deep Residual Learning for Image
+Recognition. In: \emph{2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2016,
+pp. 770-778. Available from DOI: 10.1109/CVPR.2016.90.
+\bibitem{tan2019} TAN, Mingxing, LE, Quoc V. EfficientNet: Rethinking Model Scaling for Convolutional Neural
+Networks. In: \emph{Proceedings of the 36th International Conference on Machine Learning}. PMLR, 2019, vol. 97,
+pp. 6105-6114.
+\bibitem{liu2022convnext} LIU, Zhuang, MAO, Hanzi, WU, Chao-Yuan, FEICHTENHOFER, Christoph, DARRELL, Trevor, XIE,
+Saining. A ConvNet for the 2020s. In: \emph{2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+(CVPR)}. IEEE, 2022, pp. 11976-11986.
+\bibitem{zhou2018dlinknet} ZHOU, Lichen, ZHANG, Chuang, WU, Ming. D-LinkNet: LinkNet with Pretrained Encoder and
+Dilated Convolution for High Resolution Satellite Imagery Road Extraction. In: \emph{2018 IEEE/CVF Conference on
+Computer Vision and Pattern Recognition Workshops (CVPRW)}. IEEE, 2018, pp. 182-186.
+\bibitem{chaurasia2017} CHAURASIA, Abhishek, CULURCIELLO, Eugenio. LinkNet: Exploiting encoder representations for
+efficient semantic segmentation. In: \emph{2017 IEEE Visual Communications and Image Processing (VCIP)}. IEEE,
+2017. Available from DOI: 10.1109/VCIP.2017.8305148.
+\bibitem{wang2021hrnet} WANG, Jingdong et al. Deep High-Resolution Representation Learning for Visual Recognition.
+\emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}. 2021, vol. 43, no. 10, pp. 3349-3364.
+Available from DOI: 10.1109/TPAMI.2020.2983686.
+\bibitem{xie2021} XIE, Enze, WANG, Wenhai, YU, Zhiding, ANANDKUMAR, Anima, ALVAREZ, Jose M., LUO, Ping. SegFormer:
+Simple and Efficient Design for Semantic Segmentation with Transformers. In: \emph{Advances in Neural Information
+Processing Systems}. 2021, vol. 34, pp. 12077-12090.
+\bibitem{oquab2024} OQUAB, Maxime et al. DINOv2: Learning Robust Visual Features without Supervision.
+\emph{Transactions on Machine Learning Research}. 2024. Available from arXiv: 2304.07193.
+\bibitem{simeoni2025} SIMÉONI, Oriane et al. \emph{DINOv3}. Preprint. arXiv, 2025. Available from arXiv:
+2508.10104.
+\bibitem{dosovitskiy2021} DOSOVITSKIY, Alexey et al. An Image is Worth 16x16 Words: Transformers for Image
+Recognition at Scale. In: \emph{International Conference on Learning Representations (ICLR 2021)}. 2021. Available
+from arXiv: 2010.11929.
+\bibitem{kirillov2023} KIRILLOV, Alexander et al. Segment Anything. In: \emph{2023 IEEE/CVF International Conference
+on Computer Vision (ICCV)}. IEEE, 2023, pp. 4015-4026.
+\bibitem{carion2026} CARION, Nicolas et al. SAM 3: Segment Anything with Concepts. In: \emph{International
+Conference on Learning Representations (ICLR 2026)}. 2026. Available from arXiv: 2511.16719.
+\bibitem{li2025segearth} LI, Kaiyu, ZHANG, S., WANG, Y., DENG, Y., WANG, Z., MENG, Deyu, CAO, Xiangyong.
+\emph{SegEarth-OV3: Exploring SAM 3 for Open-Vocabulary Semantic Segmentation in Remote Sensing Images}. Preprint.
+arXiv, 2025. Available from DOI: 10.48550/arXiv.2512.08730.
+\bibitem{ronneberger2015} RONNEBERGER, Olaf, FISCHER, Philipp, BROX, Thomas. U-Net: Convolutional Networks for
+Biomedical Image Segmentation. In: \emph{Medical Image Computing and Computer-Assisted Intervention: MICCAI
+2015}. Springer, 2015, pp. 234-241. Available from DOI: 10.1007/978-3-319-24574-4\_28.
+\bibitem{zhou2018unetpp} ZHOU, Zongwei, RAHMAN SIDDIQUEE, Md Mahfuzur, TAJBAKHSH, Nima, LIANG, Jianming. UNet++:
+A Nested U-Net Architecture for Medical Image Segmentation. In: \emph{Deep Learning in Medical Image Analysis and
+Multimodal Learning for Clinical Decision Support}. Springer, 2018, pp. 3-11. Available from DOI:
+10.1007/978-3-030-00889-5\_1.
+\bibitem{chen2018deeplab} CHEN, Liang-Chieh, ZHU, Yukun, PAPANDREOU, George, SCHROFF, Florian, ADAM, Hartwig.
+Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation. In: \emph{Computer Vision:
+ECCV 2018}. Springer, 2018, pp. 833-851. Available from DOI: 10.1007/978-3-030-01234-2\_49.
+\bibitem{xiao2018upernet} XIAO, Tete, LIU, Yingcheng, ZHOU, Bolei, JIANG, Yuning, SUN, Jian. Unified Perceptual
+Parsing for Scene Understanding. In: \emph{Computer Vision: ECCV 2018}. Springer, 2018. Available from arXiv:
+1807.10221.
+\bibitem{ranftl2021} RANFTL, René, BOCHKOVSKIY, Alexey, KOLTUN, Vladlen. Vision Transformers for Dense Prediction.
+In: \emph{2021 IEEE/CVF International Conference on Computer Vision (ICCV)}. IEEE, 2021, pp. 12179-12188.
+\bibitem{yang2024depthanything} YANG, Lihe, KANG, Bingyi, HUANG, Zilong, XU, Xiaogang, FENG, Jiashi, ZHAO,
+Hengshuang. Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data. In: \emph{2024 IEEE/CVF Conference
+on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2024, pp. 10371-10381.
+\bibitem{loshchilov2019} LOSHCHILOV, Ilya, HUTTER, Frank. Decoupled Weight Decay Regularization. In:
+\emph{International Conference on Learning Representations (ICLR 2019)}. 2019. Available from arXiv: 1711.05101.
+\bibitem{smp} IAKUBOVSKII, Pavel. \emph{Segmentation Models Pytorch} [software]. GitHub, 2019 [cited 2026-12-08].
+Available from: \url{https://github.com/qubvel-org/segmentation_models.pytorch}.
+\bibitem{timm} WIGHTMAN, Ross. \emph{PyTorch Image Models} [software]. GitHub, 2019 [cited 2026-12-08]. Available
+from DOI: 10.5281/zenodo.4414861.
+\bibitem{buslaev2020} BUSLAEV, Alexander, IGLOVIKOV, Vladimir I., KHVEDCHENYA, Eugene, PARINOV, Alex, DRUZHININ,
+Mikhail, KALININ, Alexandr A. Albumentations: Fast and Flexible Image Augmentations. \emph{Information}. 2020,
+vol. 11, no. 2, art. 125. Available from DOI: 10.3390/info11020125.
+\bibitem{ghiasi2021} GHIASI, Golnaz, CUI, Yin, SRINIVAS, Aravind, QIAN, Rui, LIN, Tsung-Yi, CUBUK, Ekin D., LE,
+Quoc V., ZOPH, Barret. Simple Copy-Paste is a Strong Data Augmentation Method for Instance Segmentation. In:
+\emph{2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2021, pp. 2918-2928.
+\bibitem{shit2021} SHIT, Suprosanna et al. clDice: a Novel Topology-Preserving Loss Function for Tubular Structure
+Segmentation. In: \emph{2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}. IEEE, 2021,
+pp. 16560-16569.
+\bibitem{agisoft2024} AGISOFT. \emph{Agisoft Metashape User Manual: Professional Edition, Version 2.2} [online].
+St. Petersburg: Agisoft LLC, 2025 [cited 2026-12-08]. Available from:
+\url{https://www.agisoft.com/downloads/user-manuals/}.
+\bibitem{vrtal2025} VRTAL, Pavel, SVATÝ, Zdeněk, KOHOUT, Tomáš, NOUZOVSKÝ, Luboš, BLODEK, Tomáš. Methods for
+Identification and Vectorization of Traffic Elements from Orthographic Images. \emph{Transportation Research
+Procedia}. 2025, vol. 91, pp. 297-304. Available from DOI: 10.1016/j.trpro.2025.10.039.
+\end{thebibliography}}
+
+\end{document}
